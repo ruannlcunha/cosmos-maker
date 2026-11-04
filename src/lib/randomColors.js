@@ -68,8 +68,9 @@ export function randomizeColors(selected, prevColors, prevUnlocked) {
       if (slotParent[slot]) unlocked[slot] = true;
     });
 
-  families.forEach((slots, root) => {
-    if (syncTargets.has(root)) return;
+  const covered = new Set(); // slots que já vão receber a cor de outro por syncTo
+
+  const drawFamily = (root, slots) => {
     const rule = config.slots?.[root];
 
     // 1) fixa: mantém o que já está
@@ -103,6 +104,20 @@ export function randomizeColors(selected, prevColors, prevUnlocked) {
     // 4) cor livre
     const hsl = { ...DEFAULT_HSL, ...(config.default?.hsl ?? {}), ...(rule?.hsl ?? {}) };
     colors[root] = hslToHex({ h: rand(hsl.h), s: rand(hsl.s), l: rand(hsl.l) });
+  };
+
+  // primeiro quem não é espelho de ninguém; depois os espelhos que ainda não foram cobertos
+  // (num grupo ligado entre si, o primeiro é sorteado e os demais copiam)
+  const order = [...families.entries()];
+  [
+    ...order.filter(([r]) => !syncTargets.has(r)),
+    ...order.filter(([r]) => syncTargets.has(r)),
+  ].forEach(([root, slots]) => {
+    if (covered.has(root)) return;
+    drawFamily(root, slots);
+    slots.forEach((slot) => {
+      if (slot in colors) (slotSync[slot] ?? []).forEach((t) => covered.add(t));
+    });
   });
 
   // espelhos (syncTo) recebem a cor da origem

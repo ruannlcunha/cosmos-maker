@@ -46,18 +46,18 @@
   "clothes": {
     "label": "Cores de roupa",
     "palettes": [
-      { "name": "Vermelho", "colors": { "1": "#cc3333", "2": "#992222" } },
-      { "name": "Laranja",  "colors": { "1": "#e8832a", "2": "#b8611a" } },
-      { "name": "Amarelo",  "colors": { "1": "#e8c52a", "2": "#b89a18" } },
-      { "name": "Verde",    "colors": { "1": "#33aa55", "2": "#227a3c" } },
-      { "name": "Turquesa", "colors": { "1": "#2ab5b0", "2": "#1c8884" } },
-      { "name": "Azul",     "colors": { "1": "#3366cc", "2": "#244a99" } },
-      { "name": "Roxo",     "colors": { "1": "#7a4ccf", "2": "#5833a0" } },
-      { "name": "Rosa",     "colors": { "1": "#e96fa8", "2": "#b94d82" } },
-      { "name": "Marrom",   "colors": { "1": "#7a5232", "2": "#573a22" } },
-      { "name": "Branco",   "colors": { "1": "#f1f1f1", "2": "#c4c4d0" } },
-      { "name": "Cinza",    "colors": { "1": "#808080", "2": "#5a5a5a" } },
-      { "name": "Preto",    "colors": { "1": "#262626", "2": "#111111" } }
+      { "name": "Vermelho", "colors": { "1": "#ff6666", "2": "#cc3333", "3": "#b32e2e", "4": "#992222" } },
+      { "name": "Laranja",  "colors": { "1": "#ffaa5c", "2": "#e8832a", "3": "#d17524", "4": "#b8611a" } },
+      { "name": "Amarelo",  "colors": { "1": "#ffe666", "2": "#e8c52a", "3": "#d4b324", "4": "#b89a18" } },
+      { "name": "Verde",    "colors": { "1": "#52cc77", "2": "#33aa55", "3": "#2b8f47", "4": "#227a3c" } },
+      { "name": "Turquesa", "colors": { "1": "#4ad4cf", "2": "#2ab5b0", "3": "#249995", "4": "#1c8884" } },
+      { "name": "Azul",     "colors": { "1": "#5c8aff", "2": "#3366cc", "3": "#2b57b0", "4": "#244a99" } },
+      { "name": "Roxo",     "colors": { "1": "#a175ff", "2": "#7a4ccf", "3": "#683fae", "4": "#5833a0" } },
+      { "name": "Rosa",     "colors": { "1": "#ff94cc", "2": "#e96fa8", "3": "#cf5b92", "4": "#b94d82" } },
+      { "name": "Marrom",   "colors": { "1": "#a3724c", "2": "#7a5232", "3": "#68442a", "4": "#573a22" } },
+      { "name": "Branco",   "colors": { "1": "#ffffff", "2": "#f1f1f1", "3": "#d6d6e0", "4": "#c4c4d0" } },
+      { "name": "Cinza",    "colors": { "1": "#b3b3b3", "2": "#808080", "3": "#6e6e6e", "4": "#5a5a5a" } },
+      { "name": "Preto",    "colors": { "1": "#5c5c5c", "2": "#363636", "3": "#2d2d2d", "4": "#212121" } }
     ]
   },
   "metal": {

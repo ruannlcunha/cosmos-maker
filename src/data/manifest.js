@@ -1,5 +1,6 @@
 import sizes from "./sizes.json";
 import categories from "./categories.json";
+import { matchEntry } from "./srcKeys.js";
 
 const modules = import.meta.glob("./assets/**/*.json", { eager: true });
 
@@ -37,14 +38,34 @@ categories.forEach((c) => {
     warn(`categoria "${c.dependsOn}" precisa vir ANTES de "${c.id}" em categories.json`);
 });
 
+// todas as cadeias válidas [dependência direta, a dependência dela, ...] de uma peça
+const chainsOf = (asset, type) => {
+  const dep = catById[asset.category].dependsOn;
+  if (!dep || !asset.variants) return [[]];
+  const out = [];
+  asset.variants.forEach((v) => {
+    const va = byId[v];
+    if (!va) return;
+    const id = va.variantAs?.[type] ?? va.id;
+    chainsOf(va, type).forEach((up) => out.push([id, ...up]));
+  });
+  return out;
+};
+
 // variants, sprites e src
 const byId = Object.fromEntries(assets.map((a) => [a.id, a]));
 assets.forEach((a) => {
   const dep = catById[a.category].dependsOn;
 
-  Object.entries(a.pairs ?? {}).forEach(([catId, targetId]) => {
+  Object.entries(a.pairs ?? {}).forEach(([catId, spec]) => {
+    const targetId = typeof spec === "string" ? spec : spec?.id;
     if (catId === a.category) warn(`"${a.id}": pairs aponta para a própria categoria "${catId}"`);
     if (!catIds.has(catId)) return warn(`"${a.id}": pairs usa categoria desconhecida "${catId}"`);
+    if (!targetId) return warn(`"${a.id}": pairs.${catId} precisa de um id (texto ou { "id": "...", "ifEmpty": true })`);
+    if (typeof spec === "object" && spec.ifEmpty != null && typeof spec.ifEmpty !== "boolean")
+      warn(`"${a.id}": pairs.${catId}.ifEmpty deve ser true ou false`);
+    if (typeof spec === "object" && spec.keepOnRemove != null && typeof spec.keepOnRemove !== "boolean")
+      warn(`"${a.id}": pairs.${catId}.keepOnRemove deve ser true ou false`);
     const t = byId[targetId];
     if (!t) warn(`"${a.id}": pairs.${catId} aponta para "${targetId}", que não existe`);
     else if (t.category !== catId) warn(`"${a.id}": "${targetId}" é da categoria "${t.category}", não de "${catId}"`);
@@ -64,7 +85,7 @@ assets.forEach((a) => {
     if (!byId[target]) warn(`"${a.id}": variantAs.${type} aponta para "${target}", que não existe`);
   });
 
-  // cada src[tipo] precisa ter um arquivo para cada variante
+  // cada src[tipo] precisa cobrir as combinações válidas da cadeia de dependências
   const layerDefs = a.layers?.length ? a.layers : [{ name: null, src: a.src }];
   layerDefs.forEach((l) => {
     const label = l.name ? `${a.id} (${l.name})` : a.id;
@@ -73,17 +94,39 @@ assets.forEach((a) => {
         warn(`"${label}": src.${type} não é um tipo válido (${Object.keys(sizes).join(", ")})`);
         return;
       }
-      if (typeof entry === "string" || !a.variants || entry["*"]) return;
-      a.variants.forEach((v) => {
-        const key = byId[v]?.variantAs?.[type] ?? v;
-        if (!entry[key]) warn(`"${label}": src.${type} não tem arquivo para o corpo "${key}"`);
+      if (!entry || typeof entry !== "object") return; // texto ou "" não precisam de mapa
+
+      // cada segmento de chave: "*", com curinga ou id de peça existente
+      Object.keys(entry).forEach((key) =>
+        key.split("|").forEach((seg) => {
+          const sg = seg.trim();
+          if (sg !== "*" && !sg.includes("*") && !byId[sg])
+            warn(`"${label}": src.${type} tem a chave "${key}", mas "${sg}" não é uma peça existente`);
+        })
+      );
+
+      if (!a.variants) return;
+      const seen = new Set();
+      const missing = [];
+      chainsOf(a, type).forEach((chain) => {
+        const k = chain.join(" | ");
+        if (seen.has(k)) return;
+        seen.add(k);
+        if (matchEntry(entry, chain) === undefined) missing.push(k);
       });
+      if (missing.length)
+        warn(
+          `"${label}": src.${type} não tem arquivo para ${missing.length} combinação(ões): ` +
+          missing.slice(0, 6).map((m) => `"${m}"`).join(", ") +
+          (missing.length > 6 ? ", ..." : "")
+        );
     });
   });
 });
 
 // slots: conflitos de "parent", pais inexistentes e syncTo inválido
 const allSlots = new Set(assets.flatMap((a) => a.palette.map((p) => p.slot)));
+const isShadow = new Set(assets.flatMap((a) => a.palette.filter((p) => p.parent).map((p) => p.slot)));
 const slotParentSeen = {};
 const warned = new Set();
 const warnOnce = (id, msg) => {
@@ -107,6 +150,20 @@ assets.forEach((a) => {
       warnOnce(`noparent:${p.slot}`, `slot "${p.slot}": parent "${p.parent}" não existe`);
 
     [].concat(p.syncTo ?? []).forEach((t) => {
+      if (t.includes("*")) {
+        const re = new RegExp(
+          "^" + t.split("*").map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$"
+        );
+        const hit = [...allSlots].some(
+          (n) => n !== p.slot && re.test(n) && isShadow.has(n) === !!p.parent
+        );
+        if (!hit)
+          warnOnce(
+            `syncglob:${p.slot}:${t}`,
+            `"${a.id}": syncTo "${t}" de "${p.slot}" não casa com nenhum outro slot ${p.parent ? "de sombra" : "principal"}`
+          );
+        return;
+      }
       if (own.has(t))
         warnOnce(`syncown:${a.id}:${p.slot}`, `"${a.id}": syncTo de "${p.slot}" aponta para "${t}", que é da própria peça`);
       else if (!allSlots.has(t))

@@ -1,4 +1,5 @@
 import manifest from "./manifest.js";
+import { matchEntry } from "./srcKeys.js";
 
 export { manifest };
 
@@ -14,11 +15,37 @@ manifest.assets.forEach((a) =>
   a.palette.forEach((p) => {
     if (!slotDefaults[p.slot]) slotDefaults[p.slot] = p.key.toLowerCase();
     if (p.parent) slotParent[p.slot] = p.parent;
-    if (p.syncTo) {
-      slotSync[p.slot] = [...new Set([...(slotSync[p.slot] ?? []), ...[].concat(p.syncTo)])];
-    }
     const pr = presetOf(p);
     if (pr && !slotPreset[p.slot]) slotPreset[p.slot] = pr;
+  })
+);
+
+// syncTo: nomes exatos ou padrões com "*" (ex.: "shirt_*").
+// Padrão: principal só casa com principal, sombra só com sombra; a origem é excluída.
+const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const globCache = new Map();
+
+function expandGlob(slot, pattern) {
+  const key = `${slot}|${pattern}`;
+  if (globCache.has(key)) return globCache.get(key);
+  const re = new RegExp("^" + pattern.split("*").map(escapeRe).join(".*") + "$");
+  const sourceIsShadow = !!slotParent[slot];
+  const hits = Object.keys(slotDefaults).filter(
+    (name) => name !== slot && re.test(name) && !!slotParent[name] === sourceIsShadow
+  );
+  globCache.set(key, hits);
+  return hits;
+}
+
+manifest.assets.forEach((a) =>
+  a.palette.forEach((p) => {
+    if (!p.syncTo) return;
+    const targets = [];
+    [].concat(p.syncTo).forEach((t) => {
+      if (t.includes("*")) targets.push(...expandGlob(p.slot, t));
+      else targets.push(t);
+    });
+    slotSync[p.slot] = [...new Set([...(slotSync[p.slot] ?? []), ...targets])];
   })
 );
 
@@ -39,14 +66,6 @@ export function variantFor(asset, selected) {
 
 // ---------- resolução de arquivos ----------
 
-// Escolhe o caminho dentro de src[type] (string ou mapa por corpo)
-function pickPath(src, depAsset, type) {
-  const entry = src?.[type];
-  if (!entry) return null;
-  if (typeof entry === "string") return entry;
-  const key = depAsset ? depAsset.variantAs?.[type] ?? depAsset.id : null;
-  return (key && entry[key]) ?? entry["*"] ?? null;
-}
 
 // Convenção antiga, usada só quando a peça não declara src para o tipo
 const spriteId = (asset, type) => asset.sprites?.[type] ?? asset.id;
@@ -58,11 +77,33 @@ function legacyPath(asset, layerName, depAsset, type) {
   return `${type}/${asset.folder ?? asset.category}/${file}.png`;
 }
 
-// Camadas de uma peça para um tipo. Cada camada traz o "path" do arquivo
-// (relativo a public/assets/) ou null se não houver arquivo definido.
+// Escolhe o caminho dentro de src[type] (texto ou mapa por dependências)
+function pickPath(src, chain, type) {
+  const entry = src?.[type];
+  if (!entry) return null; // "" ou ausente
+  if (typeof entry === "string") return entry;
+  return matchEntry(entry, chain) ?? null;
+}
+
+// Cadeia de dependências de uma peça: [dependência direta, a dependência dela, ...]
+// (cada id já considera o "variantAs" do tipo)
+function dependencyChain(asset, selected, type) {
+  const chain = [];
+  let cat = categoriesById[asset.category];
+  for (let i = 0; i < 6 && cat?.dependsOn; i++) {
+    const dep = assetsById[selected[cat.dependsOn]];
+    if (!dep) break;
+    chain.push(dep.variantAs?.[type] ?? dep.id);
+    cat = categoriesById[cat.dependsOn];
+  }
+  return chain;
+}
+
 export function getLayers(asset, selected, type) {
   const cat = categoriesById[asset.category];
-  const depAsset = cat.dependsOn && asset.variants ? assetsById[selected[cat.dependsOn]] : null;
+  const useDeps = !!(cat.dependsOn && asset.variants);
+  const depAsset = useDeps ? assetsById[selected[cat.dependsOn]] : null;
+  const chain = useDeps ? dependencyChain(asset, selected, type) : [];
   const variant = depAsset?.id ?? null;
   const hasLayers = !!asset.layers?.length;
   const defs = hasLayers ? asset.layers : [{ name: null }];
@@ -71,7 +112,7 @@ export function getLayers(asset, selected, type) {
     const src = l.src ?? (hasLayers ? null : asset.src);
     const declared = !!src && Object.prototype.hasOwnProperty.call(src, type);
     const path = declared
-      ? pickPath(src, depAsset, type)
+      ? pickPath(src, chain, type)
       : legacyPath(asset, l.name, depAsset, type);
     return { name: l.name, zIndex: l.zIndex ?? cat.zIndex, path, variant };
   });
@@ -116,22 +157,81 @@ export function groupOfSlot(slot) {
   }
   return null;
 }
+
 // Equipa as peças ligadas por "pairs" (mão única, sem cascata).
-// Em categoria única substitui a peça; em categoria múltipla adiciona se ainda não estiver.
-export function applyPairs(selected, assetId) {
+// Valor: "idDaPeça" (sempre) ou { id, ifEmpty: true } (só se a categoria alvo estiver vazia).
+// "emptyView" é a seleção usada só para checar o "vazio" do ifEmpty (ex.: uma cópia já
+// podada); as alterações são aplicadas em "selected".
+export function applyPairs(selected, assetId, emptyView = selected) {
   const asset = assetsById[assetId];
   if (!asset?.pairs) return selected;
   const out = { ...selected };
-  Object.entries(asset.pairs).forEach(([catId, targetId]) => {
+
+  Object.entries(asset.pairs).forEach(([catId, spec]) => {
+    const targetId = typeof spec === "string" ? spec : spec?.id;
+    const ifEmpty = typeof spec === "object" && !!spec?.ifEmpty;
     const cat = categoriesById[catId];
     const target = assetsById[targetId];
     if (!cat || !target || target.category !== catId) return;
+
+    if (ifEmpty && idsOf(emptyView[catId]).length > 0) return;
+
+    const list = idsOf(out[catId]);
     if (cat.multiple) {
-      const list = idsOf(out[catId]);
       if (!list.includes(targetId)) out[catId] = [...list, targetId];
     } else {
       out[catId] = targetId;
     }
+  });
+  return out;
+}
+
+// Remove os pares das peças removidas (sem cascata: só os pares declarados por elas).
+// Um par só sai se nenhuma peça que CONTINUA equipada ainda o exige. Peças que estão
+// saindo na mesma ação (a origem e os outros pares) não contam como "exigindo".
+// Nunca esvazia categoria required nem remove par com keepOnRemove.
+export function removePairs(selected, removedIds) {
+  const equipped = new Set(Object.values(selected).flatMap(idsOf));
+
+  // pares declarados de uma peça: [{ catId, targetId, keep }]
+  const declared = (pieceId) =>
+    Object.entries(assetsById[pieceId]?.pairs ?? {}).map(([catId, spec]) => ({
+      catId,
+      targetId: typeof spec === "string" ? spec : spec?.id,
+      keep: typeof spec === "object" && !!spec?.keepOnRemove,
+    }));
+
+  // candidatos: pares declarados das peças removidas que estão equipados
+  const candidates = new Set();
+  removedIds.forEach((rid) =>
+    declared(rid).forEach(({ catId, targetId, keep }) => {
+      const cat = categoriesById[catId];
+      if (keep || !cat || !targetId || cat.required) return;
+      if (assetsById[targetId]?.category !== catId) return;
+      if (equipped.has(targetId)) candidates.add(targetId);
+    })
+  );
+
+  // um candidato só sai se nenhuma peça que continua equipada o exige
+  // (repete até estabilizar: manter um candidato pode manter outros)
+  const wants = (pieceId, targetId) => declared(pieceId).some((d) => d.targetId === targetId);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const remaining = [...equipped].filter((id) => !candidates.has(id));
+    [...candidates].forEach((c) => {
+      if (remaining.some((id) => wants(id, c))) {
+        candidates.delete(c);
+        changed = true;
+      }
+    });
+  }
+
+  const out = { ...selected };
+  candidates.forEach((id) => {
+    const catId = assetsById[id].category;
+    if (categoriesById[catId].multiple) out[catId] = idsOf(out[catId]).filter((x) => x !== id);
+    else if (out[catId] === id) out[catId] = null;
   });
   return out;
 }
@@ -163,7 +263,6 @@ export function thumbPath(asset, selected) {
   const t = asset.thumbnail;
   if (!t) return null;
   if (typeof t === "string") return t;
-  const cat = categoriesById[asset.category];
-  const dep = cat.dependsOn && asset.variants ? assetsById[selected[cat.dependsOn]] : null;
-  return (dep && t[dep.id]) || t["*"] || null;
+  const chain = asset.variants ? dependencyChain(asset, selected, "portrait") : [];
+  return matchEntry(t, chain) || null;
 }

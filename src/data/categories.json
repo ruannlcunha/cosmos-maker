@@ -1,8 +1,9 @@
 [
   { "id": "body", "label": "Corpo", "zIndex": 10, "required": true },
   { "id": "arms", "label": "Braços", "zIndex": 20, "required": true, "dependsOn": "body" },
-  { "id": "hand", "label": "Mão", "zIndex": 60, "dependsOn": "arms" },
-  { "id": "head", "label": "Cabeça", "zIndex": 20, "required": true },
+  { "id": "arms_secondary", "label": "Braços (Secundário)", "zIndex": 5, "required": true, "dependsOn": "body" },
+  { "id": "hand", "label": "Mão", "zIndex": 60, "dependsOn": "arms_secondary" },
+  { "id": "head", "label": "Cabeça", "zIndex": 25, "required": true },
   { "id": "ears", "label": "Orelhas", "zIndex": 45 },
   { "id": "eyes", "label": "Olhos", "zIndex": 30 },
   { "id": "eyes_secondary", "label": "Olho Secundário", "zIndex": 30 },
@@ -13,6 +14,10 @@
   { "id": "hair_base", "label": "Cabelo (Base)", "zIndex": 40 },
   { "id": "hair_bangs", "label": "Cabelo (Franja)", "zIndex": 50 },
   { "id": "hair_extra", "label": "Cabelo (Extra)", "zIndex": 3 },
-  { "id": "beard", "label": "Barba", "zIndex": 45 },
-  { "id": "horns", "label": "Chifres", "zIndex": 55 }
+  { "id": "beard", "label": "Barba", "zIndex": 45, "dependsOn": "body" },
+  { "id": "horns", "label": "Chifres", "zIndex": 55 },
+  { "id": "clothes_bottom", "label": "Roupas (Baixo)", "zIndex": 15, "multiple": true, "dependsOn": "body" },
+  { "id": "clothes_top", "label": "Roupas (Cima)", "zIndex": 20, "multiple": true, "dependsOn": "body" },
+  { "id": "sleeves", "label": "Mangas", "zIndex": 45, "multiple": true, "dependsOn": "arms" },
+  { "id": "sleeves_secondary", "label": "Mangas (Secundário)", "zIndex": 6, "multiple": true, "dependsOn": "arms" }
 ]

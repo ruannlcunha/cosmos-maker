@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { manifest, assetsById, categoriesById, slotParent, idsOf, supports, prune, applyPairs, expandSync } from "../data/assets";
+import { manifest, assetsById, categoriesById, slotParent, idsOf, supports, prune, applyPairs, expandSync, removePairs } from "../data/assets";
 import { hslToHex } from "../lib/color";
 import { resolveSlot } from "../lib/slots";
 import { animConfig } from "../lib/anim";
@@ -52,16 +52,23 @@ export const useStore = create((set) => ({
     set((s) => {
       let next;
       let equipped = false;
+      let removed = []; // peças removidas de propósito (seus pares saem junto)
+
       if (categoriesById[cat].multiple) {
         const list = idsOf(s.selected[cat]);
         equipped = id !== null && !list.includes(id);
+        if (id === null) removed = list; // "Remover todos"
+        else if (list.includes(id)) removed = [id]; // desligar uma
         const updated = id === null ? [] : list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
         next = { ...s.selected, [cat]: updated };
       } else {
         equipped = id !== null;
+        if (id === null && s.selected[cat]) removed = [s.selected[cat]]; // "Nenhum"
         next = { ...s.selected, [cat]: id };
       }
-      if (equipped) next = applyPairs(next, id);
+
+      if (removed.length) next = removePairs(next, removed);
+      if (equipped) next = applyPairs(next, id, prune(next)); // pares antes do prune; o ifEmpty olha uma cópia podada
       return withHistory(s, null, { selected: prune(next) });
     }),
 

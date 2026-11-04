@@ -1,8 +1,10 @@
 # Cosmos Maker
 
-Criador de avatares em pixel art que combina o estilo do Picrew com o gerador de personagens do RPG Maker MV. Enquanto você escolhe as peças (corpo, cabelo, roupa, acessórios...), o app monta ao mesmo tempo **três versões** do personagem:
+Plataforma de **criadores (makers)** em pixel art, no estilo do Picrew e do gerador de personagens do RPG Maker MV. Cada maker é uma pasta de dados (JSON), com as suas peças, categorias e **views**: ao escolher uma peça, todas as views do maker são atualizadas ao mesmo tempo. Novos makers entram só criando uma pasta, e a tela inicial os lista sozinha.
 
-| Tipo | Tamanho | Descrição |
+O primeiro maker é o **Avatar Maker**, que monta três views do personagem:
+
+| View | Tamanho | Descrição |
 |---|---|---|
 | **Portrait** | 120×160 | Retrato detalhado. Preview ampliado em escala inteira para ficar nítido. |
 | **Overworld** | 96×128 (frames de 32×32) | Sprite de mapa: 3 colunas (frames de caminhada) × 4 linhas (direções). |
@@ -19,9 +21,9 @@ Cada peça tem uma **paleta de cores** (as cores-chave pintadas no PNG) e você 
 1. [Stack e instalação](#1-stack-e-instalação)
 2. [Estrutura do projeto](#2-estrutura-do-projeto)
 3. [Conceitos fundamentais](#3-conceitos-fundamentais)
-4. [Tamanhos dos sprites (`sizes.json`)](#4-tamanhos-dos-sprites-sizesjson)
+4. [Views e tamanhos (`views` do `maker.json`)](#4-views-e-tamanhos-views-do-makerjson)
 5. [Categorias (`categories.json`)](#5-categorias-categoriesjson)
-6. [Peças (`src/data/assets/*.json`)](#6-peças-srcdataassetsjson)
+6. [Peças (`src/data/makers/<maker>/assets/*.json`)](#6-peças-srcdataassetsjson)
 7. [Paleta de cores da peça (`palette`)](#7-paleta-de-cores-da-peça-palette)
 8. [Resolução dos arquivos de imagem (`src`)](#8-resolução-dos-arquivos-de-imagem-src)
 9. [Camadas (`layers`) e ordem de empilhamento](#9-camadas-layers-e-ordem-de-empilhamento)
@@ -61,45 +63,49 @@ npm run dev
 ```
 public/logo.png                 ← logo do app (favicon, referenciado no index.html)
 public/assets/                  ← suas imagens (PNG). A organização das pastas é livre.
-  portrait/ ...
-  overworld/ ...
-  battle/ ...
 
 src/
   main.jsx
   App.jsx                       ← só monta o roteador (RouterProvider)
-  router.jsx                    ← rotas (HashRouter): / e /avatar
+  router.jsx                    ← rotas: "/" (início) + uma rota por maker (gerada das pastas)
+  index.css                     ← estilos globais
   screens/
-    HomeScreen.jsx              ← tela inicial
-    AvatarScreen.jsx            ← criador de avatar (desktop e mobile)
+    HomeScreen.jsx              ← tela inicial: lista os makers por grupo (dinâmica)
+    MakerScreen.jsx             ← tela de QUALQUER maker (desktop e mobile)
+    screens.css                 ← estilos das telas (início e views extras)
     index.js
-  index.css                     ← todos os estilos
   data/
-    sizes.json                  ← tamanhos dos três tipos de sprite
-    categories.json             ← categorias de peças (ordem = ordem do dropdown)
-    palettes.json               ← paletas prontas (conjuntos de cores)
-    credits.json                ← créditos dos assets (mostrados no modal "Créditos")
-    random.json                 ← regras do botão Aleatório para cores (paletas permitidas, cores fixas)
-    manifest.js                 ← junta os arquivos, valida e avisa no console
-    assets.js                   ← índices e funções de regra (supports, getLayers, applyPairs...)
-    assets/                     ← uma ou mais listas de peças (.json), em qualquer subpasta
-      body.json
-      outfit.json
-      ...
+    palettes.json               ← paletas prontas (compartilhadas por todos os makers)
+    credits.json                ← créditos (modal "Créditos")
+    srcKeys.js                  ← escolhe a entrada de um mapa de src/thumbnail (chaves compostas e curingas)
+    buildMaker.js               ← monta e VALIDA um maker a partir dos arquivos da pasta dele
+    registry.js                 ← descobre as pastas de makers (import.meta.glob) e agrupa para a tela inicial
+    assets.js                   ← índices e regras do MAKER ATIVO (supports, getLayers, applyPairs...)
+    makers/
+      avatar-maker/             ← um maker = uma pasta
+        maker.json              ← identidade (nome, url, grupo...) e views (tamanhos)
+        categories.json         ← categorias de peças (ordem = ordem do dropdown)
+        random.json             ← regras do botão Aleatório (opcional)
+        assets/                 ← listas de peças (.json), em qualquer subpasta
+          body.json
+          outfit.json
+          ...
+      outro-maker/ ...
+      _template/                ← modelo para copiar (pastas com "_" são ignoradas)
   lib/
     color.js                    ← conversões HEX/RGB/HSL
     slots.js                    ← resolve a cor final de cada slot (sombras automáticas)
+    frames.js                   ← tamanho dos quadros de cada view (frameInfo, hasFrames, colsOf)
+    anim.js                     ← lê a config de animação da view, monta os quadros (animado/estático)
     layers.js                   ← carrega PNG, mapeia pixels → paleta, recolore (camada sem imagem = vazia)
-    compose.js                  ← empilha as camadas de todas as peças em um canvas
-    useComposite.js             ← hook React: gera o canvas final de um tipo
+    compose.js                  ← empilha as camadas de todas as peças em uma sheet
+    useComposite.js             ← hook: monta a sheet de TODAS as views do maker ativo
     useViewport.js              ← largura/altura da janela (layout mobile e escalas)
     presets.js                  ← aplica paletas prontas
-    randomColors.js             ← sorteio de cores do Aleatório, guiado pelo random.json
-    anim.js                     ← lê a config de animação do sizes.json, monta os quadros (animado/estático)
-    frames.js                   ← tamanho dos quadros de cada tipo (frameInfo, hasFrames)
+    randomColors.js             ← sorteio de cores do Aleatório, guiado pelo random.json do maker
     exportImage.js              ← PNG/WebP/JPEG, frames, GIF, ZIP
   store/
-    useStore.js                 ← estado, histórico, aleatório, salvar/carregar
+    useStore.js                 ← uma store POR MAKER (estado, histórico, aleatório, salvar/carregar)
   components/
     AssetPicker.jsx             ← grade de peças + lista de camadas (categorias múltiplas)
     CategorySelect.jsx          ← dropdown de categorias
@@ -109,12 +115,64 @@ src/
     PresetSwatches.jsx          ← paletas prontas
     CanvasView.jsx              ← mostra um canvas em escala inteira
     OpenableImage.jsx           ← imagem invisível sobre o preview (botão direito / segurar abre ou salva)
-    SpriteCard.jsx              ← card de overworld/battle (animado/bruto)
-    SpritePreview.jsx           ← animação do sprite
+    SpriteCard.jsx              ← card de uma view (animado/estático/bruto)
+    SpritePreview.jsx           ← animação da view
     ExportBar.jsx               ← exportação
     Toolbar.jsx                 ← desfazer, refazer, aleatório, salvar, carregar
-    CreditsModal.jsx            ← botão "Créditos" (canto da tela) e o modal
+    CreditsModal.jsx            ← botão "Créditos" e o modal
 ```
+
+### Makers
+
+Um **maker** é um criador completo (avatar, plano da alma, círculo mágico...). Cada um é uma **pasta** em `src/data/makers/`, com os seus próprios dados, e todos seguem a mesma regra: ao escolher uma peça, **todas as views** do maker são atualizadas.
+
+- **Nada a registrar em código.** O app lê as pastas: cada maker ganha uma rota (o campo `url`) e um botão na tela inicial.
+- **Isolamento.** Ids de peças, de categorias e nomes de slots de cor valem **dentro do maker**. Dois makers podem ter uma peça `body_1` ou um slot `pele` sem conflito.
+- **Compartilhado:** `palettes.json` (paletas prontas), `credits.json` e todo o código.
+- **Estado por maker.** Cada maker tem o seu personagem, histórico, FPS e modos de visualização. Ir para a tela inicial e entrar de novo mantém tudo (até recarregar a página).
+- **Maker ativo.** Ao entrar na rota de um maker, o app o "ativa" (`activateMaker` em `assets.js`): os índices (peças, categorias, slots) passam a refletir esse maker. Só um maker fica ativo por vez.
+- Pastas que começam com `_` (como `_template`) são ignoradas.
+
+#### `maker.json`
+
+```json
+{
+  "id": "avatar-maker",
+  "name": "Avatar Maker",
+  "description": "Personagens em pixel art: portrait, overworld e battle.",
+  "group": "Personagens",
+  "icon": "🧑",
+  "order": 1,
+  "url": "/avatar",
+  "thumbView": "portrait",
+  "views": [
+    { "id": "portrait", "label": "Portrait", "w": 360, "h": 160, "frame": { "w": 120, "h": 160 }, "fps": 3 },
+    { "id": "overworld", "label": "Overworld", "w": 192, "h": 256, "frame": 64, "sequence": [0, 1, 2, 1],
+      "rows": ["baixo", "esquerda", "direita", "cima"] },
+    { "id": "battle", "label": "Battle", "w": 576, "h": 96, "frame": 96 }
+  ]
+}
+```
+
+| Campo | Obrigatório | Significado |
+|---|---|---|
+| `id` | não | Identificador do maker. Padrão: o nome da pasta. Único no projeto. |
+| `name` | não | Nome mostrado na tela inicial e no topo do criador. Padrão: o `id`. |
+| `description` | não | Texto curto do botão na tela inicial. |
+| `group` | não | Seção da tela inicial onde o botão aparece (ex.: `"Personagens"`, `"Cenas"`). Makers com o mesmo grupo ficam juntos. Padrão: `"Makers"`. O título da seção só aparece quando há mais de um grupo. |
+| `icon` | não | Emoji (`"🧑"`) ou caminho de imagem em `public/` (`"icons/avatar.png"`). Sem ícone, usa a inicial do nome. |
+| `order` | não | Ordem na tela inicial (menor primeiro). Padrão: 999; empate: ordem alfabética do nome. |
+| `url` | não | Rota do maker. Padrão: `/<id>`. Única; `/` é reservada. Fica no formato `https://seusite/#<url>`. |
+| `thumbView` | não | View usada nas miniaturas das peças. Padrão: a **primeira** view. |
+| `views` | **sim** | Lista de views do maker (ver [seção 4](#4-views-e-tamanhos-views-do-makerjson)). Pelo menos uma. |
+
+#### Tela inicial
+
+A tela inicial lista os makers encontrados, agrupados por `group`. Criar um maker novo (copiando `_template`) adiciona o botão sozinho.
+
+#### Passos para criar um maker
+
+Ver a receita [18.16](#18-receitas-como-adicionar-coisas-novas).
 
 ---
 
@@ -122,7 +180,7 @@ src/
 
 **Categoria** – um "tipo de peça" (Corpo, Roupa, Cabelo, Acessórios...). Definida em `categories.json`.
 
-**Peça (asset)** – um item escolhível dentro de uma categoria (ex.: "Cabelo 2"). Definida em `src/data/assets/*.json`.
+**Peça (asset)** – um item escolhível dentro de uma categoria (ex.: "Cabelo 2"). Definida em `src/data/makers/<maker>/assets/*.json`.
 
 **Camada (layer)** – cada peça tem uma ou mais camadas de imagem (ex.: cabelo de trás e cabelo da frente). Todas são desenhadas em ordem de `zIndex`.
 
@@ -150,47 +208,55 @@ estado (peças escolhidas + cores + sombras destravadas)
 
 ---
 
-## 4. Tamanhos dos sprites (`sizes.json`)
+## 4. Views e tamanhos (`views` do `maker.json`)
+
+Uma **view** é uma das telas de preview do maker: um tipo de imagem que a mesma escolha de peças gera. No avatar são três (portrait, overworld, battle); outro maker pode ter só uma (`normal`), duas (`normal` e `pixel`) ou quantas quiser. **Os ids das views são livres** e são as chaves usadas no `src` das peças (`"src": { "portrait": "...", "overworld": "..." }`).
 
 ```json
-{
-  "portrait":  { "w": 120, "h": 160 },
-  "overworld": { "w": 96,  "h": 128, "frame": 32, "fps": 6, "sequence": [0, 1, 2, 1], "staticFrame": 0 },
-  "battle":    { "w": 576, "h": 96,  "frame": 96, "fps": 8 }
-}
+"views": [
+  { "id": "portrait",  "label": "Portrait",  "w": 360, "h": 160, "frame": { "w": 120, "h": 160 }, "fps": 3 },
+  { "id": "overworld", "label": "Overworld", "w": 192, "h": 256, "frame": 64, "fps": 3,
+    "sequence": [0, 1, 2, 1], "staticFrame": 0, "rows": ["baixo", "esquerda", "direita", "cima"] },
+  { "id": "battle",    "label": "Battle",    "w": 576, "h": 96,  "frame": 96, "fps": 3 }
+]
 ```
 
-| Campo | Significado |
-|---|---|
-| `w`, `h` | Largura e altura do PNG **inteiro** (a sheet completa). Em tipos com `frame`, `w` define a quantidade **padrão** de colunas (`w / largura do quadro`); peças podem ter outra quantidade (ver abaixo). |
-| `frame` | Tamanho de cada quadro. **Número = quadrado** (ex.: `32` → 32×32). Para quadros retangulares, como o portrait, use `{ "w": 120, "h": 160 }`. Colunas = `w / largura do quadro`, linhas = `h / altura do quadro`. Atenção: `"frame": 120` significa 120×120; se a altura da sheet for 160, a imagem aparece cortada e o quadro quadrado (o manifest avisa no console). **Se omitido, o tipo é uma imagem única**: não há animação e os botões Animado/Estático/Bruto não aparecem (nem os botões de frames e GIF na exportação). |
-| `fps` | Opcional. Velocidade **padrão** da animação, em quadros por segundo. Sem ele, usa 6. O usuário pode trocar no card do sprite. |
-| `sequence` | Opcional. Ordem das **colunas** na animação. Sem ele, toca todas em ordem (0, 1, 2...). Ex.: `[0, 1, 2, 1]` para caminhada de ida e volta. Só vale quando a sheet combinada tem a quantidade padrão de colunas; com outra quantidade, toca todas em ordem. |
-| `staticFrame` | Opcional. Coluna mostrada no modo **Estático**. Padrão `0` (primeiro quadro). |
+| Campo | Obrigatório | Significado |
+|---|---|---|
+| `id` | sim | Identificador da view (chave do `src` das peças). Único no maker. |
+| `label` | não | Nome mostrado no card de preview e na exportação. Padrão: o `id`. |
+| `w`, `h` | sim | Largura e altura do PNG **inteiro** (a sheet completa). Em views com `frame`, `w` define a quantidade **padrão** de colunas (`w / largura do quadro`); peças podem ter outra quantidade (ver abaixo). |
+| `frame` | não | Tamanho de cada quadro. **Número = quadrado** (ex.: `32` → 32×32). Para quadros retangulares, como o portrait, use `{ "w": 120, "h": 160 }`. Colunas = `w / largura do quadro`, linhas = `h / altura do quadro`. Atenção: `"frame": 120` significa 120×120; se a altura da sheet for 160, a imagem aparece cortada (o console avisa). **Se omitido, a view é uma imagem única**: não há animação, e os botões Animado/Estático/Bruto (e os botões de frames e GIF na exportação) não aparecem. |
+| `fps` | não | Velocidade **padrão** da animação, em quadros por segundo. Sem ele, usa 6. O usuário pode trocar no card. |
+| `sequence` | não | Ordem das **colunas** na animação. Sem ele, toca todas em ordem (0, 1, 2...). Ex.: `[0, 1, 2, 1]` para caminhada de ida e volta. Só vale quando a sheet combinada tem a quantidade padrão de colunas; com outra quantidade, toca todas em ordem. |
+| `staticFrame` | não | Coluna mostrada no modo **Estático**. Padrão `0` (primeiro quadro). |
+| `rows` | não | Nomes das **linhas** da sheet (um por linha), ex.: `["baixo", "esquerda", "direita", "cima"]`. Dão nome aos frames exportados (`baixo_1`, `cima_3`...), geram as legendas sob a animação e o seletor de linha do GIF. Sem `rows`, os frames se chamam `frame_N`. |
 
-**Overworld:** 3 colunas × 4 linhas. Ordem das linhas (padrão RPG Maker MV): **baixo, esquerda, direita, cima**.
+> **Ainda não implementados** (próxima etapa): `antialiasing` (view com arte suavizada, recolor tolerante e exibição com suavização) e `smooth` (reduzir views grandes com suavização). Já podem ser escritos no `maker.json`; por ora são ignorados.
 
-**Battle:** 6 colunas × 1 linha.
+**Overworld (padrão RPG Maker MV):** 3 colunas × 4 linhas, linhas baixo, esquerda, direita, cima. **Battle:** 6 colunas × 1 linha. Nos makers novos, o desenho das sheets é livre: o app só precisa do `frame`.
 
-**Portrait animado (futuro):** para animar o portrait, aumente `w`/`h` para o tamanho da sheet e adicione `frame`. Ex.: 4 quadros lado a lado: `"portrait": { "w": 480, "h": 160, "frame": { "w": 120, "h": 160 }, "fps": 6 }`. Refaça os PNGs do portrait com o novo tamanho. Os botões de visualização e exportação aparecem sozinhos.
+**Portrait animado:** para animar o portrait, aumente `w`/`h` para o tamanho da sheet e adicione `frame`. Ex.: 3 quadros lado a lado: `"w": 360, "h": 160, "frame": { "w": 120, "h": 160 }`. Os botões de visualização e exportação aparecem sozinhos.
 
-> Tipos **sem** `frame` (hoje o portrait): todos os PNGs devem ter **exatamente** `w × h`. O app desenha cada imagem no canto superior esquerdo (0,0): imagem maior é cortada, menor deixa o resto vazio. Em tipos **com** `frame`, a **altura** deve ser `h` e a **largura** pode variar por peça (ver abaixo). Tamanhos inesperados geram aviso no console.
+> Views **sem** `frame`: todos os PNGs devem ter **exatamente** `w × h`. O app desenha cada imagem no canto superior esquerdo (0,0): imagem maior é cortada, menor deixa o resto vazio. Em views **com** `frame`, a **altura** deve ser `h` e a **largura** pode variar por peça (ver abaixo). Tamanhos inesperados geram aviso no console.
 
 ### Quantidade de quadros por peça
 
-Em tipos com `frame`, as peças **não precisam** ter a mesma quantidade de colunas. O app descobre quantos quadros cada PNG tem pela **largura da imagem** (`largura / largura do quadro`), sem configuração nenhuma.
+Em views com `frame`, as peças **não precisam** ter a mesma quantidade de colunas. O app descobre quantos quadros cada PNG tem pela **largura da imagem** (`largura / largura do quadro`), sem configuração nenhuma.
 
 - Corpo do battle com 6 quadros: PNG de 576×96. Olho com 12 quadros: PNG de 1152×96.
-- A **altura** é a do tipo (`h`). A largura deve ser múltipla da largura do quadro (senão há aviso no console).
+- A **altura** é a da view (`h`). A largura deve ser múltipla da largura do quadro (senão há aviso no console).
 - A **sheet combinada** (a que aparece em **Bruto**, anima e é exportada) tem o **menor múltiplo comum** das quantidades das peças equipadas: 6 e 12 → 12 colunas. Peças com menos quadros **se repetem**: o corpo toca 2 vezes enquanto o olho toca os 12. Com 6 e 8 quadros, são 24 colunas (6 repete 4 vezes, 8 repete 3).
 - Uma peça de **1 quadro** (largura = largura do quadro) fica parada e combina com qualquer quantidade (útil para acessórios estáticos).
 - Limite de **64 colunas**. Acima disso, o app usa a maior quantidade e avisa no console (algumas peças deixam de repetir de forma exata).
-- O FPS é o mesmo para todas as peças. A `sequence` do `sizes.json` só vale quando a sheet combinada tem a quantidade padrão de colunas.
+- O FPS é o mesmo para todas as peças. A `sequence` da view só vale quando a sheet combinada tem a quantidade padrão de colunas.
 - Camadas vazias (`""`) não entram na conta.
 
 ---
 
 ## 5. Categorias (`categories.json`)
+
+> Fica na pasta do maker: `src/data/makers/<maker>/categories.json`. As categorias valem só para esse maker.
 
 Lista (array). **A ordem do array é a ordem no dropdown** e também a ordem de desempate de empilhamento.
 
@@ -215,9 +281,9 @@ Lista (array). **A ordem do array é a ordem no dropdown** e também a ordem de 
 
 ---
 
-## 6. Peças (`src/data/assets/*.json`)
+## 6. Peças (`makers/<maker>/assets/*.json`)
 
-Qualquer `.json` dentro de `src/data/assets/` (inclusive subpastas) é carregado **automaticamente**. Cada arquivo é um array de peças (ou um objeto `{ "assets": [...] }`). Os arquivos são lidos em ordem alfabética do caminho, e essa é a ordem das peças na grade. Para controlar a ordem, prefixe os nomes (`01_casual.json`).
+Qualquer `.json` dentro de `src/data/makers/<maker>/assets/` (inclusive subpastas) é carregado **automaticamente**. Cada arquivo é um array de peças (ou um objeto `{ "assets": [...] }`). Os arquivos são lidos em ordem alfabética do caminho, e essa é a ordem das peças na grade. Para controlar a ordem, prefixe os nomes (`01_casual.json`).
 
 Você pode organizar como quiser: `body.json`, `outfit/casual.json`, `outfit/formal.json`...
 
@@ -235,8 +301,8 @@ Você pode organizar como quiser: `body.json`, `outfit/casual.json`, `outfit/for
 | `variantAs` | não | (em peças de **corpo**) "para este tipo, as peças dependentes me tratam como outro corpo". Ver [seção 11](#11-reaproveitar-sprites-entre-corpos-e-entre-tipos). |
 | `pairs` | não | Equipa automaticamente peças de outras categorias ao escolher esta. Ver [seção 12](#12-peças-pareadas-pairs). |
 | `thumbnail` | não | Imagem usada na **miniatura** da peça na grade de escolha, relativa a `public/assets/` (ex.: `"miniatures/head/head_1.png"`). Aceita texto ou mapa por corpo `{ idDoCorpo: caminho, "*": caminho }`. É recolorida com a `palette` da peça (pixels com as cores-chave mudam; os demais ficam como estão) e mostrada inteira, em qualquer tamanho. Vazio (`""`), ausente ou arquivo inexistente: usa o portrait. |
-| `sprites` | legado | Atalho antigo para reaproveitar arquivos de outra peça (só vale quando o `src` do tipo **não** é declarado). Prefira `src` + `variantAs`. |
-| `folder` | legado | Subpasta usada pela convenção antiga de nomes (só vale quando o `src` do tipo **não** é declarado). |
+
+
 
 ### Exemplo mínimo
 
@@ -281,7 +347,7 @@ Cada entrada liga **uma cor-chave do PNG** a **um slot editável**.
 | `label` | sim | Nome mostrado no painel de cores. |
 | `parent` | não | Torna este slot uma **sombra** do slot indicado. Enquanto travada, a cor é calculada a partir do pai. Aceita cadeia (sombra 2 com parent = sombra 1). Ver [seção 14](#14-sistema-de-cores-sombras-cadeado-e-recolor). |
 | `preset` | não | Liga a cor às paletas prontas. Forma completa: `{ "group": "skin", "id": 1 }` (grupo e posição no conjunto). Forma curta: `"preset": "hair"` (equivale a `id: 1`). Sem `preset`: slots comuns usam o grupo `generic`; sombras (com `parent`) herdam o grupo do pai. Ver [seção 15](#15-paletas-prontas-palettesjson). |
-| `syncTo` | não | Slot (ou lista de slots) que recebe a mesma cor quando **este** slot é alterado. Ligação de mão única. Ver [seção 13](#13-cores-ligadas-syncto). |
+| `syncTo` | não | Slot (ou lista de slots) que recebe a mesma cor quando **este** slot é alterado. Ligação de mão única. Aceita **padrões com `*`** (ex.: `"shirt_*"` liga todos os slots `shirt_...`). Ver [seção 13](#13-cores-ligadas-syncto). |
 
 **Regras importantes:**
 
@@ -297,7 +363,7 @@ Cada entrada liga **uma cor-chave do PNG** a **um slot editável**.
 - Fundo transparente.
 - **Sem anti-aliasing** e com as cores-chave exatas (um tom ligeiramente diferente não será recolorido).
 - Pixels totalmente transparentes (alpha 0) são ignorados. Pixels com alpha parcial e cor exata são recoloridos mantendo o alpha original.
-- Tamanho exatamente igual ao definido em `sizes.json` para o tipo.
+- Tamanho exatamente igual ao definido em `views` do `maker.json` para o tipo.
 
 ---
 
@@ -318,33 +384,16 @@ O app **não monta nomes de arquivo sozinho** quando o `src` está declarado. Os
 | Valor de `src[tipo]` | Resultado |
 |---|---|
 | **string** | Esse arquivo, para qualquer corpo. |
-| **mapa** `{ idDoCorpo: caminho }` | Usa a entrada do corpo equipado (ver `variantAs`); se não houver, usa a entrada `"*"` (curinga). Sem nenhuma das duas → camada vazia. |
+| **mapa** `{ chave: caminho }` | Usa a entrada que casa com as peças equipadas de que a peça depende. Chave simples = id da dependência direta (ex.: o corpo); chaves compostas `"arms_down\|body_fem_slim"`, curingas `*` e `body_fem_*` são aceitos (ver [seção 10](#10-categorias-dependentes-dependson--variants), "Dependência em cadeia"). `"*"` = qualquer. Sem nenhuma chave que sirva → camada vazia. |
 | **`""`** (texto vazio) | **Camada vazia**, sem aviso. Use para um tipo que ainda não existe (ex.: `"overworld": ""`). |
-| **chave ausente** | Cai na **convenção antiga** (ver abaixo). Se o arquivo não existir → camada vazia com aviso no console. |
+| **chave ausente** | **Camada vazia**, sem aviso. |
 
 ### Onde fica o `src`
 
 - **Peça sem `layers`:** `src` na própria peça.
 - **Peça com `layers`:** `src` dentro de **cada camada**. O `src` da peça é ignorado quando há `layers`.
 
-### Convenção antiga (fallback)
-
-Só é usada para os tipos em que o `src` **não** foi declarado:
-
-```
-{tipo}/{folder ?? categoria}/{id}[_{camada}][__{idDoCorpo}].png
-```
-
-| Peça tem... | Arquivo |
-|---|---|
-| nada | `hair_01.png` |
-| só `layers` | `hair_02_back.png` |
-| só `variants` | `outfit_01__body_01.png` |
-| os dois | `arms_1_back__body_slim.png` |
-
-Com o campo legado `sprites`, o `{id}` e o `{idDoCorpo}` dessa convenção são trocados pelos ids indicados. Quando todas as peças tiverem `src`, esse fallback pode ser removido.
-
-### Camadas vazias (sem placeholder)
+### Camadas vazias
 
 Uma camada **sem imagem** simplesmente não é desenhada. O app não preenche mais nada no lugar (os antigos blocos coloridos de teste foram removidos).
 
@@ -352,7 +401,7 @@ Uma camada **sem imagem** simplesmente não é desenhada. O app não preenche ma
 |---|---|
 | `src.<tipo>` é `""` | Camada vazia, **sem aviso**. |
 | Mapa sem entrada para o corpo e sem `"*"` | Camada vazia (o manifest avisa ao carregar). |
-| Chave do tipo **ausente** no `src` | Tenta a convenção antiga; se o arquivo não existir, camada vazia com aviso no console. |
+| Chave da view **ausente** no `src` | Camada vazia, sem aviso. |
 | Caminho preenchido, mas o arquivo não existe | Camada vazia, com aviso no console mostrando a URL esperada. |
 
 Uma peça com um tipo vazio continua aparecendo na lista e funcionando nos outros tipos. Ex.: com `"overworld": ""` ela aparece no portrait, e o overworld fica sem a peça.
@@ -468,6 +517,48 @@ Use quando uma peça precisa de **uma imagem diferente para cada corpo** (ex.: r
 ]
 ```
 
+### Dependência em cadeia (ex.: braços → corpo, mangas → braços → corpo)
+
+Uma categoria pode depender de outra que, por sua vez, depende de uma terceira. Ex.: `sleeves` depende de `arms`, que depende de `body`. A manga precisa variar conforme os braços **e** conforme o corpo.
+
+```json
+[
+  { "id": "body",    "label": "Corpo",   "zIndex": 10, "required": true },
+  { "id": "arms",    "label": "Braços",  "zIndex": 15, "dependsOn": "body" },
+  { "id": "sleeves", "label": "Mangas",  "zIndex": 18, "dependsOn": "arms" }
+]
+```
+
+- `variants` da peça lista só os ids da dependência **direta** (as `arms` compatíveis).
+- Os mapas de `src` (e de `thumbnail`) aceitam **chaves compostas**: segmentos separados por `|`. O **1º segmento é a dependência direta** (arms), o **2º é a dependência dela** (body), e assim por diante.
+
+```json
+"portrait": {
+  "arms_down|body_masc_*":   "portrait/sleeves/sleeves_1_down_masc.png",
+  "arms_down|body_fem_*":    "portrait/sleeves/sleeves_1_down_fem.png",
+  "arms_2|body_fem_slim":    "portrait/sleeves/sleeves_1_arms2_fem_slim.png",
+  "arms_2|*":                "portrait/sleeves/sleeves_1_arms2.png",
+  "arms_waist":              "portrait/sleeves/sleeves_1_waist.png",
+  "*":                       ""
+}
+```
+
+| Chave | Casa com |
+|---|---|
+| `arms_down\|body_fem_slim` | arms_down **e** body_fem_slim |
+| `arms_down\|*` | arms_down com qualquer corpo |
+| `arms_down` | arms_down (qualquer corpo): é a forma antiga, só o 1º segmento |
+| `*\|body_fem_slim` | qualquer braço, só com body_fem_slim |
+| `body_fem_*` (curinga dentro do id) | todos os ids que começam com `body_fem_` |
+| `*` | qualquer combinação |
+
+- Vence a chave **mais específica**; segmentos da esquerda pesam mais. Empates: a primeira escrita.
+- `""` como valor = camada vazia nessa combinação.
+- `variantAs` vale em cada elo da cadeia (ex.: `arms_2` com `variantAs: { "overworld": "arms_down" }` faz as mangas tratarem `arms_2` como `arms_down` no overworld).
+- O manifest avisa as **combinações válidas** (braços compatíveis × corpos compatíveis com esses braços) sem entrada e sem curinga.
+- Ao **trocar o corpo**: os braços incompatíveis saem. Se o corpo novo tem um par para os braços (`pairs`), o novo braço entra e as mangas compatíveis com ele são **mantidas** (passam a usar o PNG da combinação nova). Sem braço substituto, as mangas que dependiam dele saem junto. O `prune` só roda depois de aplicar os pares.
+- Cada elo da cadeia precisa ser uma categoria de escolha única, e as categorias devem estar em ordem em `categories.json` (body antes de arms antes de sleeves).
+
 ### Regras e cuidados
 
 - A categoria da qual se depende (`dependsOn`) deve vir **antes** em `categories.json`.
@@ -544,12 +635,32 @@ Exemplo: olho esquerdo equipa o direito correspondente.
 
 ### Formato
 
-`"pairs": { "idDaCategoriaAlvo": "idDaPeçaAlvo", ... }`. Aceita várias categorias: `{ "eye_right": "eye_right_3", "eyebrow_right": "brow_right_2" }`.
+`"pairs": { "idDaCategoriaAlvo": <alvo>, ... }`, onde `<alvo>` é:
+
+| Forma | Significado |
+|---|---|
+| `"idDaPeça"` | Equipa a peça alvo **sempre** (substitui, em categoria única). |
+| `{ "id": "idDaPeça", "ifEmpty": true }` | Equipa a peça alvo **só se a categoria alvo estiver vazia**. Se já houver algo equipado nela, não mexe. |
+| `{ "id": "idDaPeça", "keepOnRemove": true }` | Ao **remover** a peça de origem, este par **não** é removido junto (ver abaixo). Pode ser combinado com `ifEmpty`. |
+
+Aceita várias categorias: `{ "eye_right": "eye_right_3", "hand": { "id": "hand_1", "ifEmpty": true } }`.
+
+Com `ifEmpty`, "vazia" é avaliada como se as peças que deixaram de combinar já tivessem sido removidas (`prune`), mas a remoção real só acontece **depois** de aplicar os pares. Assim, uma peça que dependia da substituída (ex.: a manga, quando o braço é trocado pelo par do novo corpo) é **mantida** se for compatível com a nova peça. Ex.: ao trocar o corpo, os braços atuais são mantidos se ainda servem para o novo corpo; se não servem, o par padrão entra no lugar e as mangas compatíveis com ele continuam. Em categoria **múltipla**, "vazia" significa que não há nenhuma peça equipada na categoria.
 
 ### Comportamento
 
-- Roda **somente ao equipar** (não ao remover). "Nenhum" no olho esquerdo não remove o direito.
-- Em categoria **única**, substitui a peça atual da categoria alvo. Em categoria **múltipla**, adiciona se ainda não estiver equipada.
+- **Equipar** a peça de origem equipa os pares. **Remover** a peça de origem remove os pares **dela** (os declarados no `pairs` dessa peça), nestes casos: botão **Nenhum**, desligar a peça (categoria múltipla ou o X da lista de camadas) e **Remover todos**. Ao limpar uma categoria inteira, os pares de **todas** as peças removidas saem junto.
+- A remoção do par é **conservadora**:
+  - só remove o par **declarado** (o `id` do `pairs`) e **só se ele estiver equipado**. Se você trocou o olho direito por outro modelo, remover o esquerdo não mexe nele;
+  - **não remove** se outra peça que **continua equipada** também tem esse mesmo par. Peças que estão saindo na mesma ação (a origem e os outros pares removidos junto) **não contam**: se a camisa tem como pares a manga e a manga secundária, e a manga também tem a secundária como par, remover a camisa remove as **duas**;
+  - **não** remove peças de categorias `required`;
+  - **não** vale ao **trocar** uma peça por outra (a nova só aplica os pares dela) nem quando o `prune` remove uma peça incompatível;
+  - **sem cascata**: os pares do par removido não são removidos;
+  - o par não remove a peça de origem (mão única): remover o olho direito nunca remove o esquerdo.
+- Use `keepOnRemove: true` no par que deve **ficar** mesmo quando a origem for removida. Atenção com `ifEmpty`: se a mão já estava equipada antes dos braços (então o par não foi aplicado) e o `id` do par é a mesma mão, remover os braços remove essa mão; use `keepOnRemove` se não quiser isso.
+- Exemplo (cadeia de pares): `shirt_1` com `pairs: { sleeves: "sleeves_1", sleeves_secondary: "sleeves_secondary_1" }` e `sleeves_1` com `pairs: { sleeves_secondary: "sleeves_secondary_1" }`. Remover a camisa remove `sleeves_1` e `sleeves_secondary_1`. Remover só `sleeves_1` remove também a secundária (par dela).
+- Tudo (remoção da origem e dos pares) é **um único passo** do desfazer.
+- Em categoria **única**, substitui a peça atual da categoria alvo (a menos que use `ifEmpty` e já haja uma peça). Em categoria **múltipla**, adiciona se ainda não estiver equipada.
 - **Sem cascata:** os `pairs` da peça alvo só valem quando **você** a escolhe diretamente (evita laços infinitos).
 - Vale no clique, no botão **Aleatório** e na miniatura (a miniatura da peça X já mostra o par).
 - **Não** vale ao **carregar um JSON** salvo: o arquivo já guarda o estado exato, inclusive olhos diferentes.
@@ -583,6 +694,28 @@ Exemplo: cor do olho esquerdo acompanha o direito.
   { "key": "#2a5ba5", "slot": "olho_d_sombra", "label": "Olho (sombra)", "parent": "olho_d" }
 ]
 ```
+
+### Padrões com `*` (vários slots de uma vez)
+
+Em vez de listar cada slot, use um padrão com `*`. Ao mudar a cor do slot de origem, **todos os slots cujo nome casa com o padrão** recebem a mesma cor.
+
+```json
+"palette": [
+  { "key": "#555155", "slot": "shirt_1", "label": "Tecido", "syncTo": ["shirt_*"] },
+  { "key": "#4C464B", "slot": "shirt_1_shadow_1", "label": "Tecido (sombra 1)", "parent": "shirt_1", "syncTo": ["shirt_*_shadow_1"] },
+  { "key": "#3C373B", "slot": "shirt_1_shadow_2", "label": "Tecido (sombra 2)", "parent": "shirt_1_shadow_1", "syncTo": ["shirt_*_shadow_2"] }
+]
+```
+
+Mudar `shirt_1` também muda `shirt_2`, `shirt_3`, etc. (de qualquer peça).
+
+- O `*` vale por qualquer sequência de caracteres e pode aparecer em qualquer posição (`"shirt_*"`, `"*_cloth"`, `"shirt_*_shadow_1"`). Pode misturar nomes exatos e padrões na mesma lista.
+- O **próprio slot de origem nunca é alvo** do seu padrão.
+- **Principal só casa com principal, sombra só casa com sombra.** Um padrão num slot principal ignora slots que são sombras (têm `parent`), e um padrão numa sombra só casa com outras sombras. Isso evita que `"shirt_*"` copie a cor principal para as sombras. As sombras têm o seu próprio `syncTo`, como no exemplo. Nomes exatos (sem `*`) não passam por esse filtro.
+- Os slots são lidos de **todas as peças do projeto**, equipadas ou não. Se o alvo ainda não está equipado, a cor fica guardada e aparece quando ele for equipado.
+- **Ligação de mão única:** só o slot que declara o `syncTo` propaga. Para um grupo em que **qualquer** slot muda todos os outros, declare o mesmo padrão em todas as peças do grupo. Para que só o `shirt_1` mande, declare só nele.
+- Continua **sem cascata**: o que foi copiado não dispara os `syncTo` do destino.
+- O manifest avisa se um padrão não casa com nenhum outro slot.
 
 ### Regras
 
@@ -695,29 +828,29 @@ Conjuntos de cores aplicados com um clique. Um preset define a cor principal **e
 
 ### Telas e navegação
 
-O app usa `HashRouter` (`createHashRouter`), então funciona em hospedagem estática (GitHub Pages etc.) sem configuração de servidor. As rotas ficam em `src/router.jsx`:
+O app usa `HashRouter` (`createHashRouter`), então funciona em hospedagem estática (GitHub Pages etc.) sem configuração de servidor. As rotas são montadas em `src/router.jsx`:
 
 | Rota | Tela |
 |---|---|
-| `/` | **Tela inicial** (`HomeScreen`): menu com as ferramentas. Hoje só "Criador de Avatar". |
-| `/avatar` | **Criador de avatar** (`AvatarScreen`). |
+| `/` | **Tela inicial** (`HomeScreen`): botões dos makers, agrupados por `group`. |
+| `url` de cada maker (ex.: `/avatar`) | **Criador** (`MakerScreen`) desse maker. Uma rota por pasta de `makers/`. |
 | `*` (qualquer outra) | Redireciona para `/`. |
 
 Endereços reais: `https://seusite/#/` e `https://seusite/#/avatar`.
 
-- O estado do personagem (peças, cores, histórico, FPS, modos de visualização) mora no Zustand, **fora das telas**. Sair para a tela inicial e voltar mantém o personagem.
-- A tela inicial é montada a partir da lista `TOOLS` em `HomeScreen.jsx`. Para adicionar uma ferramenta, acrescente um item (`to`, `title`, `desc`, `Icon`) e uma rota em `router.jsx`.
-- O botão **Créditos** aparece nas duas telas.
-- No criador, o botão de seta (canto superior esquerdo) volta para a tela inicial.
+- A tela inicial é **dinâmica**: lê as pastas de `src/data/makers/`. Não há lista para editar.
+- Ao entrar na rota de um maker, o **loader** da rota o ativa antes da tela renderizar (`activateMaker`).
+- O estado de cada maker (peças, cores, histórico, FPS, modos) mora em uma store própria, **fora das telas**. Sair para a tela inicial e voltar mantém o personagem.
+- O botão **Créditos** aparece nas duas telas. No criador, a seta no topo volta para a tela inicial.
 
 ### Layout
 
-**Desktop (largura ≥ 1100px):** três colunas: **peças** (esquerda), **portrait + sprites** (centro), **cores + exportação** (direita). As colunas laterais rolam por dentro; o centro foi pensado para caber sem rolar a página.
+**Desktop (largura ≥ 1100px):** três colunas: **peças** (esquerda), **views** (centro), **cores + exportação** (direita). As colunas laterais rolam por dentro. No centro, na ordem em que as views estão no `maker.json`: a **1ª** ocupa a área principal; a **2ª e a 3ª** ficam empilhadas ao lado; da **4ª em diante** vão **abaixo** (a página pode rolar). Com uma só view, ela fica sozinha e maior. As escalas são **inteiras** e calculadas pelo tamanho de cada view e pelo espaço disponível.
 
 **Mobile e tablet (largura < 1100px):** layout vertical.
 
-- Uma faixa de **preview fixa no topo** (portrait à esquerda; overworld e battle empilhados à direita), sempre visível enquanto você escolhe.
-- Abaixo dela, **abas**: **Peças**, **Cores** e **Exportar**. O conteúdo da aba rola com a página.
+- Uma faixa de **preview fixa no topo** com as 3 primeiras views (a 1ª à esquerda; a 2ª e a 3ª empilhadas à direita; com uma view só, ela ocupa a faixa toda), sempre visível enquanto você escolhe.
+- Abaixo dela, **abas**: **Peças**, **Cores**, **Exportar** e, quando o maker tem mais de 3 views, **Views** (com as views a partir da 4ª). O conteúdo da aba rola com a página.
 - Os cards de preview ficam compactos: o modo (Animado/Estático/Bruto) vira um seletor e o FPS aparece ao lado.
 - As escalas do portrait e dos sprites são inteiras e calculadas para caber na largura e na altura da janela (mínimo 1x).
 - Os botões da barra de ferramentas mostram só ícones em telas estreitas (< 700px).
@@ -728,9 +861,9 @@ Endereços reais: `https://seusite/#/` e `https://seusite/#/avatar`.
 
 ### Preview
 
-Cada tipo (portrait, overworld, battle) tem um card de preview.
+Cada **view** do maker tem um card de preview.
 
-- **Tipo com `frame` no `sizes.json`** (hoje overworld e battle): três modos no card.
+- **Tipo com `frame` no `views` do `maker.json`** (hoje overworld e battle): três modos no card.
   - **Animado:** toca a sequência de quadros. No overworld, as 4 direções caminham lado a lado (Baixo, Esquerda, Direita, Cima).
   - **Estático:** mostra só um quadro, parado: a coluna `staticFrame` (padrão: a primeira). No overworld, mostra essa coluna das 4 direções lado a lado.
   - **Bruto:** a sheet completa, sem recorte.
@@ -743,11 +876,11 @@ Cada tipo (portrait, overworld, battle) tem um card de preview.
 
 No modo **Animado**, o card mostra o seletor **Velocidade** (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20 e 24 FPS). A opção padrão do tipo aparece marcada com "(padrão)".
 
-- **Velocidade padrão:** `fps` do tipo em `sizes.json` (sem `fps`, vale 6).
+- **Velocidade padrão:** `fps` do tipo em `views` do `maker.json` (sem `fps`, vale 6).
 - **Opções do seletor:** lista `FPS_OPTIONS` em `src/lib/anim.js`. O valor padrão do tipo é incluído automaticamente, mesmo que não esteja na lista.
 - O FPS escolhido vale também para os **GIFs exportados** (e para o `.zip`). Cada tipo tem o seu FPS.
-- O FPS **não** entra no histórico (desfazer) nem no `personagem.json`; volta ao padrão ao recarregar a página.
-- **Sequência e quadro estático:** `sequence` e `staticFrame` em `sizes.json` (ver [seção 4](#4-tamanhos-dos-sprites-sizesjson)).
+- O FPS **não** entra no histórico (desfazer) nem no arquivo salvo; volta ao padrão ao recarregar a página.
+- **Sequência e quadro estático:** `sequence` e `staticFrame` em `views` do `maker.json` (ver [seção 4](#4-views-e-tamanhos-views-do-makerjson)).
 
 ### Seleção de categoria
 
@@ -755,7 +888,7 @@ Dropdown próprio. Mostra um **contador** de itens equipados por categoria, tem 
 
 ### Grade de peças
 
-Miniaturas de 64px. Se a peça tem `thumbnail`, a miniatura é essa imagem, recolorida com as cores atuais da peça. Sem `thumbnail`, é o **portrait** com aquela peça equipada (e o par aplicado), respeitando o `thumb` da categoria. Se o portrait tem quadros (`frame` no `sizes.json`), a miniatura usa **um quadro só**: o do modo Estático (`staticFrame`, padrão: o primeiro), não a sheet inteira. Categorias únicas não obrigatórias têm o botão "Nenhum". Categorias múltiplas têm "Remover todos" e clicar em uma peça liga/desliga.
+Miniaturas de 64px. Se a peça tem `thumbnail`, a miniatura é essa imagem, recolorida com as cores atuais da peça. Sem `thumbnail`, é o **portrait** com aquela peça equipada (e o par aplicado), respeitando o `thumb` da categoria. Se o portrait tem quadros (`frame` no `views` do `maker.json`), a miniatura usa **um quadro só**: o do modo Estático (`staticFrame`, padrão: o primeiro), não a sheet inteira. Categorias únicas não obrigatórias têm o botão "Nenhum". Categorias múltiplas têm "Remover todos" e clicar em uma peça liga/desliga.
 
 ### Barra de ferramentas
 
@@ -763,8 +896,8 @@ Miniaturas de 64px. Se a peça tem `thumbnail`, a miniatura é essa imagem, reco
 |---|---|
 | Desfazer / Refazer | `Ctrl+Z` e `Ctrl+Y` (ou `Ctrl+Shift+Z`). Ignora atalhos quando o foco está em um campo de texto. |
 | Aleatório | Sorteia peças e cores (ver abaixo). |
-| Salvar | Baixa `personagem.json`. |
-| Carregar | Lê um `personagem.json`. |
+| Salvar | Baixa `<id-do-maker>.json`. |
+| Carregar | Lê um arquivo salvo. Se o arquivo é de **outro maker**, pergunta antes de carregar (peças inexistentes são ignoradas). |
 
 ### Histórico (desfazer/refazer)
 
@@ -779,7 +912,7 @@ Miniaturas de 64px. Se a peça tem `thumbnail`, a miniatura é essa imagem, reco
 - **Categorias únicas:** sorteia uma peça compatível com o que já foi sorteado (respeita `variants`). Categorias não obrigatórias têm 15% de chance de ficar vazias.
 - **Categorias múltiplas:** sorteia de 0 a 3 peças.
 - Aplica `pairs` e `prune`.
-- **Cores:** sorteadas segundo as regras do `src/data/random.json` (ver abaixo). O sorteio é um passo do desfazer.
+- **Cores:** sorteadas segundo as regras do `src/data/makers/<maker>/random.json` (ver abaixo). O sorteio é um passo do desfazer.
 
 ### Sorteio de cores (`random.json`)
 
@@ -823,7 +956,7 @@ Detalhes:
 - **Grupos `global`** (ex.: pele, cabelo) sorteiam **um preset para o grupo todo**, para manter tudo coerente (corpo, braços e rosto na mesma pele). Nesses grupos, restrinja por `groups.<grupo>`; `only`/`exclude` dentro de `slots` não valem.
 - **Grupos não globais** (ex.: olhos) sorteiam um preset por família.
 - Sem regra, uma cor que declara `preset` sorteia dos presets do grupo dela. Uma cor sem `preset` cai na cor livre (HSL).
-- **Espelhos (`syncTo`):** um slot que recebe a cor de outro por `syncTo` não é sorteado: copia a da origem (olhos iguais).
+- **Espelhos (`syncTo`):** um slot que recebe a cor de outro por `syncTo` (inclusive por padrão com `*`) não é sorteado: copia a da origem (olhos iguais). Em grupos em que todos se ligam a todos (`"shirt_*"` em cada peça), só **um** é sorteado (o primeiro) e os demais copiam.
 - Regras em sombras (slots com `parent`) são ignoradas; configure o slot principal.
 - O arquivo é validado ao carregar: slot inexistente, grupo inexistente e nomes de preset que não existem geram avisos `[random]` no console.
 
@@ -847,11 +980,12 @@ Um botão **Créditos** fica fixo no canto inferior esquerdo da tela. Ao clicar,
 
 ### Salvar e carregar
 
-Formato de `personagem.json`:
+Formato do arquivo salvo (`<id-do-maker>.json`):
 
 ```json
 {
   "version": 1,
+  "maker": "avatar-maker",
   "selected": { "body": "body_01", "outfit": null, "hair": "hair_02", "accessory": ["acc_01", "acc_03"] },
   "colors": { "pele": "#ffe0bd", "cabelo": "#b5502b" },
   "unlocked": { "cabelo_sombra": true }
@@ -880,21 +1014,21 @@ Seletor de formato (**PNG**, WebP, JPEG) e escala (**1x, 2x, 3x, 4x, 6x, 8x, 10x
 | Frames OW | `overworld_frames.zip` com 12 imagens: `baixo_1` … `cima_3` |
 | Frames Battle | `battle_frames.zip` com 6 imagens: `frame_1` … `frame_6` |
 
-Os botões de **frames** e de **GIF** só aparecem para tipos que têm `frame` no `sizes.json`. O portrait sem `frame` é exportado como uma imagem única (`portrait.png`); com `frame`, vira `portrait_sheet.png`, com `portrait_frames.zip` e `portrait.gif`.
+Os botões de **frames** e de **GIF** só aparecem para tipos que têm `frame` no `views` do `maker.json`. O portrait sem `frame` é exportado como uma imagem única (`portrait.png`); com `frame`, vira `portrait_sheet.png`, com `portrait_frames.zip` e `portrait.gif`.
 
 ### GIF animado
 
 - Seletor de escala próprio (**1x a 10x**) com o tamanho final em pixels mostrado abaixo.
 - **Overworld:** 4 direções lado a lado, ou uma direção só (baixo, esquerda, direita, cima). Arquivos: `overworld.gif` ou `overworld_baixo.gif` etc.
 - **Battle:** `battle.gif` (6 frames).
-- Usa a `sequence` do `sizes.json` e o **FPS escolhido** no card do sprite (o padrão vem do `fps` do `sizes.json`).
+- Usa a `sequence` do `views` do `maker.json` e o **FPS escolhido** no card do sprite (o padrão vem do `fps` do `views` do `maker.json`).
 - O GIF guarda o tempo de cada quadro em centésimos de segundo, então o FPS real é aproximado (ex.: 12 FPS vira 12,5 e 15 FPS vira 14,3). Acima de 24 FPS os navegadores podem desacelerar o GIF.
 - Transparência de 1 bit: pixels com alpha menor que 50% somem. Para pixel art sem anti-aliasing não muda nada.
 - A paleta do GIF é montada a partir das cores reais dos quadros (até 255 cores + transparente). Acima disso, usa a cor mais próxima.
 
 ### Baixar tudo (.zip)
 
-`avatar.zip` contém:
+`<id-do-maker>.zip` contém:
 
 ```
 portrait.png
@@ -915,9 +1049,9 @@ As imagens usam a escala e o formato selecionados em "Imagens"; os GIFs usam a e
 
 ### 18.1 Adicionar uma peça simples
 
-1. Pinte os 3 PNGs (portrait, overworld, battle) com cores-chave exatas, fundo transparente, nos tamanhos de `sizes.json`.
+1. Pinte os 3 PNGs (portrait, overworld, battle) com cores-chave exatas, fundo transparente, nos tamanhos de `views` do `maker.json`.
 2. Coloque-os em `public/assets/...` (qualquer nome/pasta).
-3. Adicione a peça em um arquivo de `src/data/assets/` (ex.: `hair.json`):
+3. Adicione a peça em um arquivo de `src/data/makers/<maker>/assets/` (ex.: `hair.json`):
 
 ```json
 {
@@ -1000,10 +1134,10 @@ Aponte o `src` de todas para o mesmo arquivo. Se as cores-chave do PNG forem dif
 
 ### 18.12 Mudar tamanhos, animações ou exportação
 
-- Tamanhos: `sizes.json` (e redimensione os PNGs).
-- Velocidade padrão (`fps`), sequência de quadros (`sequence`) e quadro estático (`staticFrame`): `sizes.json`. Opções do seletor de FPS: `FPS_OPTIONS` em `src/lib/anim.js`.
+- Tamanhos: `views` do `maker.json` (e redimensione os PNGs).
+- Velocidade padrão (`fps`), sequência de quadros (`sequence`) e quadro estático (`staticFrame`): `views` do `maker.json`. Opções do seletor de FPS: `FPS_OPTIONS` em `src/lib/anim.js`.
 - Escalas de exportação: constantes `IMG_SCALES` e `GIF_SCALES` em `ExportBar.jsx`.
-- Cores do aleatório: `src/data/random.json`.
+- Cores do aleatório: `src/data/makers/<maker>/random.json`.
 
 ### 18.13 Adicionar um crédito
 
@@ -1027,33 +1161,76 @@ Preencha o caminho com `""`. A peça aparece normalmente nos outros tipos e fica
 "src": { "portrait": "portrait/eyes/eye_1.png", "overworld": "", "battle": "" }
 ```
 
-### 18.16 Adicionar uma tela ou ferramenta nova
+### 18.16 Criar um maker novo
 
-1. Crie `src/screens/MinhaTela.jsx` e exporte em `src/screens/index.js`.
-2. Adicione a rota em `src/router.jsx` (antes da rota `*`).
-3. Adicione um item na lista `TOOLS` de `HomeScreen.jsx`.
+1. Copie `src/data/makers/_template/` para `src/data/makers/<nome>/` (sem o `_`).
+2. Edite `maker.json`: `id`, `name`, `description`, `group`, `icon`, `url` e as **views** (tamanhos; `frame` se for animada).
+3. Edite `categories.json` com as categorias do maker.
+4. Crie as peças em `assets/*.json` (mesmas regras do avatar: `palette`, `src` por view, `layers`, `variants`, `pairs`, `syncTo`...). Em `src`, use os **ids das suas views** como chaves.
+5. (Opcional) `random.json` para o Aleatório.
+6. Coloque as imagens em `public/assets/`.
+7. Recarregue: o botão aparece na tela inicial (no `group` indicado) e a rota `url` passa a existir. Nenhum código a mexer.
+
+Dicas:
+- Maker com uma view única e sem `frame` (ex.: um plano 360×360): `"views": [{ "id": "normal", "w": 360, "h": 360 }]`.
+- Maker com duas versões da mesma arte (ex.: `normal` e `pixel`): duas views, e cada peça com `src.normal` e `src.pixel`.
+- Para uma **view genérica** usada em vários makers, basta repetir a mesma definição em cada `maker.json`.
+- Uma view sem arte ainda pode ficar com `""` no `src` das peças: a camada fica vazia, sem aviso.
+- Avisos de configuração aparecem no console como `[maker:<id>] ...`.
 
 ### 18.17 Peça com quantidade de quadros diferente
 
 1. Desenhe o PNG com a quantidade de quadros que quiser, na **mesma altura** do tipo e largura = quadros × largura do quadro (ex.: 12 quadros no battle: 1152×96).
 2. Aponte o `src` normalmente. Não há campo para a quantidade: ela vem da largura.
-3. Equipe junto de peças com outra quantidade. A sheet combinada usa o menor múltiplo comum e as peças menores se repetem. Ver [seção 4](#4-tamanhos-dos-sprites-sizesjson).
+3. Equipe junto de peças com outra quantidade. A sheet combinada usa o menor múltiplo comum e as peças menores se repetem. Ver [seção 4](#4-views-e-tamanhos-views-do-makerjson).
 4. Peça parada (acessório estático): PNG com **1 quadro** de largura.
 
 ### 18.18 Restringir as cores do Aleatório
 
-1. Abra `src/data/random.json`.
+1. Abra `src/data/makers/<maker>/random.json`.
 2. Para limitar os presets de um grupo: `"groups": { "hair": { "only": ["Preto", "Castanho"] } }`.
 3. Para um slot específico: `"slots": { "iris_1": { "group": "eyes", "only": ["Azul", "Verde"] } }`.
 4. Para uma lista própria de cores: `"slots": { "bolsa": { "colors": ["#8b5a2b", "#222222"] } }`.
 5. Para impedir que um slot seja sorteado: `"slots": { "linha_olho_1": false }`.
 6. Ver [seção 16](#16-comportamento-da-interface), "Sorteio de cores".
 
+### 18.19 Par que só entra se a categoria estiver vazia
+
+Na peça de origem, use a forma em objeto:
+
+```json
+"pairs": { "hand": { "id": "hand_1", "ifEmpty": true } }
+```
+
+A mão só é equipada se não houver nenhuma mão equipada (ver [seção 12](#12-peças-pareadas-pairs)).
+
+### 18.20 Peça que varia por duas categorias (mangas → braços → corpo)
+
+1. `categories.json`: `body`, depois `arms` com `"dependsOn": "body"`, depois `sleeves` com `"dependsOn": "arms"`.
+2. Na peça de manga: `"variants": ["arms_down", "arms_2", ...]` (só os braços).
+3. No `src` de cada tipo e camada, use chaves compostas `"idDosBraços|idDoCorpo"`, com curingas para reaproveitar (`"arms_down|body_fem_*"`).
+4. Veja o console: o manifest lista as combinações válidas que ficaram sem arquivo.
+
+### 18.21 Ligar a cor de vários slots por padrão
+
+1. Dê nomes com prefixo comum aos slots (`shirt_1`, `shirt_2`, `shirt_3`...).
+2. Na `palette` de cada peça do grupo, no slot principal: `"syncTo": ["shirt_*"]`.
+3. Em cada sombra, o padrão da sombra: `"syncTo": ["shirt_*_shadow_1"]`, `"shirt_*_shadow_2"`...
+4. Para ligação só de uma peça mestre, declare o `syncTo` apenas nela.
+5. Ver [seção 13](#13-cores-ligadas-syncto), "Padrões com `*`".
+
+### 18.22 Controlar a remoção dos pares
+
+- Padrão: remover a peça de origem remove os pares dela (se estiverem equipados).
+- Para um par que deve permanecer: `"pairs": { "hand": { "id": "hand_1", "keepOnRemove": true } }`.
+- Para um par que entra só quando vazio **e** não deve sair junto: `{ "id": "hand_1", "ifEmpty": true, "keepOnRemove": true }`.
+- Ver [seção 12](#12-peças-pareadas-pairs).
+
 ---
 
 ## 19. Validações, avisos do console e solução de problemas
 
-### Avisos do console (`[manifest]` e `[assets]`)
+### Avisos do console (`[maker:<id>]`, `[assets]`, `[random:<id>]` e `[makers]`)
 
 | Aviso | Causa |
 |---|---|
@@ -1065,15 +1242,18 @@ Preencha o caminho com `""`. A peça aparece normalmente nos outros tipos e fica
 | `variante "X" não existe` / `é da categoria ...` | Id em `variants` errado ou de outra categoria. |
 | `variantAs.<tipo> aponta para "X", que não existe` | Id inexistente em `variantAs`. |
 | `src.<tipo> não é um tipo válido` | Use `portrait`, `overworld` ou `battle`. |
-| `src.<tipo> não tem arquivo para o corpo "X"` | O mapa de `src` não cobre uma variante e não tem `"*"`. |
+| `src.<tipo> não tem arquivo para N combinação(ões): "arms_down \| body_fem_mid", ...` | O mapa de `src` não cobre algumas combinações válidas da cadeia de dependências e não há curinga (`*`). Adicione as chaves ou um curinga. |
+| `src.<tipo> tem a chave "K", mas "X" não é uma peça existente` | Um segmento da chave composta tem id errado (typo). |
+| `pairs.<categoria>.ifEmpty deve ser true ou false` / `pairs.<categoria> precisa de um id` | Formato inválido do `pairs` em objeto. |
 | `pairs aponta para a própria categoria` / `usa categoria desconhecida` / `aponta para "X", que não existe` / `é da categoria ...` | Erros de configuração de `pairs`. |
 | `slot "X" tem "parent" diferente em "A" e "B"` | O mesmo nome de slot foi usado com pais diferentes (ex.: `iris_sombra_2` como sombra do olho esquerdo e do direito). Renomeie um deles. |
 | `slot "X": parent "Y" não existe` | O `parent` aponta para um slot que não está em nenhuma peça. |
 | `"A": syncTo de "X" aponta para "Y", que é da própria peça` | Origem e destino na mesma peça. Use slots de peças diferentes. |
 | `"A": syncTo de "X" aponta para "Y", que não existe em nenhuma peça` | Slot de destino inexistente (nome errado ou peça ainda não criada). |
+| `"A": syncTo "padrão*" de "X" não casa com nenhum outro slot principal` / `de sombra` | O padrão com `*` não encontrou slots (lembre: principal só casa com principal, sombra com sombra; o próprio slot é excluído). |
 | `arquivo não encontrado (camada vazia): <url>` | O PNG não existe nesse caminho. A URL mostra o caminho esperado, relativo a `public/`. A camada simplesmente não é desenhada. |
 | `<url>: largura Npx não é múltiplo da largura do quadro (Mpx)` | O PNG de um tipo com `frame` tem largura que não fecha com os quadros. Confira o tamanho da imagem. |
-| `<url>: altura Npx, esperado Mpx` / `tamanho ... esperado ...` | PNG com altura (ou tamanho, em tipos sem `frame`) diferente do `sizes.json`. |
+| `<url>: altura Npx, esperado Mpx` / `tamanho ... esperado ...` | PNG com altura (ou tamanho, em tipos sem `frame`) diferente do `views` do `maker.json`. |
 | `[frames] quantidades de quadros (...) dão N colunas, acima do limite de 64` | Combinação de quantidades com múltiplo comum grande. Use quantidades que dividam umas às outras (6, 12, 24...). |
 | `[random] slot "X" não existe` / `grupo "G" não existe` / `preset "N" não existe no grupo` | Regra do `random.json` apontando para algo inexistente. |
 | `[random] "X" é uma sombra` | Regras de sorteio valem só para o slot principal (sem `parent`). |
@@ -1095,7 +1275,7 @@ Preencha o caminho com `""`. A peça aparece normalmente nos outros tipos e fica
 | Lista com itens **duplicados** / aviso de key repetida do React | `id` repetido nos JSONs. |
 | Mudei o PNG e **não atualizou** | Cache do navegador/app: recarregue com Ctrl+F5. |
 | Sombra não acompanha a cor principal | O cadeado está aberto (manual). Feche-o para voltar ao automático. |
-| Sombra "estranha" | A sombra automática preserva a diferença entre as cores originais do PNG. Revise as `key` da sombra e do pai. Para cores quase cinzas (esclera, metais) o matiz é ignorado de propósito (ver seção 14). Se a sombra é de **outra cor** ao mudar a cor principal, verifique também se o nome do slot não está repetido com outro `parent` (aviso `[manifest]` no console). |
+| Sombra "estranha" | A sombra automática preserva a diferença entre as cores originais do PNG. Revise as `key` da sombra e do pai. Para cores quase cinzas (esclera, metais) o matiz é ignorado de propósito (ver seção 14). Se a sombra é de **outra cor** ao mudar a cor principal, verifique também se o nome do slot não está repetido com outro `parent` (aviso `[maker:<id>]` no console). |
 | Um preset genérico mudou **outras cores** além da selecionada | Em versões antigas, o preset valia para todas as cores do grupo. Agora vale só para a família do slot ativo (exceto grupos com `global: true`). |
 | Troquei de cabelo e o **brilho** (ou outro slot extra) ficou fora da paleta escolhida | O preset só é aplicado ao clicar. Desde a v1.2 ele preenche também os slots de peças não equipadas, mas só se o grupo for `global: true` (slots avulsos) e se a entrada tiver `preset: { group, id }`. Cores ajustadas à mão (roda/HEX) continuam valendo só para o slot editado. |
 | O botão **Créditos** cobre algo | Ele fica fixo no canto inferior esquerdo. Mude a posição na classe `.credits-btn` do `index.css`. |
@@ -1103,18 +1283,24 @@ Preencha o caminho com `""`. A peça aparece normalmente nos outros tipos e fica
 | Preset não colore uma sombra | O preset não tem esse `id`, ou a entrada da `palette` não aponta para ele. |
 | Cor do olho direito não acompanha | O olho esquerdo não tem `syncTo`, os slots são o mesmo, ou a sombra de origem está travada. |
 | Olho direito não é equipado junto | A peça esquerda não tem `pairs`, ou o id do alvo/categoria está errado (veja o console). |
-| Imagem cortada ou deslocada | O PNG não tem o tamanho exato do tipo (`sizes.json`). |
-| Os botões **Animado / Estático / Bruto** não aparecem | O tipo não tem `frame` no `sizes.json` (ou só tem um quadro). Adicione `frame` e refaça o PNG com o tamanho da sheet. |
-| A animação está rápida ou lenta demais | Use o seletor **Velocidade** do card, ou mude o `fps` padrão do tipo em `sizes.json`. |
+| Imagem cortada ou deslocada | O PNG não tem o tamanho exato do tipo (`views` do `maker.json`). |
+| Meu maker não aparece na tela inicial | A pasta precisa estar em `src/data/makers/`, ter um `maker.json` com pelo menos uma view válida e não começar com `_`. Veja o console (`[makers]` e `[maker:<id>]`). |
+| Uma peça de um maker aparece vazia em uma view | O `src` da peça não tem a chave dessa view (ou está `""`). As chaves do `src` são os **ids das views** do `maker.json`. |
+| Aviso `view "X": ...` / `src.X não é uma view válida` | O id usado no `src` (ou em `variantAs`) não existe nas `views` do maker. |
+| Os botões **Animado / Estático / Bruto** não aparecem | O tipo não tem `frame` no `views` do `maker.json` (ou só tem um quadro). Adicione `frame` e refaça o PNG com o tamanho da sheet. |
+| A animação está rápida ou lenta demais | Use o seletor **Velocidade** do card, ou mude o `fps` padrão do tipo em `views` do `maker.json`. |
 | O GIF não tem o mesmo ritmo do preview | O GIF arredonda o tempo por quadro para centésimos de segundo. Diferenças pequenas são normais, principalmente em FPS altos. |
-| Aviso `sizes.<tipo>: ...` no console | Config de `sizes.json` inválida: quadro que não divide a sheet, coluna inexistente em `sequence`/`staticFrame` ou `fps` menor ou igual a 0. |
+| Aviso `sizes.<tipo>: ...` no console | Config de `views` do `maker.json` inválida: quadro que não divide a sheet, coluna inexistente em `sequence`/`staticFrame` ou `fps` menor ou igual a 0. |
 | Uma peça anima mais rápido/devagar que a outra, ou repete | Normal quando as quantidades de quadros diferem: a peça com menos quadros se repete até fechar o ciclo (menor múltiplo comum). |
 | O **Bruto** ficou mais largo que antes | Alguma peça equipada tem mais colunas que o padrão; a sheet combinada cresce (ver seção 4). |
 | O Aleatório pinta algo de uma cor "errada" (linha do olho, esclera) | Sem regra, cor sem `preset` cai em HSL livre. Fixe com `"slot": false` ou limite com `colors` no `random.json`. |
 | Os dois olhos saem com cores diferentes no Aleatório | O espelho precisa de `syncTo` do slot principal esquerdo para o direito (ver seção 13). Slots que recebem `syncTo` não são sorteados. |
-| O preview (ex.: portrait animado) aparece cortado e com quadro **quadrado** | `"frame": 120` é um quadrado 120×120. Use `"frame": { "w": 120, "h": 160 }` (largura e altura do quadro) no `sizes.json`. |
+| O preview (ex.: portrait animado) aparece cortado e com quadro **quadrado** | `"frame": 120` é um quadrado 120×120. Use `"frame": { "w": 120, "h": 160 }` (largura e altura do quadro) no `views` do `maker.json`. |
 | A miniatura da peça mostra a sheet inteira do portrait | Atualize `Thumb.jsx` (v1.6): com quadros no portrait, a miniatura usa só o quadro estático. Ou defina `thumbnail` na peça. |
 | O botão direito / segurar não oferece "abrir imagem" | A imagem invisível sobre o preview é gerada ~0,3 s após a última alteração; espere um instante. Se o navegador não mostrar o menu de imagem, use "Baixar tudo (.zip)" ou os botões de exportação. |
+| Remover uma peça não removeu o par | O par só sai se for o `id` **declarado** no `pairs` e estiver equipado, se nenhuma peça que **continua** equipada o exige (peças que saem junto não contam) e se a categoria dele não for `required` (ver seção 12). Se o par tem `keepOnRemove: true`, ele fica de propósito. |
+| Remover uma peça removeu um par que eu queria manter | Use `keepOnRemove: true` no par (forma em objeto) ou mude o `pairs`. |
+| A manga (ou outra peça dependente) some ao trocar o corpo | Ela só some se o novo braço não está no `variants` dela, ou se o corpo novo não tem um par de braços e o braço antigo foi removido por incompatibilidade. Inclua o braço do corpo novo no `variants` da manga e declare o par de braços no corpo (`pairs`). |
 | Animação do overworld com direções trocadas | A ordem das linhas deve ser baixo, esquerda, direita, cima. Ajuste `DIR_NAMES` em `anim.js` e `LABELS` em `App.jsx` se a sua for outra. |
 
 ---
@@ -1128,7 +1314,13 @@ Cada nova funcionalidade ou ajuste do sistema entra aqui, com as seções afetad
 | 1.0 | Documentação inicial cobrindo todo o sistema: tamanhos (portrait 120×160, overworld 32×32 com 3×4, battle 96×96 com 6 frames), categorias (`required`, `multiple`, `dependsOn`, `thumb`), peças (`layers`, `src`, `variants`, `variantAs`, `pairs`, `placeholder`), paleta (`key`, `keys`, `slot`, `parent`, `preset`, `syncTo`), sombras com cadeado, paletas prontas em conjunto, exportação (imagens, frames, GIF, ZIP), histórico, aleatório, salvar/carregar e solução de problemas. | todas |
 | 1.1 | Modal e botão **Créditos** (`credits.json`, `CreditsModal.jsx`). Correção da sombra automática para cores quase cinzas (matiz ignorado quando a saturação original é menor que 8%). Presets de grupos não globais agora afetam só a **família** do slot ativo (slot raiz + sombras). Novos avisos do manifest: conflito de `parent` por slot, `parent` inexistente e `syncTo` para slot da própria peça ou inexistente. Dica de nomes de slot para peças esquerda/direita. | 2, 7, 14, 15, 16, 18, 19 |
 | 1.2 | Presets agora são aplicados a **todas as peças do manifest**, não só às equipadas: slots que existem apenas em algumas peças (ex.: `cabelo_brilho`) recebem a cor do preset mesmo quando a peça atual não os tem. Cores de preset sem `#` são normalizadas. | 15, 19 |
-| 1.3 | Modo de visualização **Estático** (um quadro parado). Os botões Animado/Estático/Bruto aparecem em qualquer tipo com `frame` no `sizes.json` (incluindo o portrait, para o futuro) e somem nos tipos sem `frame`. `frame` aceita número ou `{ w, h }`. Seletor de **FPS** por tipo, também usado nos GIFs. Config de animação (`fps`, `sequence`, `staticFrame`) movida de `anim.js` para o `sizes.json`. Exportação de frames/GIF generalizada para qualquer tipo com `frame`. Novos avisos de validação de `sizes.json`. | 2, 4, 16, 17, 18, 19 |
+| 1.3 | Modo de visualização **Estático** (um quadro parado). Os botões Animado/Estático/Bruto aparecem em qualquer tipo com `frame` no `views` do `maker.json` (incluindo o portrait, para o futuro) e somem nos tipos sem `frame`. `frame` aceita número ou `{ w, h }`. Seletor de **FPS** por tipo, também usado nos GIFs. Config de animação (`fps`, `sequence`, `staticFrame`) movida de `anim.js` para o `views` do `maker.json`. Exportação de frames/GIF generalizada para qualquer tipo com `frame`. Novos avisos de validação de `views` do `maker.json`. | 2, 4, 16, 17, 18, 19 |
 | 1.4 | **Miniatura própria** por peça (`thumbnail`, recolorida pela paleta; sem ele usa o portrait). **Camadas vazias**: `""` ou arquivo ausente não desenha nada; **placeholders removidos** (e o campo `placeholder`). **Layout mobile** vertical (preview fixo no topo + abas Peças/Cores/Exportar). **Tela inicial** e **rotas** com `HashRouter` (`/` e `/avatar`); `App.jsx` virou só o roteador e o criador foi para `screens/AvatarScreen.jsx`. | 1, 2, 5, 6, 8, 16, 18, 19 |
 | 1.5 | Projeto renomeado para **Cosmos Maker** (nome e logo). **Quantidade de quadros por peça**: cada PNG pode ter quantidade diferente de colunas (detectada pela largura); a sheet combinada usa o menor múltiplo comum e peças menores se repetem; avisos de tamanho. **Aleatório de cores configurável** (`random.json`): cor fixa, lista de cores, presets permitidos por grupo/slot e cor livre em HSL; espelhos (`syncTo`) não são sorteados; sorteio usa presets completos (sombras incluídas). Removido o atalho de tons de pele fixo. | 2, 4, 16, 18, 19 |
 | 1.6 | **Abrir/salvar o preview** com botão direito ou segurando o dedo (`OpenableImage`): GIF no modo Animado, PNG nos demais. **Miniatura fallback** de portrait com quadros usa só o quadro estático. Esclarecido que `frame` numérico é quadrado e que retangulares usam `{ w, h }`; aviso do manifest ficou mais explícito. | 2, 5, 4, 16, 19 |
+| 1.7 | `pairs` aceita forma em objeto com **`ifEmpty`** (só equipa se a categoria alvo estiver vazia; avaliado depois do `prune`). **Dependência em cadeia** (ex.: mangas → braços → corpo): mapas de `src`/`thumbnail` com chaves compostas `a\|b`, curingas `*` e `body_fem_*`, escolha da chave mais específica (`srcKeys.js`). Validação do manifest reescrita para cobrir as combinações da cadeia e para não acusar `""` como ausente. | 2, 8, 10, 12, 18, 19 |
+| 1.8 | `syncTo` aceita **padrões com `*`** (ex.: `"shirt_*"`): liga todos os slots de nome compatível, de qualquer peça. Principal só casa com principal e sombra só com sombra; a origem é excluída. Aleatório: em grupos ligados entre si, só um slot é sorteado e os outros copiam. Novo aviso do manifest para padrão sem correspondência. | 7, 13, 16, 18, 19 |
+| 1.9 | **Remover uma peça remove os pares dela** (botão Nenhum, desligar, Remover todos): só o par declarado e equipado, sem cascata, preservando pares exigidos por outras peças equipadas e categorias `required`. Opção `keepOnRemove` no par. Trocar uma peça por outra e o `prune` não removem pares. | 12, 18, 19 |
+| 1.9.1 | Correção: ao remover uma peça, pares que também são pares de **outro par que está saindo junto** (ex.: manga secundária, par da camisa e da manga) agora também são removidos. | 12, 19 |
+| 1.9.2 | Correção: ao trocar uma peça cujo par substitui um item incompatível (ex.: corpo Forte → Magro troca o braço), as peças que dependiam do item trocado (mangas) não são mais removidas antes da substituição: o `prune` roda só depois dos pares, e o `ifEmpty` avalia o "vazio" numa cópia já podada. | 10, 12, 19 |
+| 2.0 | **Vários makers (etapa 1).** Cada maker é uma pasta em `src/data/makers/` (`maker.json`, `categories.json`, `random.json`, `assets/`). Tela inicial **dinâmica** (agrupada por `group`) e rotas geradas das pastas; `MakerScreen` genérica para qualquer maker, com 1 ou mais views. `sizes.json` virou o campo `views` do `maker.json` (ids de view livres, `label`, `rows`). Uma store por maker (estado preservado ao voltar à tela inicial). Convenção antiga de nomes de arquivo, `sprites`, `folder` e `placeholder` removidos. Salvar/carregar guardam o `maker`. `_template` de maker. `antialiasing`/`smooth` previstos para a etapa 2. | 1, 2, 4, 6, 8, 16, 18, 19 |

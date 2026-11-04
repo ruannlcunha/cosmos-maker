@@ -1,10 +1,11 @@
 [
   {
     "id": "beard_1", "category": "beard", "name": "Barba 1",
+    "variants": ["body_masc_slim", "body_masc_strong"],
     "src": {
-      "portrait": "portrait/beard/beard_1.ss.png",
-      "overworld": "overworld/beard/beard_1.png",
-      "battle": "battle/beard/beard_1.ss.png"
+      "portrait": {"*": "portrait/beard/beard_1.ss.png"},
+      "overworld": {"*": "overworld/beard/beard_1.png"},
+      "battle": {"*": "battle/beard/beard_1.ss.png"}
     },
     "palette": [
       { "key": "#2D8960", "slot": "barba", "label": "Cabelo", "preset": { "group": "hair", "id": 2 } },
@@ -14,10 +15,11 @@
   },
   {
     "id": "beard_2", "category": "beard", "name": "Barba 2",
+    "variants": ["body_masc_slim", "body_masc_strong"],
     "src": {
-      "portrait": "portrait/beard/beard_2.ss.png",
-      "overworld": "overworld/beard/beard_1.png",
-      "battle": "battle/beard/beard_1.ss.png"
+      "portrait": {"*": "portrait/beard/beard_2.ss.png"},
+      "overworld": {"*": "overworld/beard/beard_1.png"},
+      "battle": {"*": "battle/beard/beard_1.ss.png"}
     },
     "palette": [
       { "key": "#2D8960", "slot": "barba", "label": "Cabelo", "preset": { "group": "hair", "id": 2 } },
@@ -27,10 +29,11 @@
   },
   {
     "id": "beard_3", "category": "beard", "name": "Barba 3",
+    "variants": ["body_masc_slim", "body_masc_strong"],
     "src": {
-      "portrait": "portrait/beard/beard_3.ss.png",
-      "overworld": "overworld/beard/beard_1.png",
-      "battle": "battle/beard/beard_1.ss.png"
+      "portrait": {"*": "portrait/beard/beard_3.ss.png"},
+      "overworld": {"*": "overworld/beard/beard_1.png"},
+      "battle": {"*": "battle/beard/beard_1.ss.png"}
     },
     "palette": [
       { "key": "#2D8960", "slot": "barba", "label": "Cabelo", "preset": { "group": "hair", "id": 2 } },
@@ -40,10 +43,11 @@
   },
   {
     "id": "beard_4", "category": "beard", "name": "Barba 4",
+    "variants": ["body_masc_slim", "body_masc_strong"],
     "src": {
-      "portrait": "portrait/beard/beard_4.ss.png",
-      "overworld": "overworld/beard/beard_2.png",
-      "battle": "battle/beard/beard_2.ss.png"
+      "portrait": {"*": "portrait/beard/beard_4.ss.png"},
+      "overworld": {"*": "overworld/beard/beard_2.png"},
+      "battle": {"*": "battle/beard/beard_2.ss.png"}
     },
     "palette": [
       { "key": "#2D8960", "slot": "barba", "label": "Cabelo", "preset": { "group": "hair", "id": 2 } },
@@ -53,10 +57,11 @@
   },
   {
     "id": "beard_5", "category": "beard", "name": "Barba 5",
+    "variants": ["body_masc_slim", "body_masc_strong"],
     "src": {
-      "portrait": "portrait/beard/beard_5.ss.png",
-      "overworld": "overworld/beard/beard_3.png",
-      "battle": "battle/beard/beard_3.ss.png"
+      "portrait": {"*": "portrait/beard/beard_5.ss.png"},
+      "overworld": {"*": "overworld/beard/beard_3.png"},
+      "battle": {"*": "battle/beard/beard_3.ss.png"}
     },
     "palette": [
       { "key": "#2D8960", "slot": "barba", "label": "Cabelo", "preset": { "group": "hair", "id": 2 } },
@@ -66,10 +71,11 @@
   },
   {
     "id": "beard_6", "category": "beard", "name": "Barba 6",
+    "variants": ["body_masc_slim", "body_masc_strong"],
     "src": {
-      "portrait": "portrait/beard/beard_6.ss.png",
-      "overworld": "overworld/beard/beard_4.png",
-      "battle": "battle/beard/beard_3.ss.png"
+      "portrait": {"*": "portrait/beard/beard_6.ss.png"},
+      "overworld": {"*": "overworld/beard/beard_4.png"},
+      "battle": {"*": "battle/beard/beard_3.ss.png"}
     },
     "palette": [
       { "key": "#2D8960", "slot": "barba", "label": "Cabelo", "preset": { "group": "hair", "id": 2 } },

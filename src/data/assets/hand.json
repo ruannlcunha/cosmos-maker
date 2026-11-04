@@ -1,11 +1,11 @@
 [
   {
     "id": "hand_1", "category": "hand", "name": "Mão 1 (Braços 2)",
-    "variants": ["arms_2", "arms_3"],
+    "variants": ["arms_secondary_2", "arms_secondary_3"],
     "src": {
       "portrait": {
-        "arms_2": "portrait/hand/arms_2_hand_1.ss.png",
-        "arms_3": "portrait/hand/arms_3_hand_1.ss.png"
+        "arms_secondary_2": "portrait/hand/arms_2_hand_1.ss.png",
+        "arms_secondary_3": "portrait/hand/arms_3_hand_1.ss.png"
       },
       "overworld": { 
         "*": "" 
@@ -23,11 +23,11 @@
   },
   {
     "id": "hand_2", "category": "hand", "name": "Mão 2 (Braços 2)",
-    "variants": ["arms_2", "arms_3"],
+    "variants": ["arms_secondary_2", "arms_secondary_3"],
     "src": {
       "portrait": {
-        "arms_2": "portrait/hand/arms_2_hand_2.ss.png",
-        "arms_3": "portrait/hand/arms_3_hand_2.ss.png"
+        "arms_secondary_2": "portrait/hand/arms_2_hand_2.ss.png",
+        "arms_secondary_3": "portrait/hand/arms_3_hand_2.ss.png"
       },
       "overworld": { 
         "*": "" 
@@ -45,11 +45,11 @@
   },
   {
     "id": "hand_3", "category": "hand", "name": "Mão 3 (Braços 2)",
-    "variants": ["arms_2", "arms_3"],
+    "variants": ["arms_secondary_2", "arms_secondary_3"],
     "src": {
       "portrait": {
-        "arms_2": "portrait/hand/arms_2_hand_3.ss.png",
-        "arms_3": "portrait/hand/arms_3_hand_3.ss.png"
+        "arms_secondary_2": "portrait/hand/arms_2_hand_3.ss.png",
+        "arms_secondary_3": "portrait/hand/arms_3_hand_3.ss.png"
       },
       "overworld": { 
         "*": "" 
