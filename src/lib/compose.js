@@ -2,11 +2,10 @@ import { assetsById, manifest, getLayers, idsOf, supports } from "../data/assets
 import { loadLayer, recolorLayer } from "./layers";
 import { frameInfo, combinedCols } from "./frames";
 
-const catOrder = Object.fromEntries(manifest.categories.map((c, i) => [c.id, i]));
-
 export async function compose(type, selected, getColor, isCancelled = () => false) {
   const { h } = manifest.sizes[type];
   const fi = frameInfo(type);
+  const catOrder = Object.fromEntries(manifest.categories.map((c, i) => [c.id, i]));
 
   const items = [];
   manifest.categories.forEach((cat) => {

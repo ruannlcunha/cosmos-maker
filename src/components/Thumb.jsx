@@ -5,7 +5,7 @@ import { compose } from "../lib/compose";
 import { loadThumbImage, recolorLayer } from "../lib/layers";
 import { resolveSlot } from "../lib/slots";
 import { animConfig } from "../lib/anim";
-import { frameInfo, colsOf } from "../lib/frames";
+import { frameInfo, colsOf, isSmooth } from "../lib/frames";
 
 export default function Thumb({ asset }) {
   const ref = useRef(null);
@@ -14,9 +14,11 @@ export default function Thumb({ asset }) {
   const unlocked = useStore((s) => s.unlocked);
 
   const cat = categoriesById[asset.category];
-  // tamanho de UM quadro do portrait (ou a imagem inteira, se não tem quadros)
-  const fi = frameInfo("portrait");
-  const base = fi ? { w: fi.fw, h: fi.fh } : manifest.sizes.portrait;
+  const view = manifest.thumbView; // view usada nas miniaturas (campo "thumbView" do maker.json)
+  // tamanho de UM quadro da view (ou a imagem inteira, se não tem quadros)
+  const fi = frameInfo(view);
+  const base = fi ? { w: fi.fw, h: fi.fh } : manifest.sizes[view];
+  const smooth = isSmooth(view); // miniatura de arte suavizada: reduz com suavização
   const path = thumbPath(asset, selected);
 
   useEffect(() => {
@@ -26,12 +28,17 @@ export default function Thumb({ asset }) {
     const draw = (source, sx, sy, sw, sh) => {
       const c = ref.current;
       if (!c || cancelled) return;
-      c.width = sw;
-      c.height = sh;
+      // arte suavizada e grande: o canvas já fica pequeno (máx. 128px), com suavização de qualidade
+      const k = smooth ? Math.min(1, 128 / Math.max(sw, sh)) : 1;
+      const cw = Math.max(1, Math.round(sw * k));
+      const chh = Math.max(1, Math.round(sh * k));
+      c.width = cw;
+      c.height = chh;
       const ctx = c.getContext("2d");
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, sw, sh);
-      ctx.drawImage(source, sx, sy, sw, sh, 0, 0, sw, sh);
+      ctx.imageSmoothingEnabled = smooth;
+      if (smooth) ctx.imageSmoothingQuality = "high";
+      ctx.clearRect(0, 0, cw, chh);
+      ctx.drawImage(source, sx, sy, sw, sh, 0, 0, cw, chh);
     };
 
     (async () => {
@@ -45,15 +52,15 @@ export default function Thumb({ asset }) {
         }
       }
 
-      // 2) sem miniatura própria: portrait com a peça equipada
+      // 2) sem miniatura própria: a view de miniatura com a peça equipada
       const sel = cat.multiple
         ? { ...selected, [cat.id]: [...idsOf(selected[cat.id]).filter((x) => x !== asset.id), asset.id] }
         : { ...selected, [cat.id]: asset.id };
-      const img = await compose("portrait", applyPairs(sel, asset.id), getColor, () => cancelled);
+      const img = await compose(view, applyPairs(sel, asset.id), getColor, () => cancelled);
       if (!img || cancelled) return;
 
-      // portrait com quadros: usa só o quadro estático (padrão: o primeiro)
-      const frameX = fi ? animConfig("portrait", colsOf(img, "portrait")).staticFrame * fi.fw : 0;
+      // view com quadros: usa só o quadro estático (padrão: o primeiro)
+      const frameX = fi ? animConfig(view, colsOf(img, view)).staticFrame * fi.fw : 0;
       const crop = cat.thumb ?? { x: 0, y: 0, w: base.w, h: base.h };
       draw(img, frameX + crop.x, crop.y, crop.w, crop.h);
     })();
@@ -62,7 +69,7 @@ export default function Thumb({ asset }) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [asset, path, selected, colors, unlocked]);
+  }, [asset, path, selected, colors, unlocked, smooth]);
 
-  return <canvas ref={ref} width={base.w} height={base.h} className="pixel thumb-canvas" />;
+  return <canvas ref={ref} width={base.w} height={base.h} className={`${smooth ? "" : "pixel"} thumb-canvas`} />;
 }

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "sleeves_1", "category": "sleeves", "name": "Manga Curta",
+    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "pairs": { "sleeves_secondary": "sleeves_secondary_1" },
+    "src": {
+      "portrait": {
+        "arms_down | *": "portrait/sleeves/sleeves_1_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "portrait/sleeves/sleeves_1_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "portrait/sleeves/sleeves_1_arms_down_masc.ss.png",
+        
+        "arms_2 | *": "portrait/sleeves/sleeves_1_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "portrait/sleeves/sleeves_1_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "portrait/sleeves/sleeves_1_arms_2_masc.ss.png",
+        
+        "arms_3 | *": "portrait/sleeves/sleeves_1_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "portrait/sleeves/sleeves_1_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "portrait/sleeves/sleeves_1_arms_2_masc.ss.png",
+        
+        "arms_waist | *": "portrait/sleeves/sleeves_1_arms_waist_fem.ss.png",
+        "arms_waist | body_masc_slim": "portrait/sleeves/sleeves_1_arms_waist_masc.ss.png",
+        "arms_waist | body_masc_strong": "portrait/sleeves/sleeves_1_arms_waist_masc.ss.png",
+        
+        "arms_strong | body_masc_strong": "portrait/sleeves/sleeves_1_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "portrait/sleeves/sleeves_1_arms_strong_fem.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/sleeves/sleeves_1.png" 
+      },
+      "battle": { 
+        "arms_down | *": "battle/sleeves/sleeves_1_arms_1_fem.ss.png",
+        "arms_down | body_masc_slim": "battle/sleeves/sleeves_1_arms_1_masc.ss.png",
+        "arms_down | body_masc_strong": "battle/sleeves/sleeves_1_arms_1_masc.ss.png",
+        "arms_2 | *": "battle/sleeves/sleeves_1_arms_1_fem.ss.png",
+        "arms_2 | body_masc_slim": "battle/sleeves/sleeves_1_arms_1_masc.ss.png",
+        "arms_2 | body_masc_strong": "battle/sleeves/sleeves_1_arms_1_masc.ss.png",
+        "arms_3 | *": "battle/sleeves/sleeves_1_arms_1_fem.ss.png",
+        "arms_3 | body_masc_slim": "battle/sleeves/sleeves_1_arms_1_masc.ss.png",
+        "arms_3 | body_masc_strong": "battle/sleeves/sleeves_1_arms_1_masc.ss.png",
+        "arms_waist | *": "battle/sleeves/sleeves_1_arms_1_waist.ss.png",
+        "arms_strong | body_masc_strong": "battle/sleeves/sleeves_1_arms_1_masc_strong.ss.png",
+        "arms_strong | body_fem_strong": "battle/sleeves/sleeves_1_arms_1_fem_strong.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#555155", "slot": "sleeves_1", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_1"] },
+      { "key": "#4C464B", "slot": "sleeves_1_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_1", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "sleeves_1_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_1_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "sleeves_2", "category": "sleeves", "name": "Manga Comprida",
+    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "pairs": { "sleeves_secondary": "sleeves_secondary_2" },
+    "src": {
+      "portrait": {
+        "arms_down | *": "portrait/sleeves/sleeves_2_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "portrait/sleeves/sleeves_2_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "portrait/sleeves/sleeves_2_arms_down_masc.ss.png",
+        
+        "arms_2 | *": "portrait/sleeves/sleeves_2_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "portrait/sleeves/sleeves_2_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "portrait/sleeves/sleeves_2_arms_2_masc.ss.png",
+        
+        "arms_3 | *": "portrait/sleeves/sleeves_2_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "portrait/sleeves/sleeves_2_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "portrait/sleeves/sleeves_2_arms_2_masc.ss.png",
+        
+        "arms_waist | *": "portrait/sleeves/sleeves_2_arms_waist_fem.ss.png",
+        "arms_waist | body_masc_slim": "portrait/sleeves/sleeves_2_arms_waist_masc.ss.png",
+        "arms_waist | body_masc_strong": "portrait/sleeves/sleeves_2_arms_waist_masc.ss.png",
+        
+        "arms_strong | body_masc_strong": "portrait/sleeves/sleeves_2_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "portrait/sleeves/sleeves_2_arms_strong_fem.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/sleeves/sleeves_2.png" 
+      },
+      "battle": { 
+        "arms_down | *": "battle/sleeves/sleeves_2_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "battle/sleeves/sleeves_2_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "battle/sleeves/sleeves_2_arms_down_masc.ss.png",
+        "arms_2 | *": "battle/sleeves/sleeves_2_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "battle/sleeves/sleeves_2_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "battle/sleeves/sleeves_2_arms_2_masc.ss.png",
+        "arms_3 | *": "battle/sleeves/sleeves_2_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "battle/sleeves/sleeves_2_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "battle/sleeves/sleeves_2_arms_2_masc.ss.png",
+        "arms_waist | *": "battle/sleeves/sleeves_2_arms_waist.ss.png",
+        "arms_strong | body_masc_strong": "battle/sleeves/sleeves_2_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "battle/sleeves/sleeves_2_arms_strong_fem.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#555155", "slot": "sleeves_2", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_2"] },
+      { "key": "#4C464B", "slot": "sleeves_2_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_2", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "sleeves_2_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_2_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "sleeves_3", "category": "sleeves", "name": "Manga Colada",
+    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "pairs": { "sleeves_secondary": "sleeves_secondary_3" },
+    "src": {
+      "portrait": {
+        "arms_down | *": "portrait/sleeves/sleeves_3_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "portrait/sleeves/sleeves_3_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "portrait/sleeves/sleeves_3_arms_down_masc.ss.png",
+        
+        "arms_2 | *": "portrait/sleeves/sleeves_3_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "portrait/sleeves/sleeves_3_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "portrait/sleeves/sleeves_3_arms_2_masc.ss.png",
+        
+        "arms_3 | *": "portrait/sleeves/sleeves_3_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "portrait/sleeves/sleeves_3_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "portrait/sleeves/sleeves_3_arms_2_masc.ss.png",
+        
+        "arms_waist | *": "portrait/sleeves/sleeves_3_arms_waist_fem.ss.png",
+        "arms_waist | body_masc_slim": "portrait/sleeves/sleeves_3_arms_waist_masc.ss.png",
+        "arms_waist | body_masc_strong": "portrait/sleeves/sleeves_3_arms_waist_masc.ss.png",
+        
+        "arms_strong | body_masc_strong": "portrait/sleeves/sleeves_3_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "portrait/sleeves/sleeves_3_arms_strong_fem.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/sleeves/sleeves_2.png" 
+      },
+      "battle": { 
+        "arms_down | *": "battle/sleeves/sleeves_3_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "battle/sleeves/sleeves_3_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "battle/sleeves/sleeves_3_arms_down_masc.ss.png",
+        "arms_2 | *": "battle/sleeves/sleeves_3_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "battle/sleeves/sleeves_3_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "battle/sleeves/sleeves_3_arms_2_masc.ss.png",
+        "arms_3 | *": "battle/sleeves/sleeves_3_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "battle/sleeves/sleeves_3_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "battle/sleeves/sleeves_3_arms_2_masc.ss.png",
+        "arms_waist | *": "battle/sleeves/sleeves_3_arms_waist.ss.png",
+        "arms_strong | body_masc_strong": "battle/sleeves/sleeves_3_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "battle/sleeves/sleeves_3_arms_strong_fem.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#555155", "slot": "sleeves_3", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_3"] },
+      { "key": "#4C464B", "slot": "sleeves_3_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_3", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "sleeves_3_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_3_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "sleeves_4", "category": "sleeves", "name": "Manguito Curto",
+    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "pairs": { "sleeves_secondary": "sleeves_secondary_4" },
+    "src": {
+      "portrait": {
+        "arms_down | *": "portrait/sleeves/sleeves_4_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "portrait/sleeves/sleeves_4_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "portrait/sleeves/sleeves_4_arms_down_masc.ss.png",
+        
+        "arms_2 | *": "portrait/sleeves/sleeves_4_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "portrait/sleeves/sleeves_4_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "portrait/sleeves/sleeves_4_arms_2_masc.ss.png",
+        
+        "arms_3 | *": "portrait/sleeves/sleeves_4_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "portrait/sleeves/sleeves_4_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "portrait/sleeves/sleeves_4_arms_2_masc.ss.png",
+        
+        "arms_waist | *": "portrait/sleeves/sleeves_4_arms_waist_fem.ss.png",
+        "arms_waist | body_masc_slim": "portrait/sleeves/sleeves_4_arms_waist_masc.ss.png",
+        "arms_waist | body_masc_strong": "portrait/sleeves/sleeves_4_arms_waist_masc.ss.png",
+        
+        "arms_strong | body_masc_strong": "portrait/sleeves/sleeves_4_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "portrait/sleeves/sleeves_4_arms_strong_fem.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/sleeves/sleeves_3.png" 
+      },
+      "battle": { 
+        "arms_down | *": "battle/sleeves/sleeves_4_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "battle/sleeves/sleeves_4_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "battle/sleeves/sleeves_4_arms_down_masc.ss.png",
+        "arms_2 | *": "battle/sleeves/sleeves_4_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "battle/sleeves/sleeves_4_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "battle/sleeves/sleeves_4_arms_2_masc.ss.png",
+        "arms_3 | *": "battle/sleeves/sleeves_4_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "battle/sleeves/sleeves_4_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "battle/sleeves/sleeves_4_arms_2_masc.ss.png",
+        "arms_waist | *": "battle/sleeves/sleeves_4_arms_waist.ss.png",
+        "arms_strong | body_masc_strong": "battle/sleeves/sleeves_4_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "battle/sleeves/sleeves_4_arms_strong_fem.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#555155", "slot": "sleeves_4", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_4"] },
+      { "key": "#4C464B", "slot": "sleeves_4_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_4", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "sleeves_4_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_4_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "sleeves_5", "category": "sleeves", "name": "Manguito Longo",
+    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "pairs": { "sleeves_secondary": "sleeves_secondary_5" },
+    "src": {
+      "portrait": {
+        "arms_down | *": "portrait/sleeves/sleeves_5_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "portrait/sleeves/sleeves_5_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "portrait/sleeves/sleeves_5_arms_down_masc.ss.png",
+        
+        "arms_2 | *": "portrait/sleeves/sleeves_5_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "portrait/sleeves/sleeves_5_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "portrait/sleeves/sleeves_5_arms_2_masc.ss.png",
+        
+        "arms_3 | *": "portrait/sleeves/sleeves_5_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "portrait/sleeves/sleeves_5_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "portrait/sleeves/sleeves_5_arms_2_masc.ss.png",
+        
+        "arms_waist | *": "portrait/sleeves/sleeves_5_arms_waist_fem.ss.png",
+        "arms_waist | body_masc_slim": "portrait/sleeves/sleeves_5_arms_waist_masc.ss.png",
+        "arms_waist | body_masc_strong": "portrait/sleeves/sleeves_5_arms_waist_masc.ss.png",
+        
+        "arms_strong | body_masc_strong": "portrait/sleeves/sleeves_5_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "portrait/sleeves/sleeves_5_arms_strong_fem.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/sleeves/sleeves_3.png" 
+      },
+      "battle": { 
+        "arms_down | *": "battle/sleeves/sleeves_5_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "battle/sleeves/sleeves_5_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "battle/sleeves/sleeves_5_arms_down_masc.ss.png",
+        "arms_2 | *": "battle/sleeves/sleeves_5_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "battle/sleeves/sleeves_5_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "battle/sleeves/sleeves_5_arms_2_masc.ss.png",
+        "arms_3 | *": "battle/sleeves/sleeves_5_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "battle/sleeves/sleeves_5_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "battle/sleeves/sleeves_5_arms_2_masc.ss.png",
+        "arms_waist | *": "battle/sleeves/sleeves_5_arms_waist.ss.png",
+        "arms_strong | body_masc_strong": "battle/sleeves/sleeves_5_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "battle/sleeves/sleeves_5_arms_strong_fem.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#555155", "slot": "sleeves_5", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_5"] },
+      { "key": "#4C464B", "slot": "sleeves_5_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_5", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "sleeves_5_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_5_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "sleeves_6", "category": "sleeves", "name": "Manga Comprida Balão",
+    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "pairs": { "sleeves_secondary": "sleeves_secondary_6" },
+    "src": {
+      "portrait": {
+        "arms_down | *": "portrait/sleeves/sleeves_6_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "portrait/sleeves/sleeves_6_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "portrait/sleeves/sleeves_6_arms_down_masc.ss.png",
+        
+        "arms_2 | *": "portrait/sleeves/sleeves_6_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "portrait/sleeves/sleeves_6_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "portrait/sleeves/sleeves_6_arms_2_masc.ss.png",
+        
+        "arms_3 | *": "portrait/sleeves/sleeves_6_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "portrait/sleeves/sleeves_6_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "portrait/sleeves/sleeves_6_arms_2_masc.ss.png",
+        
+        "arms_waist | *": "portrait/sleeves/sleeves_6_arms_waist_fem.ss.png",
+        "arms_waist | body_masc_slim": "portrait/sleeves/sleeves_6_arms_waist_masc.ss.png",
+        "arms_waist | body_masc_strong": "portrait/sleeves/sleeves_6_arms_waist_masc.ss.png",
+        
+        "arms_strong | body_masc_strong": "portrait/sleeves/sleeves_6_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "portrait/sleeves/sleeves_6_arms_strong_fem.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/sleeves/sleeves_2.png" 
+      },
+      "battle": { 
+        "arms_down | *": "battle/sleeves/sleeves_6_arms_down_fem.ss.png",
+        "arms_down | body_masc_slim": "battle/sleeves/sleeves_6_arms_down_masc.ss.png",
+        "arms_down | body_masc_strong": "battle/sleeves/sleeves_6_arms_down_masc.ss.png",
+        "arms_2 | *": "battle/sleeves/sleeves_6_arms_2_fem.ss.png",
+        "arms_2 | body_masc_slim": "battle/sleeves/sleeves_6_arms_2_masc.ss.png",
+        "arms_2 | body_masc_strong": "battle/sleeves/sleeves_6_arms_2_masc.ss.png",
+        "arms_3 | *": "battle/sleeves/sleeves_6_arms_2_fem.ss.png",
+        "arms_3 | body_masc_slim": "battle/sleeves/sleeves_6_arms_2_masc.ss.png",
+        "arms_3 | body_masc_strong": "battle/sleeves/sleeves_6_arms_2_masc.ss.png",
+        "arms_waist | *": "battle/sleeves/sleeves_6_arms_waist.ss.png",
+        "arms_strong | body_masc_strong": "battle/sleeves/sleeves_6_arms_strong_masc.ss.png",
+        "arms_strong | body_fem_strong": "battle/sleeves/sleeves_6_arms_strong_fem.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#555155", "slot": "sleeves_6", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_6"] },
+      { "key": "#4C464B", "slot": "sleeves_6_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_6", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "sleeves_6_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_6_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  }
+]

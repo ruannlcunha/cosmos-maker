@@ -1,0 +1,315 @@
+[
+  {
+    "id": "jacket_1", "category": "clothes_extra", "name": "Jaqueta 1",
+    "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": { "sleeves": "sleeves_2", "sleeves_secondary": "sleeves_secondary_2" },
+    "src": {
+      "portrait": {
+        "body_masc_slim":   "portrait/clothes_extra/jacket_1_masc_slim.ss.png",
+        "body_masc_strong":   "portrait/clothes_extra/jacket_1_masc_strong.ss.png",
+        "body_fem_slim":   "portrait/clothes_extra/jacket_1_fem_slim.ss.png",
+        "body_fem_mid":   "portrait/clothes_extra/jacket_1_fem_mid.ss.png",
+        "body_fem_strong":   "portrait/clothes_extra/jacket_1_fem_strong.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/clothes_extra/jacket_1.png"
+      },
+      "battle": { 
+        "body_masc_slim":   "battle/clothes_extra/jacket_1_masc_slim.ss.png",
+        "body_masc_strong":   "battle/clothes_extra/jacket_1_masc_strong.ss.png",
+        "body_fem_slim":   "battle/clothes_extra/jacket_1_fem_slim.ss.png",
+        "body_fem_mid":   "battle/clothes_extra/jacket_1_fem_mid.ss.png",
+        "body_fem_strong":   "battle/clothes_extra/jacket_1_fem_strong.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#4C464B", "slot": "jacket_1", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_2", "sleeves_secondary_2"] },
+      { "key": "#555155", "slot": "jacket_1_bright", "label": "Tecido (Detalhes)", "parent": "jacket_1", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#3C373B", "slot": "jacket_1_shadow", "label": "Tecido (Sombra)", "parent": "jacket_1", "preset": { "group": "clothes", "id": 4 },
+        "syncTo": ["sleeves_2_shadow_2", "sleeves_secondary_2_shadow_2"] }
+    ]
+  },
+  {
+    "id": "jacket_2", "category": "clothes_extra", "name": "Jaqueta 2",
+    "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": { "sleeves": "sleeves_2", "sleeves_secondary": "sleeves_secondary_2" },
+    "layers": [
+      {
+        "name": "normal", "zIndex": 20,
+        "src": {
+          "portrait": {
+            "body_masc_slim":   "portrait/clothes_extra/jacket_2_masc_slim.ss.png",
+            "body_masc_strong":   "portrait/clothes_extra/jacket_2_masc_strong.ss.png",
+            "body_fem_slim":   "portrait/clothes_extra/jacket_2_fem_slim.ss.png",
+            "body_fem_mid":   "portrait/clothes_extra/jacket_2_fem_mid.ss.png",
+            "body_fem_strong":   "portrait/clothes_extra/jacket_2_fem_strong.ss.png"
+          },
+          "overworld": { 
+            "*": "overworld/clothes_extra/jacket_1.png"
+          },
+          "battle": { 
+            "body_masc_slim":   "battle/clothes_extra/jacket_2_masc_slim.ss.png",
+            "body_masc_strong":   "battle/clothes_extra/jacket_2_masc_strong.ss.png",
+            "body_fem_slim":   "battle/clothes_extra/jacket_2_fem_slim.ss.png",
+            "body_fem_mid":   "battle/clothes_extra/jacket_2_fem_mid.ss.png",
+            "body_fem_strong":   "battle/clothes_extra/jacket_2_fem_strong.ss.png"
+          }
+        }
+      },
+      {
+        "name": "collar", "zIndex": 46,
+        "src": {
+          "portrait": {
+            "*":                "portrait/clothes_extra/jacket_2_fem_collar.ss.png",
+            "body_masc_slim":   "portrait/clothes_extra/jacket_2_masc_collar.ss.png",
+            "body_masc_strong": "portrait/clothes_extra/jacket_2_masc_collar.ss.png"
+          },
+          "overworld": { 
+            "*": "" 
+          },
+          "battle": { 
+            "*": "" 
+          }
+        }
+      }
+    ],
+    "palette": [
+      { "key": "#555155", "slot": "jacket_2", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_2", "sleeves_secondary_2"] },
+      { "key": "#4C464B", "slot": "jacket_2_shadow_1", "label": "Tecido (Sombra 1)", "parent": "jacket_2", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "jacket_2_shadow_2", "label": "Tecido (Sombra 2)", "parent": "jacket_2_shadow_1", "preset": { "group": "clothes", "id": 4 },
+        "syncTo": ["sleeves_2_shadow_2", "sleeves_secondary_2_shadow_2"] }
+    ]
+  },
+  {
+    "id": "jacket_3", "category": "clothes_extra", "name": "Jaqueta Fechada",
+    "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": { "sleeves": "sleeves_2", "sleeves_secondary": "sleeves_secondary_2" },
+    "src": {
+      "portrait": {
+        "body_masc_slim":   "portrait/clothes_extra/jacket_3_masc_slim.ss.png",
+        "body_masc_strong":   "portrait/clothes_extra/jacket_3_masc_strong.ss.png",
+        "body_fem_slim":   "portrait/clothes_extra/jacket_3_fem_slim.ss.png",
+        "body_fem_mid":   "portrait/clothes_extra/jacket_3_fem_mid.ss.png",
+        "body_fem_strong":   "portrait/clothes_extra/jacket_3_fem_strong.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/clothes_extra/jacket_2.png"
+      },
+      "battle": { 
+        "body_masc_slim":   "battle/clothes_extra/jacket_3_masc_slim.ss.png",
+        "body_masc_strong":   "battle/clothes_extra/jacket_3_masc_strong.ss.png",
+        "body_fem_slim":   "battle/clothes_extra/jacket_3_fem_slim.ss.png",
+        "body_fem_mid":   "battle/clothes_extra/jacket_3_fem_mid.ss.png",
+        "body_fem_strong":   "battle/clothes_extra/jacket_3_fem_strong.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#D8B282", "slot": "jacket_3", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_2", "sleeves_secondary_2"] },
+      { "key": "#C39C6A", "slot": "jacket_3_shadow_1", "label": "Tecido (Sombra 1)", "parent": "jacket_3", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#AD8651", "slot": "jacket_3_shadow_2", "label": "Tecido (Sombra 2)", "parent": "jacket_3_shadow_1", "preset": { "group": "clothes", "id": 4 },
+        "syncTo": ["sleeves_2_shadow_2", "sleeves_secondary_2_shadow_2"] },
+      { "key": "#674A2C", "slot": "jacket_3_details", "label": "Detalhes", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#4A2F1C", "slot": "jacket_3_details_shadow", "label": "Detalhes (Sombra)", "parent": "jacket_3_details", "preset": { "group": "clothes", "id": 3 } }
+    ]
+  },
+  {
+    "id": "dress_1", "category": "clothes_extra", "name": "Vestido 1",
+    "variants": ["body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": { "sleeves": "sleeves_1", "sleeves_secondary": "sleeves_secondary_1" },
+    "src": {
+      "portrait": {
+        "body_fem_slim":   "portrait/clothes_extra/dress_1_fem_slim.ss.png",
+        "body_fem_mid":   "portrait/clothes_extra/dress_1_fem_mid.ss.png",
+        "body_fem_strong":   "portrait/clothes_extra/dress_1_fem_strong.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/clothes_extra/dress_1.png"
+      },
+      "battle": { 
+        "body_fem_slim":   "battle/clothes_extra/dress_1_fem_slim.ss.png",
+        "body_fem_mid":   "battle/clothes_extra/dress_1_fem_mid.ss.png",
+        "body_fem_strong":   "battle/clothes_extra/dress_1_fem_strong.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#A4D0EE", "slot": "dress_1", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_1", "sleeves_secondary_1"] },
+      { "key": "#7FB4D9", "slot": "dress_1_shadow_1", "label": "Tecido (Sombra 1)", "parent": "dress_1", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3A6B8F", "slot": "dress_1_shadow_2", "label": "Tecido (Sombra 2)", "parent": "dress_1_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "maid", "category": "clothes_extra", "name": "Empregada",
+    "variants": ["body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": { "sleeves": "sleeves_6", "sleeves_secondary": "sleeves_secondary_6" },
+    "layers": [
+      {
+        "name": "normal", "zIndex": 20,
+        "src": {
+          "portrait": {
+            "body_fem_slim":   "portrait/clothes_extra/maid_fem_slim.ss.png",
+            "body_fem_mid":   "portrait/clothes_extra/maid_fem_mid.ss.png",
+            "body_fem_strong":   "portrait/clothes_extra/maid_fem_strong.ss.png"
+          },
+          "overworld": { 
+            "*": "overworld/clothes_extra/maid.png"
+          },
+          "battle": { 
+            "*":   "battle/clothes_extra/maid_fem.ss.png",
+            "body_fem_strong":   "battle/clothes_extra/maid_fem_strong.ss.png"
+          }
+        }
+      },
+      {
+        "name": "collar", "zIndex": 46,
+        "src": {
+          "portrait": {
+            "*": "portrait/clothes_extra/maid_fem_collar.ss.png"
+          },
+          "overworld": { 
+            "*": "" 
+          },
+          "battle": { 
+            "*":   "battle/clothes_extra/maid_fem_collar.ss.png",
+            "body_fem_strong":   "battle/clothes_extra/maid_fem_strong_collar.ss.png"
+          }
+        }
+      }
+    ],
+    "palette": [
+      { "key": "#F6F8F4", "slot": "maid_1", "label": "Tecido 1", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#E2E6E0", "slot": "maid_1_shadow_1", "label": "Tecido 1 (Sombra 1)", "parent": "maid_1", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#C4C6C2", "slot": "maid_1_shadow_2", "label": "Tecido 1 (Sombra 2)", "parent": "maid_1_shadow_1", "preset": { "group": "clothes", "id": 4 } },
+      { "key": "#555155", "slot": "maid_2", "label": "Tecido 2", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_6", "sleeves_secondary_6"] },
+      { "key": "#4C464B", "slot": "maid_2_shadow_1", "label": "Tecido 2 (Sombra 1)", "parent": "maid_2", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "maid_2_shadow_2", "label": "Tecido 2 (Sombra 2)", "parent": "maid_2_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "overcoat_1", "category": "clothes_extra", "name": "Sobretudo 1",
+    "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": { "sleeves": "sleeves_2", "sleeves_secondary": "sleeves_secondary_2" },
+    "src": {
+      "portrait": {
+        "body_masc_slim":   "portrait/clothes_extra/overcoat_1_masc_slim.ss.png",
+        "body_masc_strong":   "portrait/clothes_extra/overcoat_1_masc_strong.ss.png",
+        "body_fem_slim":   "portrait/clothes_extra/overcoat_1_fem_slim.ss.png",
+        "body_fem_mid":   "portrait/clothes_extra/overcoat_1_fem_mid.ss.png",
+        "body_fem_strong":   "portrait/clothes_extra/overcoat_1_fem_strong.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/clothes_extra/overcoat_1.png"
+      },
+      "battle": { 
+        "body_masc_slim":   "battle/clothes_extra/overcoat_1_masc_slim.ss.png",
+        "body_masc_strong":   "battle/clothes_extra/overcoat_1_masc_strong.ss.png",
+        "body_fem_slim":   "battle/clothes_extra/overcoat_1_fem_slim.ss.png",
+        "body_fem_mid":   "battle/clothes_extra/overcoat_1_fem_mid.ss.png",
+        "body_fem_strong":   "battle/clothes_extra/overcoat_1_fem_strong.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#555155", "slot": "overcoat_1", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_2", "sleeves_secondary_2"] },
+      { "key": "#4C464B", "slot": "overcoat_1_shadow_1", "label": "Tecido (Sombra 1)", "parent": "overcoat_1", "preset": { "group": "clothes", "id": 3 },
+        "syncTo": ["sleeves_2_shadow_1", "sleeves_secondary_2_shadow_1"] },
+      { "key": "#3C373B", "slot": "overcoat_1_shadow_2", "label": "Tecido (Sombra 2)", "parent": "overcoat_1_shadow_1", "preset": { "group": "clothes", "id": 4 },
+        "syncTo": ["sleeves_2_shadow_2", "sleeves_secondary_2_shadow_2"] }
+    ]
+  },
+  {
+    "id": "overcoat_2", "category": "clothes_extra", "name": "Sobretudo 2",
+    "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": { "sleeves": "sleeves_1", "sleeves_secondary": "sleeves_secondary_1" },
+    "layers": [
+      {
+        "name": "normal", "zIndex": 20,
+        "src": {
+          "portrait": {
+            "body_masc_slim":   "portrait/clothes_extra/overcoat_2_masc_slim.ss.png",
+            "body_masc_strong":   "portrait/clothes_extra/overcoat_2_masc_strong.ss.png",
+            "body_fem_slim":   "portrait/clothes_extra/overcoat_2_fem_slim.ss.png",
+            "body_fem_mid":   "portrait/clothes_extra/overcoat_2_fem_mid.ss.png",
+            "body_fem_strong":   "portrait/clothes_extra/overcoat_2_fem_strong.ss.png"
+          },
+          "overworld": { 
+            "*": "overworld/clothes_extra/overcoat_2.png"
+          },
+          "battle": { 
+            "body_masc_slim":   "battle/clothes_extra/overcoat_2_masc_slim.ss.png",
+            "body_masc_strong":   "battle/clothes_extra/overcoat_2_masc_strong.ss.png",
+            "body_fem_slim":   "battle/clothes_extra/overcoat_2_fem_slim.ss.png",
+            "body_fem_mid":   "battle/clothes_extra/overcoat_2_fem_mid.ss.png",
+            "body_fem_strong":   "battle/clothes_extra/overcoat_2_fem_strong.ss.png"
+          }
+        }
+      },
+      {
+        "name": "collar", "zIndex": 46,
+        "src": {
+          "portrait": {
+            "*":                "portrait/clothes_extra/overcoat_2_fem_collar.ss.png",
+            "body_masc_slim":   "portrait/clothes_extra/overcoat_2_masc_collar.ss.png",
+            "body_masc_strong": "portrait/clothes_extra/overcoat_2_masc_collar.ss.png"
+          },
+          "overworld": { 
+            "*": "" 
+          },
+          "battle": { 
+            "*": "" 
+          }
+        }
+      }
+    ],
+    "palette": [
+      { "key": "#555155", "slot": "overcoat_2", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_1", "sleeves_secondary_1"] },
+      { "key": "#4C464B", "slot": "overcoat_2_shadow_1", "label": "Tecido (Sombra 1)", "parent": "overcoat_2", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3C373B", "slot": "overcoat_2_shadow_2", "label": "Tecido (Sombra 2)", "parent": "overcoat_2_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  },
+  {
+    "id": "cape_1", "category": "clothes_extra", "name": "Capa 1",
+    "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "layers": [
+      {
+        "name": "back", "zIndex": 4,
+        "src": {
+          "portrait": {
+            "*": "portrait/clothes_extra/cape_1_fem_back.ss.png",
+            "body_masc_slim":   "portrait/clothes_extra/cape_1_masc_back.ss.png",
+            "body_masc_strong":   "portrait/clothes_extra/cape_1_masc_back.ss.png"
+          },
+          "overworld": { 
+            "*": "overworld/clothes_extra/cape_1_back.png"
+          },
+          "battle": { 
+            "*": "battle/clothes_extra/cape_1_back.ss.png"
+          }
+        }
+      },
+      {
+        "name": "front", "zIndex": 46,
+        "src": {
+          "portrait": {
+            "*": "portrait/clothes_extra/cape_1_fem_front.ss.png",
+            "body_masc_slim":   "portrait/clothes_extra/cape_1_masc_front.ss.png",
+            "body_masc_strong":   "portrait/clothes_extra/cape_1_masc_front.ss.png"
+          },
+          "overworld": { 
+            "*": "overworld/clothes_extra/cape_1_front.png"
+          },
+          "battle": { 
+            "*": "battle/clothes_extra/cape_1_front.ss.png",
+            "body_fem_strong":   "battle/clothes_extra/cape_1_strong_front.ss.png",
+            "body_masc_strong":   "battle/clothes_extra/cape_1_strong_front.ss.png"
+          }
+        }
+      }
+    ],
+    "palette": [
+      { "key": "#893F61", "slot": "cape_1", "label": "Tecido", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#6A253D", "slot": "cape_1_shadow_1", "label": "Tecido (Sombra 1)", "parent": "cape_1", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#3E1220", "slot": "cape_1_shadow_2", "label": "Tecido (Sombra 2)", "parent": "cape_1_shadow_1", "preset": { "group": "clothes", "id": 4 } },
+      { "key": "#FFF5B7", "slot": "cape_detail", "label": "Detalhe", "preset": { "group": "metal", "id": 1 } },
+      { "key": "#F2C086", "slot": "cape_detail_shadow_1", "label": "Detalhe (Sombra 1)", "parent": "cape_detail", "preset": { "group": "metal", "id": 2 } }
+    ]
+  }
+]

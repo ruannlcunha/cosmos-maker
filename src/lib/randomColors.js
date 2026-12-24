@@ -1,5 +1,4 @@
 import palettes from "../data/palettes.json";
-import config from "../data/random.json";
 import {
   manifest, assetsById, idsOf, presetOf, rootOfSlot, slotParent, slotSync, expandSync,
 } from "../data/assets";
@@ -10,6 +9,9 @@ const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const rand = ([min, max]) => min + Math.random() * (max - min);
 const norm = (h) => (h.startsWith("#") ? h : `#${h}`).toLowerCase();
 const lower = (list) => (list ?? []).map((n) => String(n).toLowerCase());
+
+// regras do random.json do maker ativo
+const cfg = () => manifest.random ?? {};
 
 // grupo declarado de verdade na peça (sem o "generic" implícito)
 function declaredGroup(p) {
@@ -22,7 +24,7 @@ function declaredGroup(p) {
 function allowedPresets(groupId, rule) {
   const group = palettes[groupId];
   if (!group?.palettes?.length) return [];
-  const groupRule = config.groups?.[groupId] ?? {};
+  const groupRule = cfg().groups?.[groupId] ?? {};
   const only = lower(rule?.only ?? groupRule.only);
   const exclude = new Set([...lower(groupRule.exclude), ...lower(rule?.exclude)]);
   return group.palettes.filter((pl) => {
@@ -33,6 +35,9 @@ function allowedPresets(groupId, rule) {
 
 // Sorteia as cores das peças equipadas. Devolve { colors, unlocked }.
 export function randomizeColors(selected, prevColors, prevUnlocked) {
+  ensureValidated();
+  const config = cfg();
+
   const assets = Object.values(selected)
     .flatMap(idsOf)
     .map((id) => assetsById[id])
@@ -58,6 +63,7 @@ export function randomizeColors(selected, prevColors, prevUnlocked) {
   const colors = {};
   const unlocked = {};
   const globalDraw = {}; // grupo global -> preset sorteado
+  const covered = new Set(); // slots que já vão receber a cor de outro por syncTo
 
   // aplica um preset à família, usando o id de cada cor da peça
   const applyPreset = (preset, slots) =>
@@ -67,8 +73,6 @@ export function randomizeColors(selected, prevColors, prevUnlocked) {
       colors[slot] = norm(hex);
       if (slotParent[slot]) unlocked[slot] = true;
     });
-
-  const covered = new Set(); // slots que já vão receber a cor de outro por syncTo
 
   const drawFamily = (root, slots) => {
     const rule = config.slots?.[root];
@@ -126,11 +130,17 @@ export function randomizeColors(selected, prevColors, prevUnlocked) {
   return { colors: synced.colors, unlocked };
 }
 
-/* ---------- validação do random.json ---------- */
-function validate() {
-  const warn = (m) => console.warn(`[random] ${m}`);
+/* ---------- validação do random.json (uma vez por maker) ---------- */
+const validatedFor = new Set();
+
+function ensureValidated() {
+  if (validatedFor.has(manifest.id)) return;
+  validatedFor.add(manifest.id);
+
+  const config = cfg();
+  const warn = (m) => console.warn(`[random:${manifest.id}] ${m}`);
   const allSlots = new Set(manifest.assets.flatMap((a) => a.palette.map((p) => p.slot)));
-  const groupOfSlot = (slot) => {
+  const groupOfSlotDeclared = (slot) => {
     for (const a of manifest.assets) {
       const p = a.palette.find((x) => x.slot === slot);
       if (p) return declaredGroup(p);
@@ -148,7 +158,7 @@ function validate() {
     if (slotParent[slot]) warn(`"${slot}" é uma sombra: regras de sorteio valem só para o slot principal`);
     if (rule === false) return;
     if (!rule || typeof rule !== "object") return warn(`slot "${slot}": regra deve ser false ou um objeto`);
-    const g = rule.group ?? groupOfSlot(slot);
+    const g = rule.group ?? groupOfSlotDeclared(slot);
     if (rule.group && !palettes[rule.group]) warn(`slot "${slot}": grupo "${rule.group}" não existe`);
     if (g && palettes[g]) {
       checkNames(g, rule.only, `slot "${slot}" (only)`);
@@ -162,4 +172,3 @@ function validate() {
     checkNames(g, rule?.exclude, `grupo "${g}" (exclude)`);
   });
 }
-validate();

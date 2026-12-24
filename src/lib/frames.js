@@ -3,7 +3,7 @@ import { manifest } from "../data/assets";
 const MAX_COLS = 64;
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 
-// Tamanho dos quadros de um tipo, ou null se o tipo é uma imagem única.
+// Tamanho dos quadros de uma view, ou null se a view é uma imagem única.
 // "frame" pode ser um número (quadrado) ou { w, h }.
 export function frameInfo(type) {
   const { w, h, frame } = manifest.sizes[type];
@@ -19,6 +19,9 @@ export function hasFrames(type) {
   const f = frameInfo(type);
   return !!f && f.cols * f.rows > 1;
 }
+
+// View com exibição suavizada (antialiasing ou "smooth": true no maker.json)?
+export const isSmooth = (type) => !!manifest.sizes[type]?.smooth;
 
 // Quantas colunas tem uma sheet (pode variar conforme as peças equipadas)
 export function colsOf(sheet, type) {

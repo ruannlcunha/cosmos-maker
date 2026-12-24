@@ -1,0 +1,39 @@
+/* ---------- assets customizados ---------- */
+.thumb-wrap { position: relative; min-width: 0; display: flex; }
+.thumb-wrap > .thumb { flex: 1; min-width: 0; }
+.custom-badge {
+  position: absolute; top: 4px; left: 4px; padding: 1px 6px; border-radius: 8px;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+  background: var(--accent2); color: #1b1230; pointer-events: none;
+}
+.thumb-actions { position: absolute; top: 3px; right: 3px; display: flex; gap: 3px; }
+.thumb-actions .mini {
+  display: grid; place-items: center; width: 22px; height: 22px; padding: 0; cursor: pointer;
+  border-radius: 6px; border: 1px solid var(--border); color: var(--text);
+  background: rgba(20, 18, 31, 0.85);
+}
+.thumb-actions .mini:hover { border-color: var(--accent); }
+
+.modal.custom-modal { width: min(680px, 100%); max-height: min(90vh, 880px); overflow: hidden; }
+.cm-body { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; min-height: 0; padding-right: 4px; }
+.cm-section { display: flex; flex-direction: column; gap: 8px; }
+.cm-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45; color: var(--text); }
+.cm-list.small { font-size: 12px; color: var(--muted); }
+.cm-name { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.cm-view {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+}
+.cm-view-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cm-badge { padding: 1px 8px; border-radius: 10px; font-size: 11px; background: rgba(255, 255, 255, 0.1); color: var(--muted); }
+.cm-badge.req { background: var(--accent); color: #fff; }
+.cm-view-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-file { cursor: pointer; }
+.cm-status { margin: 0; font-size: 12px; color: var(--muted); }
+.cm-status.ok { color: #6fdc8c; }
+.cm-status.err { color: #ff8a8a; }
+.cm-preview { max-width: 100%; max-height: 140px; align-self: flex-start; border-radius: 8px; }
+.cm-swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.cm-swatch i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.35); display: inline-block; }
+.cm-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "base_1", "category": "base", "name": "Base 1",
+    "src": { "normal": "" },
+    "palette": [
+      { "key": "#ffffff", "slot": "base_cor", "label": "Cor", "preset": { "group": "generic", "id": 1 } }
+    ]
+  },
+  {
+    "id": "detalhe_1", "category": "detalhes", "name": "Detalhe 1",
+    "src": { "normal": "" },
+    "palette": [
+      { "key": "#ff0000", "slot": "detalhe_cor", "label": "Cor", "preset": { "group": "generic", "id": 1 } }
+    ]
+  }
+]

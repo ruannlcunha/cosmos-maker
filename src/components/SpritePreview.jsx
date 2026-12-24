@@ -4,21 +4,29 @@ import { frameInfo } from "../lib/frames";
 import { makeGifBlob, toBlob, openScale } from "../lib/exportImage";
 import OpenableImage from "./OpenableImage";
 
-export default function SpritePreview({ sheet, type, scale = 2, labels, fps, animate = true }) {
+// smooth = view suavizada (antialiasing): escala fracionária, desenho no tamanho final com suavização
+export default function SpritePreview({ sheet, type, scale = 2, labels, fps, animate = true, smooth = false }) {
   const ref = useRef(null);
   const step = useRef(0); // não reinicia a animação quando a cor ou o FPS mudam
   const fi = frameInfo(type);
   const width = fi.fw * fi.rows;
 
+  // tamanho do canvas: suavizado = tamanho final; pixel art = tamanho original (ampliado pelo CSS)
+  const cw = smooth ? Math.max(1, Math.round(width * scale)) : width;
+  const ch = smooth ? Math.max(1, Math.round(fi.fh * scale)) : fi.fh;
+
   useEffect(() => {
     if (!sheet || !ref.current) return;
     const frames = animate ? buildAnimFrames(sheet, type) : [buildStaticFrame(sheet, type)];
     const ctx = ref.current.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = smooth;
+    if (smooth) ctx.imageSmoothingQuality = "high";
 
     const draw = () => {
       ctx.clearRect(0, 0, ref.current.width, ref.current.height);
-      ctx.drawImage(frames[step.current % frames.length], 0, 0);
+      const f = frames[step.current % frames.length];
+      if (smooth) ctx.drawImage(f, 0, 0, ref.current.width, ref.current.height);
+      else ctx.drawImage(f, 0, 0);
       step.current = (step.current + 1) % frames.length;
     };
     draw();
@@ -26,7 +34,7 @@ export default function SpritePreview({ sheet, type, scale = 2, labels, fps, ani
     if (!animate || frames.length < 2) return;
     const id = setInterval(draw, 1000 / fps);
     return () => clearInterval(id);
-  }, [sheet, type, animate, fps]);
+  }, [sheet, type, animate, fps, smooth, cw, ch]);
 
   // imagem do botão direito: GIF da animação ou PNG do quadro parado
   const makeOpenable = async () => {
@@ -35,30 +43,31 @@ export default function SpritePreview({ sheet, type, scale = 2, labels, fps, ani
     if (animate) {
       const frames = buildAnimFrames(sheet, type);
       return frames.length > 1
-        ? makeGifBlob(frames, Math.round(1000 / fps), k)
-        : toBlob(frames[0], k, "image/png");
+        ? makeGifBlob(frames, Math.round(1000 / fps), k, smooth)
+        : toBlob(frames[0], k, "image/png", smooth);
     }
-    return toBlob(buildStaticFrame(sheet, type), k, "image/png");
+    return toBlob(buildStaticFrame(sheet, type), k, "image/png", smooth);
   };
 
+  const shownW = smooth ? cw : width * scale;
   return (
     <div style={{ maxWidth: "100%" }}>
       <div className="canvas-wrap">
         <canvas
           ref={ref}
-          width={width}
-          height={fi.fh}
-          className="pixel checker"
-          style={{ width: width * scale, maxWidth: "100%", height: "auto" }}
+          width={cw}
+          height={ch}
+          className={`${smooth ? "" : "pixel"} checker`}
+          style={{ width: shownW, maxWidth: "100%", height: "auto" }}
         />
         <OpenableImage
           make={makeOpenable}
-          deps={[sheet, type, animate, fps, scale]}
+          deps={[sheet, type, animate, fps, scale, smooth]}
           title="Botão direito (ou segurar): abrir ou salvar a imagem"
         />
       </div>
       {labels && (
-        <div className="walk-labels" style={{ width: width * scale, maxWidth: "100%" }}>
+        <div className="walk-labels" style={{ width: shownW, maxWidth: "100%" }}>
           {labels.map((l) => <span key={l}>{l}</span>)}
         </div>
       )}

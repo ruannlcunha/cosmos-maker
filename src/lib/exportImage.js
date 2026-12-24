@@ -1,27 +1,30 @@
 import JSZip from "jszip";
 import { GIFEncoder } from "gifenc";
 import { manifest } from "../data/assets";
-import { DIR_NAMES, animConfig, buildAnimFrames } from "./anim";
-import { frameInfo, hasFrames, colsOf } from "./frames";
+import { animConfig, buildAnimFrames, rowNames } from "./anim";
+import { frameInfo, hasFrames, colsOf, isSmooth } from "./frames";
 
 const EXT = { "image/png": "png", "image/webp": "webp", "image/jpeg": "jpg" };
 
-function scaled(canvas, scale) {
+// smooth = view suavizada (antialiasing): amplia/reduz com suavização em vez de pixel a pixel
+function scaled(canvas, scale, smooth = false) {
   const out = document.createElement("canvas");
-  out.width = canvas.width * scale;
-  out.height = canvas.height * scale;
+  out.width = Math.max(1, Math.round(canvas.width * scale));
+  out.height = Math.max(1, Math.round(canvas.height * scale));
   const ctx = out.getContext("2d", { willReadFrequently: true });
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = smooth;
+  if (smooth) ctx.imageSmoothingQuality = "high";
   ctx.drawImage(canvas, 0, 0, out.width, out.height);
   return out;
 }
 
-export function toBlob(canvas, scale, mime) {
+export function toBlob(canvas, scale, mime, smooth = false) {
   const out = document.createElement("canvas");
-  out.width = canvas.width * scale;
-  out.height = canvas.height * scale;
+  out.width = Math.max(1, Math.round(canvas.width * scale));
+  out.height = Math.max(1, Math.round(canvas.height * scale));
   const ctx = out.getContext("2d");
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = smooth;
+  if (smooth) ctx.imageSmoothingQuality = "high";
   if (mime === "image/jpeg") {
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, out.width, out.height);
@@ -29,6 +32,11 @@ export function toBlob(canvas, scale, mime) {
   ctx.drawImage(canvas, 0, 0, out.width, out.height);
   return new Promise((res) => out.toBlob(res, mime, 0.95));
 }
+
+// escala da imagem aberta/salva pelo botão direito: no mínimo a do preview
+// e ~384px no maior lado
+export const openScale = (w, h, shown = 1) =>
+  Math.max(Math.ceil(shown), Math.ceil(384 / Math.max(w, h)));
 
 export function saveBlob(blob, filename) {
   const a = document.createElement("a");
@@ -38,16 +46,19 @@ export function saveBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-export async function downloadCanvas(canvas, name, scale = 1, mime = "image/png") {
+export async function downloadCanvas(canvas, name, scale = 1, mime = "image/png", smooth = false) {
   if (!canvas) return;
-  saveBlob(await toBlob(canvas, scale, mime), `${name}.${EXT[mime]}`);
+  saveBlob(await toBlob(canvas, scale, mime, smooth), `${name}.${EXT[mime]}`);
 }
 
 /* ---------- frames individuais ---------- */
+
+// nomes: "baixo_1" (view com "rows"), "frame_1" (uma linha) ou "linha2_frame_1"
 function getFrames(sheet, type) {
   const fi = frameInfo(type);
   if (!fi) return [];
   const cols = colsOf(sheet, type);
+  const names = rowNames(type);
   const list = [];
   for (let row = 0; row < fi.rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -55,12 +66,11 @@ function getFrames(sheet, type) {
       c.width = fi.fw;
       c.height = fi.fh;
       c.getContext("2d").drawImage(sheet, col * fi.fw, row * fi.fh, fi.fw, fi.fh, 0, 0, fi.fw, fi.fh);
-      const name =
-        type === "overworld"
-          ? `${DIR_NAMES[row]}_${col + 1}`
-          : fi.rows === 1
-            ? `frame_${col + 1}`
-            : `linha${row + 1}_frame_${col + 1}`;
+      const name = names
+        ? `${names[row] ?? `linha${row + 1}`}_${col + 1}`
+        : fi.rows === 1
+          ? `frame_${col + 1}`
+          : `linha${row + 1}_frame_${col + 1}`;
       list.push({ name, canvas: c });
     }
   }
@@ -71,7 +81,7 @@ export async function downloadFramesZip(sheet, type, scale = 1, mime = "image/pn
   if (!sheet || !hasFrames(type)) return;
   const zip = new JSZip();
   for (const fr of getFrames(sheet, type)) {
-    zip.file(`${fr.name}.${EXT[mime]}`, await toBlob(fr.canvas, scale, mime));
+    zip.file(`${fr.name}.${EXT[mime]}`, await toBlob(fr.canvas, scale, mime, isSmooth(type)));
   }
   saveBlob(await zip.generateAsync({ type: "blob" }), `${type}_frames.zip`);
 }
@@ -116,11 +126,11 @@ function indexFrames(frames) {
   return { palette, indexed };
 }
 
-export function makeGifBlob(frameCanvases, delay, scale = 1) {
-  const w = frameCanvases[0].width * scale;
-  const h = frameCanvases[0].height * scale;
+export function makeGifBlob(frameCanvases, delay, scale = 1, smooth = false) {
+  const w = Math.max(1, Math.round(frameCanvases[0].width * scale));
+  const h = Math.max(1, Math.round(frameCanvases[0].height * scale));
   const rgba = frameCanvases.map((fc) =>
-    scaled(fc, scale).getContext("2d").getImageData(0, 0, w, h).data
+    scaled(fc, scale, smooth).getContext("2d").getImageData(0, 0, w, h).data
   );
   const { palette, indexed } = indexFrames(rgba);
   const gif = GIFEncoder();
@@ -137,19 +147,21 @@ export function makeGifBlob(frameCanvases, delay, scale = 1) {
   return new Blob([gif.bytes()], { type: "image/gif" });
 }
 
-// tempo por quadro em ms, a partir do FPS (o padrão do tipo se não vier FPS)
+// tempo por quadro em ms, a partir do FPS (o padrão da view se não vier FPS)
 const delayFor = (type, fps) => Math.round(1000 / (fps > 0 ? fps : animConfig(type).fps));
 
+// rows = índices das linhas que entram no GIF (null = todas)
 export function downloadGif(sheet, type, scale = 1, rows = null, fps) {
   if (!sheet || !hasFrames(type)) return;
   const frames = buildAnimFrames(sheet, type, rows);
-  const blob = makeGifBlob(frames, delayFor(type, fps), scale);
-  const suffix = type === "overworld" && rows ? `_${DIR_NAMES[rows[0]]}` : "";
-  saveBlob(blob, `${type}${suffix}.gif`);
+  const blob = makeGifBlob(frames, delayFor(type, fps), scale, isSmooth(type));
+  const rowName = rows ? rowNames(type)?.[rows[0]] : null;
+  saveBlob(blob, `${type}${rowName ? `_${rowName}` : ""}.gif`);
 }
 
 /* ---------- tudo em um zip ---------- */
 
+// sheets = { [viewId]: canvas }, com todas as views do maker
 export async function downloadAll({ sheets, character, scale, gifScale, mime, fps = {} }) {
   const types = Object.keys(manifest.sizes);
   if (types.some((t) => !sheets[t])) return;
@@ -159,24 +171,20 @@ export async function downloadAll({ sheets, character, scale, gifScale, mime, fp
 
   for (const type of types) {
     const framed = hasFrames(type);
-    zip.file(`${framed ? `${type}_sheet` : type}.${ext}`, await toBlob(sheets[type], scale, mime));
+    const smooth = isSmooth(type);
+    zip.file(`${framed ? `${type}_sheet` : type}.${ext}`, await toBlob(sheets[type], scale, mime, smooth));
     if (!framed) continue;
 
     zip.file(
       `${type}.gif`,
-      makeGifBlob(buildAnimFrames(sheets[type], type), delayFor(type, fps[type]), gifScale)
+      makeGifBlob(buildAnimFrames(sheets[type], type), delayFor(type, fps[type]), gifScale, smooth)
     );
     const folder = zip.folder(`${type}_frames`);
     for (const fr of getFrames(sheets[type], type)) {
-      folder.file(`${fr.name}.${ext}`, await toBlob(fr.canvas, scale, mime));
+      folder.file(`${fr.name}.${ext}`, await toBlob(fr.canvas, scale, mime, smooth));
     }
   }
 
   zip.file("personagem.json", JSON.stringify(character, null, 2));
-  saveBlob(await zip.generateAsync({ type: "blob" }), "avatar.zip");
+  saveBlob(await zip.generateAsync({ type: "blob" }), `${manifest.id}.zip`);
 }
-
-// escala da imagem aberta/salva pelo botão direito: no mínimo a do preview
-// e ~384px no maior lado
-export const openScale = (w, h, shown = 1) =>
-  Math.max(Math.ceil(shown), Math.ceil(384 / Math.max(w, h)));

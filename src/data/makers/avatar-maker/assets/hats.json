@@ -1,0 +1,118 @@
+
+[
+  {
+    "id": "hats_1", "category": "hats", "name": "Chapéu de Mago",
+    "src": {
+      "portrait":  "portrait/hats/hats_1.ss.png",
+      "overworld": "overworld/hats/hats_1.png",
+      "battle":    "battle/hats/hats_1.ss.png"
+    },
+    "palette": [
+      { "key": "#4B4648", "slot": "hats_1", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#393537", "slot": "hats_1_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_1", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#302C2E", "slot": "hats_1_sombra_2", "label": "Principal (sombra 2)", "parent": "hats_1_sombra_1", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#DD2313", "slot": "hats_1_sec", "label": "Secundário", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#A8190F", "slot": "hats_1_sec_sombra_1", "label": "Secundário (sombra 1)", "parent": "hats_1_sec", "preset": { "group": "clothes", "id": 2 } }
+    ]
+  },
+  {
+    "id": "hats_2", "category": "hats", "name": "Tiara",
+    "src": {
+      "portrait":  "portrait/hats/hats_2.ss.png",
+      "overworld": "overworld/hats/hats_2.png",
+      "battle":    "battle/hats/hats_2.ss.png"
+    },
+    "palette": [
+      { "key": "#F9F9F8", "slot": "hats_2", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#C3C4C2", "slot": "hats_2_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_2", "preset": { "group": "clothes", "id": 2 } }
+    ]
+  },
+  {
+    "id": "hats_3", "category": "hats", "name": "Coroa de flores",
+    "src": {
+      "portrait":  "portrait/hats/hats_3.ss.png",
+      "overworld": "overworld/hats/hats_3.png",
+      "battle":    "battle/hats/hats_3.ss.png"
+    },
+    "palette": [
+      { "key": "#55B485", "slot": "hats_3", "label": "Folhagem" },
+      { "key": "#3D9172", "slot": "hats_3_sombra_1", "label": "Folhagem (sombra 1)", "parent": "hats_3" },
+      { "key": "#256755", "slot": "hats_3_sombra_2", "label": "Folhagem (sombra 2)", "parent": "hats_3_sombra_1" },
+      { "key": "#FFB8C6", "slot": "hats_3_sec", "label": "Flores" },
+      { "key": "#EF908D", "slot": "hats_3_sec_sombra_1", "label": "Flores (sombra 1)", "parent": "hats_3_sec" },
+      { "key": "#A2444A", "slot": "hats_3_sec_sombra_2", "label": "Flores (sombra 2)", "parent": "hats_3_sec_sombra_1" },
+      { "key": "#F0C270", "slot": "hats_3_terc", "label": "Botão das flores"}
+    ]
+  },
+  {
+    "id": "hats_4", "category": "hats", "name": "Chapéu de Palha",
+    "src": {
+      "portrait":  "portrait/hats/hats_4.ss.png",
+      "overworld": "overworld/hats/hats_4.png",
+      "battle":    "battle/hats/hats_4.ss.png"
+    },
+    "palette": [
+      { "key": "#F0B26D", "slot": "hats_4", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#F0B26D", "slot": "hats_4_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_4", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#6D676D", "slot": "hats_4_sec", "label": "Secundário", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#6D676D", "slot": "hats_4_sec_sombra_1", "label": "Secundário (sombra 1)", "parent": "hats_4_sec", "preset": { "group": "clothes", "id": 2 } }
+    ]
+  },
+  {
+    "id": "hats_5", "category": "hats", "name": "Óculos de Inventor",
+    "src": {
+      "portrait":  "portrait/hats/hats_5.ss.png",
+      "overworld": "overworld/hats/hats_5.png",
+      "battle":    "battle/hats/hats_5.ss.png"
+    },
+    "palette": [
+      { "key": "#8A6152", "slot": "hats_5", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#714840", "slot": "hats_5_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_5", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#F4F4F4", "slot": "hats_5_sec", "label": "Secundário", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#C4CED1", "slot": "hats_5_sec_sombra_1", "label": "Secundário (sombra 1)", "parent": "hats_5_sec", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#529FCC", "slot": "hats_5_terc", "label": "Lente", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#2A7098", "slot": "hats_5_terc_sombra_1", "label": "Lente (sombra 1)", "parent": "hats_5_terc", "preset": { "group": "clothes", "id": 2 } }
+    ]
+  },
+  {
+    "id": "hats_6", "category": "hats", "name": "Chapéu Formal",
+    "src": {
+      "portrait":  "portrait/hats/hats_6.ss.png",
+      "overworld": "overworld/hats/hats_6.png",
+      "battle":    "battle/hats/hats_6.ss.png"
+    },
+    "palette": [
+      { "key": "#555155", "slot": "hats_6", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#4C454A", "slot": "hats_6_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_6", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#3C373B", "slot": "hats_6_sombra_2", "label": "Principal (sombra 2)", "parent": "hats_6_sombra_1", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#CD3C40", "slot": "hats_6_sec", "label": "Secundário", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#8C2E2F", "slot": "hats_6_sec_sombra_1", "label": "Secundário (sombra 1)", "parent": "hats_6_sec", "preset": { "group": "clothes", "id": 2 } }
+    ]
+  },
+  {
+    "id": "hats_7", "category": "hats", "name": "Boina",
+    "src": {
+      "portrait":  "portrait/hats/hats_7.ss.png",
+      "overworld": "overworld/hats/hats_7.png",
+      "battle":    "battle/hats/hats_7.ss.png"
+    },
+    "palette": [
+      { "key": "#555155", "slot": "hats_7", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#4C454A", "slot": "hats_7_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_7", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#3C373B", "slot": "hats_7_sombra_2", "label": "Principal (sombra 2)", "parent": "hats_7_sombra_1", "preset": { "group": "clothes", "id": 3 } }
+    ]
+  },
+  {
+    "id": "hats_8", "category": "hats", "name": "Lenço Xadrez",
+    "src": {
+      "portrait":  "portrait/hats/hats_8.ss.png",
+      "overworld": "overworld/hats/hats_8.png",
+      "battle":    "battle/hats/hats_8.ss.png"
+    },
+    "palette": [
+      { "key": "#CD3C40", "slot": "hats_8", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+      { "key": "#8C2E2F", "slot": "hats_8_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_8", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#612426", "slot": "hats_8_sombra_2", "label": "Principal (sombra 2)", "parent": "hats_8_sombra_1", "preset": { "group": "clothes", "id": 3 } }
+    ]
+  }
+]

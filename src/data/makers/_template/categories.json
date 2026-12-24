@@ -1,0 +1,7 @@
+[
+  { "id": "base", "label": "Base", "zIndex": 10, "required": true },
+  {
+    "id": "detalhes", "label": "Detalhes", "zIndex": 20, "multiple": true,
+    "custom": { "required": ["normal"], "max": 20, "maxFileKB": 2048, "help": "Use cores chapadas (até 8) para poder trocar as cores." }
+  }
+]

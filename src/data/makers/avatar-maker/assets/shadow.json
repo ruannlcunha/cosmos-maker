@@ -1,0 +1,21 @@
+[
+  {
+    "id": "shadow", "category": "shadow", "name": "Com Sombra",
+    "variants": ["stand", "walk"],
+    "src": {
+      "portrait": {
+        "*": "" 
+      },
+      "overworld": { 
+        "*": "" 
+      },
+      "battle": { 
+        "stand":   "battle/shadow/shadow_stand.ss.png",
+        "walk":   "battle/shadow/shadow_walk.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#191919", "slot": "shadow", "label": "Sombra" }
+    ]
+  }
+]

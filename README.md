@@ -102,8 +102,12 @@ src/
     useComposite.js             ← hook: monta a sheet de TODAS as views do maker ativo
     useViewport.js              ← largura/altura da janela (layout mobile e escalas)
     presets.js                  ← aplica paletas prontas
+    pairColors.js               ← iguala as cores do par às da peça de origem ao equipar
     randomColors.js             ← sorteio de cores do Aleatório, guiado pelo random.json do maker
     exportImage.js              ← PNG/WebP/JPEG, frames, GIF, ZIP
+    customAssets.js             ← assets customizados: regras, validação, paleta automática, biblioteca, gabarito
+    customDB.js                 ← guarda os assets customizados no navegador (IndexedDB)
+    character.js                ← dados do personagem para salvar (com os assets customizados em uso)
   store/
     useStore.js                 ← uma store POR MAKER (estado, histórico, aleatório, salvar/carregar)
   components/
@@ -118,6 +122,8 @@ src/
     SpriteCard.jsx              ← card de uma view (animado/estático/bruto)
     SpritePreview.jsx           ← animação da view
     ExportBar.jsx               ← exportação
+    CustomAssetModal.jsx        ← modal de envio de asset próprio (instruções, validação, prévia)
+    custom.css                  ← estilos do envio de assets
     Toolbar.jsx                 ← desfazer, refazer, aleatório, salvar, carregar
     CreditsModal.jsx            ← botão "Créditos" e o modal
 ```
@@ -231,14 +237,40 @@ Uma **view** é uma das telas de preview do maker: um tipo de imagem que a mesma
 | `sequence` | não | Ordem das **colunas** na animação. Sem ele, toca todas em ordem (0, 1, 2...). Ex.: `[0, 1, 2, 1]` para caminhada de ida e volta. Só vale quando a sheet combinada tem a quantidade padrão de colunas; com outra quantidade, toca todas em ordem. |
 | `staticFrame` | não | Coluna mostrada no modo **Estático**. Padrão `0` (primeiro quadro). |
 | `rows` | não | Nomes das **linhas** da sheet (um por linha), ex.: `["baixo", "esquerda", "direita", "cima"]`. Dão nome aos frames exportados (`baixo_1`, `cima_3`...), geram as legendas sob a animação e o seletor de linha do GIF. Sem `rows`, os frames se chamam `frame_N`. |
+| `antialiasing` | não | `true` ou `{ "tolerance": 28 }`. Marca a view como **arte suavizada** (bordas com antialiasing): o recolor passa a ser **tolerante** (mistura de duas cores da paleta) e a exibição usa **suavização**. `tolerance` (1 a 255, padrão 28) é a distância máxima de cor aceita. Padrão: desligado (pixel art, cor exata). Ver abaixo. |
+| `smooth` | não | `true` ou `false`. Só a **exibição suavizada** (escala fracionária para caber na tela, desenho e exportação com suavização), **sem** mudar o recolor. Padrão: igual ao `antialiasing`. Use `smooth: true` em arte grande de cores chapadas; `antialiasing: true, smooth: false` para arte suavizada que você quer ver pixel a pixel. |
 
-> **Ainda não implementados** (próxima etapa): `antialiasing` (view com arte suavizada, recolor tolerante e exibição com suavização) e `smooth` (reduzir views grandes com suavização). Já podem ser escritos no `maker.json`; por ora são ignorados.
+
 
 **Overworld (padrão RPG Maker MV):** 3 colunas × 4 linhas, linhas baixo, esquerda, direita, cima. **Battle:** 6 colunas × 1 linha. Nos makers novos, o desenho das sheets é livre: o app só precisa do `frame`.
 
 **Portrait animado:** para animar o portrait, aumente `w`/`h` para o tamanho da sheet e adicione `frame`. Ex.: 3 quadros lado a lado: `"w": 360, "h": 160, "frame": { "w": 120, "h": 160 }`. Os botões de visualização e exportação aparecem sozinhos.
 
 > Views **sem** `frame`: todos os PNGs devem ter **exatamente** `w × h`. O app desenha cada imagem no canto superior esquerdo (0,0): imagem maior é cortada, menor deixa o resto vazio. Em views **com** `frame`, a **altura** deve ser `h` e a **largura** pode variar por peça (ver abaixo). Tamanhos inesperados geram aviso no console.
+
+### Arte suavizada (`antialiasing` e `smooth`)
+
+Cada view decide se a arte é **pixel art** (só cores exatas da paleta, padrão) ou **suavizada**. Um mesmo maker pode ter as duas, ex.: `normal` (antialiasing) e `pixel` (cores exatas).
+
+```json
+"views": [
+  { "id": "normal", "label": "Normal", "w": 800, "h": 800, "antialiasing": true },
+  { "id": "pixel",  "label": "Pixel",  "w": 360, "h": 360 }
+]
+```
+
+| | Pixel art (padrão) | `antialiasing: true` |
+|---|---|---|
+| **Recolor** | só pixels com a **cor exata** da paleta | pixels que são **mistura de duas cores da paleta** (bordas suaves) também são recoloridos, refazendo a mistura com as cores novas |
+| **Exibição** | escala **inteira**, nítida (`pixelated`) | escala **fracionária** para caber na tela, desenhada com suavização |
+| **Exportação** | ampliação inteira, sem suavização | ampliação/redução com suavização |
+
+- O alfa (transparência) nunca muda. Bordas suaves contra fundo transparente já funcionam no modo exato; o modo tolerante serve para suavização **entre cores** da paleta.
+- Pixels que não parecem mistura de cores da paleta (fora da `tolerance`) **ficam como estão**: detalhes com cores próprias continuam fixos.
+- Gradientes **entre várias cores** da paleta são aproximados pela mistura das duas mais próximas.
+- `tolerance` baixa recolore menos (mais seguro); alta recolore mais, com risco de pegar cores que não são da paleta.
+- Em views suavizadas grandes, os **frames** e o **GIF** também usam suavização; o GIF (máx. 255 cores e transparência de 1 bit) perde qualidade em arte suavizada: prefira PNG ou os frames.
+- Com `frame`, tudo isso vale para cada quadro.
 
 ### Quantidade de quadros por peça
 
@@ -278,6 +310,7 @@ Lista (array). **A ordem do array é a ordem no dropdown** e também a ordem de 
 | `multiple` | não | `true` = é possível equipar **várias** peças ao mesmo tempo (ex.: acessórios). Clicar em uma peça liga/desliga; aparece o botão "Remover todos" e uma lista de camadas reordenável. |
 | `dependsOn` | não | `id` de outra categoria da qual esta depende. Faz a categoria só listar peças compatíveis com o que está equipado na categoria indicada e carregar a variação certa do PNG. A categoria indicada **precisa vir antes** neste arquivo e deve ser de escolha única. Detalhes na [seção 10](#10-categorias-dependentes-dependson--variants). |
 | `thumb` | não | Recorte (em pixels de **um quadro** do portrait) usado nas miniaturas da categoria, para dar zoom. Campos `x`, `y`, `w`, `h`. Vale só para peças **sem** `thumbnail` próprio; sem `thumb`, a miniatura mostra o quadro inteiro. |
+| `custom` | não | Permite que o usuário **envie assets próprios** para esta categoria. `true` ou um objeto `{ "required": [...], "max": 20, "maxFileKB": 2048, "palette": [...], "help": "..." }`. Não vale em categorias com `dependsOn` nem em categorias das quais outras dependem (ignorado, com aviso). Ver "Assets customizados" na [seção 16](#16-comportamento-da-interface). |
 
 ---
 
@@ -361,7 +394,7 @@ Cada entrada liga **uma cor-chave do PNG** a **um slot editável**.
 ### Requisitos dos PNGs
 
 - Fundo transparente.
-- **Sem anti-aliasing** e com as cores-chave exatas (um tom ligeiramente diferente não será recolorido).
+- **Sem anti-aliasing** e com as cores-chave exatas (um tom ligeiramente diferente não será recolorido) — **exceto** em views com `antialiasing` ligado, que aceitam bordas suaves entre cores da paleta (ver [seção 4](#4-views-e-tamanhos-views-do-makerjson), "Arte suavizada").
 - Pixels totalmente transparentes (alpha 0) são ignorados. Pixels com alpha parcial e cor exata são recoloridos mantendo o alpha original.
 - Tamanho exatamente igual ao definido em `views` do `maker.json` para o tipo.
 
@@ -642,6 +675,7 @@ Exemplo: olho esquerdo equipa o direito correspondente.
 | `"idDaPeça"` | Equipa a peça alvo **sempre** (substitui, em categoria única). |
 | `{ "id": "idDaPeça", "ifEmpty": true }` | Equipa a peça alvo **só se a categoria alvo estiver vazia**. Se já houver algo equipado nela, não mexe. |
 | `{ "id": "idDaPeça", "keepOnRemove": true }` | Ao **remover** a peça de origem, este par **não** é removido junto (ver abaixo). Pode ser combinado com `ifEmpty`. |
+| `{ "id": "idDaPeça", "matchColors": false }` | **Não** iguala as cores do par às da origem ao equipar (ver "Cores iguais" abaixo). Pode ser combinado com `ifEmpty` e `keepOnRemove`. |
 
 Aceita várias categorias: `{ "eye_right": "eye_right_3", "hand": { "id": "hand_1", "ifEmpty": true } }`.
 
@@ -660,6 +694,27 @@ Com `ifEmpty`, "vazia" é avaliada como se as peças que deixaram de combinar j�
 - Use `keepOnRemove: true` no par que deve **ficar** mesmo quando a origem for removida. Atenção com `ifEmpty`: se a mão já estava equipada antes dos braços (então o par não foi aplicado) e o `id` do par é a mesma mão, remover os braços remove essa mão; use `keepOnRemove` se não quiser isso.
 - Exemplo (cadeia de pares): `shirt_1` com `pairs: { sleeves: "sleeves_1", sleeves_secondary: "sleeves_secondary_1" }` e `sleeves_1` com `pairs: { sleeves_secondary: "sleeves_secondary_1" }`. Remover a camisa remove `sleeves_1` e `sleeves_secondary_1`. Remover só `sleeves_1` remove também a secundária (par dela).
 - Tudo (remoção da origem e dos pares) é **um único passo** do desfazer.
+
+#### Cores iguais (o par assume as cores da peça)
+
+Quando uma peça de origem entra e o par é **adicionado** por ela, o par passa a usar as **cores atuais da peça**, mesmo que a paleta inicial dele seja diferente. Assim as duas ficam iguais. Ex.: olho esquerdo roxo e olho direito azul por padrão: ao equipar o esquerdo, o direito já aparece roxo.
+
+Como o app sabe qual cor do par corresponde a qual cor da peça:
+
+1. **`syncTo`** declarado na peça de origem (inclui padrões com `*`): `iris_1` com `syncTo: ["iris_2"]` iguala `iris_2` a `iris_1`.
+2. **Mesmo `preset` declarado** (grupo + `id`) nas duas peças, desde que seja **um para um** em cada uma: ex.: `pele_braco` e `pele_mao`, ambas com `preset: { "group": "skin", "id": 1 }`.
+3. Slots com o **mesmo nome** nas duas peças já compartilham a cor (nada a fazer). Cores sem `syncTo` nem `preset` declarado não são ligadas.
+
+Regras:
+
+- Usa as cores **atuais** da origem (as que você já personalizou), não as iniciais. Só altera o que está **diferente**.
+- **Sombras:** se, depois de igualar a cor principal, a sombra automática do par ainda ficar diferente da sombra da origem, a sombra do par recebe a cor da origem e fica **destravada** (manual).
+- Vale **só quando o par é adicionado** agora. Se o par já estava equipado (ou foi pulado por `ifEmpty`), as cores dele não mudam.
+- Vale também no botão **Aleatório**: depois de sortear, os pares equipados assumem as cores da origem.
+- Não é "sempre": depois de equipar, você pode mudar a cor de cada peça separadamente (a menos que haja `syncTo`).
+- Se o slot do par é compartilhado com outra peça equipada, ela também muda de cor.
+- Tudo é **um único passo** do desfazer (peças e cores juntas).
+- Para desligar em um par: `matchColors: false`.
 - Em categoria **única**, substitui a peça atual da categoria alvo (a menos que use `ifEmpty` e já haja uma peça). Em categoria **múltipla**, adiciona se ainda não estiver equipada.
 - **Sem cascata:** os `pairs` da peça alvo só valem quando **você** a escolhe diretamente (evita laços infinitos).
 - Vale no clique, no botão **Aleatório** e na miniatura (a miniatura da peça X já mostra o par).
@@ -739,6 +794,10 @@ Mudar `shirt_1` também muda `shirt_2`, `shirt_3`, etc. (de qualquer peça).
 1. Ao carregar um PNG, o app lê os pixels **uma vez** e cria um mapa pixel → índice da paleta (cache por peça + camada + caminho + tipo).
 2. A cada mudança de cor, só substitui os pixels mapeados pelas cores atuais. É rápido o suficiente para atualizar em tempo real enquanto você arrasta a roda.
 3. Se você trocar um PNG por outro com o app aberto, recarregue a página (Ctrl+F5) para limpar o cache.
+
+### Recolor de arte suavizada (`antialiasing`)
+
+Em views com `antialiasing`, ao carregar a imagem cada pixel é descrito como uma **mistura de até duas cores da paleta** (`a`, `b` e a proporção `t`). Ao trocar as cores, a mesma mistura é refeita com as cores novas, então a borda suave entre, por exemplo, pele e contorno continua suave nas novas cores. Pixels que não casam com nenhuma mistura dentro da `tolerance` permanecem como estão. Isso é calculado **uma vez por imagem** (como o mapeamento do modo exato), e trocar a cor continua rápido.
 
 ### Sombras automáticas (cadeado)
 
@@ -870,6 +929,7 @@ Cada **view** do maker tem um card de preview.
 - **Tipo sem `frame`** (hoje o portrait): mostra só a imagem. Os botões de modo e o seletor de FPS não aparecem.
 - O **portrait** é ampliado por **fator inteiro** (o maior entre 2x e 6x que cabe na janela), sempre nítido; o fator aparece no card. Se ganhar `frame`, a conta usa o tamanho de um quadro.
 - A animação não reinicia ao mudar uma cor nem ao trocar o FPS.
+- **Views suavizadas** (`antialiasing` ou `smooth`): a escala pode ser **fracionária** (ex.: `0.45x`), calculada para caber na tela, e a imagem é desenhada com suavização. Views de pixel art continuam em escala inteira e nítida. As miniaturas de uma `thumbView` suavizada também são reduzidas com suavização.
 - **Abrir ou salvar a imagem do preview:** clique com o **botão direito** (ou **segure o dedo**, no celular) sobre o preview e escolha "Abrir imagem em nova guia" ou "Salvar imagem". O arquivo é gerado em tamanho ampliado (pelo menos a escala do preview e ~384px no maior lado), sem suavização. O que abre depende do modo: **Animado** → GIF animado (com o FPS escolhido); **Estático** → PNG do quadro parado; **Bruto** ou tipo sem `frame` → PNG da imagem. A imagem é gerada ~0,3 s depois da última alteração; nesse intervalo, o botão direito ainda abre a versão anterior.
 
 ### Velocidade (FPS) das animações
@@ -960,6 +1020,73 @@ Detalhes:
 - Regras em sombras (slots com `parent`) são ignoradas; configure o slot principal.
 - O arquivo é validado ao carregar: slot inexistente, grupo inexistente e nomes de preset que não existem geram avisos `[random]` no console.
 
+### Assets customizados (envio de imagens)
+
+O usuário pode **enviar assets próprios** para as categorias que permitem. Na aba **Peças**, depois de "Nenhum" / "Remover todos", aparece o botão **Enviar**, que abre um modal.
+
+#### Habilitar em uma categoria
+
+```json
+{ "id": "accessory", "label": "Acessórios", "zIndex": 40, "multiple": true,
+  "custom": {
+    "required": ["portrait", "overworld"],
+    "max": 20,
+    "maxFileKB": 2048,
+    "help": "Texto extra opcional que aparece no modal",
+    "palette": [
+      { "key": "#ff0000", "slot": "acc_principal", "label": "Principal" },
+      { "key": "#aa0000", "slot": "acc_sombra", "label": "Sombra", "parent": "acc_principal" }
+    ]
+  } }
+```
+
+| Campo | Padrão | Significado |
+|---|---|---|
+| `custom` (`true`) | — | Habilita com os padrões abaixo. Sem o campo, a categoria **não** aceita envio. |
+| `required` | só a **primeira view** | Views cuja imagem é **obrigatória**. As demais são opcionais (ficam vazias se não enviadas). Inclua a view de miniatura (`thumbView`), senão a miniatura da peça enviada ficará vazia (o manifest avisa). |
+| `max` | 20 | Máximo de assets customizados **nesta categoria**. |
+| `maxFileKB` | 2048 | Tamanho máximo de **cada** PNG, em KB. |
+| `palette` | — | Cores-chave modelo (como a `palette` de uma peça). Se existir, os assets enviados devem usar **essas cores exatas**, e o recolor, os presets e as sombras (`parent`) funcionam por completo. Obrigatória para views com `antialiasing`. |
+| `help` | — | Texto extra mostrado no modal. |
+
+#### O modal
+
+Mostra, **gerado a partir do `maker.json`** (nunca fica desatualizado):
+
+- regras gerais (PNG com fundo transparente, tamanho máximo, limite de assets, onde ficam guardados);
+- as **views obrigatórias** e as opcionais;
+- para cada view: o **tamanho exato** (imagem única), ou a **altura** do quadro, a **largura por quadro** e o intervalo de **1 a 64 quadros**, o padrão de quadros, as **linhas** (`rows`) em ordem, o FPS e se a arte é pixel art ou suavizada;
+- as **cores editáveis** (da `palette` da categoria ou detectadas automaticamente);
+- um botão **Gabarito** por view (PNG transparente com a grade de quadros no tamanho padrão da view);
+- por view, o arquivo escolhido com **validação** e **prévia**.
+
+A peça só pode ser adicionada com o **nome** preenchido, todas as views obrigatórias válidas e nenhum arquivo com erro. Depois de adicionada, ela é **equipada** automaticamente.
+
+#### Validação das imagens
+
+- Só **PNG** (confere o cabeçalho do arquivo, não só a extensão) e até `maxFileKB`.
+- **Tamanho exato**, sem redimensionar (para não borrar pixel art): imagem única = `w × h` da view; view com `frame` = altura `h` e largura múltipla da largura do quadro, de **1 a 64 quadros**.
+- Mensagens claras do que está errado e do que era esperado.
+
+#### Cores das peças enviadas
+
+- Se a categoria tem `custom.palette`: usa essa paleta (recolor completo, presets e sombras).
+- Senão, **paleta automática**: se a arte tem **até 8 cores chapadas** (ignora pixels isolados), cada cor vira uma cor editável ("Cor 1", "Cor 2"...), sem sombras automáticas. Use as **mesmas cores** em todas as views. Com mais de 8 cores, degradês ou bordas suaves, ou em views com `antialiasing`, a peça fica **sem recolor** (o modal explica o motivo).
+
+#### Como as peças enviadas se comportam
+
+- Cada uma é **uma camada só**, na altura (`zIndex`) da categoria, e aparece **depois das peças originais**, com o selo `custom`, e botões para **renomear** e **excluir**.
+- Funcionam como qualquer peça: miniatura, cores, camadas em categorias múltiplas, exportação (imagens, frames, GIF, zip) e desfazer.
+- **Não entram** no botão Aleatório.
+- Excluir uma peça equipada a desequipa antes (em categoria `required`, volta para a primeira peça original).
+- Um asset de 1 quadro fica parado; assets com quantidades de quadros diferentes seguem a regra da [seção 4](#4-views-e-tamanhos-views-do-makerjson).
+
+#### Onde ficam guardados
+
+- No **navegador** (IndexedDB), **por maker**. Não há servidor: ninguém mais vê o asset, e ele não vai para outros computadores nem navegadores.
+- Recarregar a página mantém os assets. Limpar os dados do site apaga todos. Se o navegador bloquear o armazenamento (ex.: janela privada), o asset vale só até recarregar, e o app avisa.
+- Ao **salvar o personagem**, os assets customizados **em uso** vão embutidos no arquivo (campo `custom`), para ele funcionar em outro computador. Ao **carregar** um arquivo, esses assets entram na sua biblioteca (e ficam guardados).
+
 ### Créditos
 
 Um botão **Créditos** fica fixo no canto inferior esquerdo da tela. Ao clicar, abre um modal com a lista de créditos de quem criou os assets usados. Fecha com o **X**, com `Esc` ou clicando fora do modal. A lista vem de `src/data/credits.json`:
@@ -998,6 +1125,8 @@ Formato do arquivo salvo (`<id-do-maker>.json`):
 
 Ao carregar, o app **valida** tudo: ignora ids inexistentes, categorias erradas, cores que não são HEX de 6 dígitos e `unlocked` de slots que não são sombras; remove peças incompatíveis com o corpo (`prune`). **Não** aplica `pairs` nem `syncTo`, porque o arquivo já guarda o estado exato. Carregar é um passo do desfazer.
 
+Se o arquivo traz o campo `custom` (assets customizados embutidos), eles são validados (id, categoria que aceita envio, PNG em data URL, tamanho, limite `max`, paleta) e adicionados à biblioteca **antes** de carregar a seleção. Os inválidos ou acima do limite são ignorados e o app informa quantos.
+
 ---
 
 ## 17. Exportação
@@ -1005,6 +1134,8 @@ Ao carregar, o app **valida** tudo: ignora ids inexistentes, categorias erradas,
 ### Imagens
 
 Seletor de formato (**PNG**, WebP, JPEG) e escala (**1x, 2x, 3x, 4x, 6x, 8x, 10x, 12x**). A ampliação é sempre por fator inteiro, sem suavização. JPEG não tem transparência, então usa fundo branco.
+
+Em **views suavizadas**, a ampliação/redução das imagens, dos frames e do GIF usa suavização (em vez de pixel a pixel), e o botão direito do preview também abre a imagem suavizada.
 
 | Botão | Arquivo |
 |---|---|
@@ -1025,6 +1156,7 @@ Os botões de **frames** e de **GIF** só aparecem para tipos que têm `frame` n
 - O GIF guarda o tempo de cada quadro em centésimos de segundo, então o FPS real é aproximado (ex.: 12 FPS vira 12,5 e 15 FPS vira 14,3). Acima de 24 FPS os navegadores podem desacelerar o GIF.
 - Transparência de 1 bit: pixels com alpha menor que 50% somem. Para pixel art sem anti-aliasing não muda nada.
 - A paleta do GIF é montada a partir das cores reais dos quadros (até 255 cores + transparente). Acima disso, usa a cor mais próxima.
+- Em arte **suavizada**, o GIF perde qualidade (limite de 255 cores e transparência de 1 bit). Prefira PNG ou os frames.
 
 ### Baixar tudo (.zip)
 
@@ -1226,6 +1358,29 @@ A mão só é equipada se não houver nenhuma mão equipada (ver [seção 12](#1
 - Para um par que entra só quando vazio **e** não deve sair junto: `{ "id": "hand_1", "ifEmpty": true, "keepOnRemove": true }`.
 - Ver [seção 12](#12-peças-pareadas-pairs).
 
+### 18.23 View com arte suavizada (antialiasing)
+
+1. No `maker.json`, na view: `"antialiasing": true` (ou `{ "tolerance": 40 }` para aceitar mais variação).
+2. Pinte as peças com as **cores-chave exatas** da `palette` nas áreas chapadas; as bordas suaves entre essas cores e a transparência podem ter antialiasing.
+3. Se a arte é grande e só precisa caber na tela (cores chapadas), use `"smooth": true` sem `antialiasing`.
+4. Para ver a arte pixel a pixel mesmo suavizada: `"antialiasing": true, "smooth": false`.
+5. Teste trocando as cores: se uma borda mantém a cor antiga, aumente a `tolerance` ou confira as `key` da `palette`.
+
+### 18.24 Permitir envio de assets em uma categoria
+
+1. Em `categories.json`, na categoria (sem `dependsOn` e que nenhuma outra categoria use como dependência): `"custom": true`.
+2. (Opcional) `"custom": { "required": ["portrait"], "max": 10, "maxFileKB": 1024, "help": "..." }`.
+3. (Opcional, recomendado para recolor completo) `"palette"` com as cores-chave exatas que os assets devem usar, incluindo sombras com `parent`.
+4. Para views com `antialiasing`, a `palette` é obrigatória.
+5. Pronto: o botão **Enviar** aparece na aba Peças dessa categoria. As instruções do modal saem do `maker.json`.
+
+### 18.25 Pares com as mesmas cores
+
+1. Declare o `pairs` normalmente na peça de origem.
+2. Para ligar as cores, use **uma** destas opções: `syncTo` na origem (ex.: `iris_1` → `iris_2`) ou o **mesmo `preset`** (grupo + id) nas cores equivalentes das duas peças.
+3. Ao equipar a origem, o par já entra com as cores dela. Para não igualar: `"pairs": { "hand": { "id": "hand_1", "matchColors": false } }`.
+4. Para que as cores **continuem** iguais quando você mudar a cor depois, use `syncTo` (ver [seção 13](#13-cores-ligadas-syncto)): igualar ao equipar e manter ligado são recursos independentes.
+
 ---
 
 ## 19. Validações, avisos do console e solução de problemas
@@ -1254,6 +1409,7 @@ A mão só é equipada se não houver nenhuma mão equipada (ver [seção 12](#1
 | `arquivo não encontrado (camada vazia): <url>` | O PNG não existe nesse caminho. A URL mostra o caminho esperado, relativo a `public/`. A camada simplesmente não é desenhada. |
 | `<url>: largura Npx não é múltiplo da largura do quadro (Mpx)` | O PNG de um tipo com `frame` tem largura que não fecha com os quadros. Confira o tamanho da imagem. |
 | `<url>: altura Npx, esperado Mpx` / `tamanho ... esperado ...` | PNG com altura (ou tamanho, em tipos sem `frame`) diferente do `views` do `maker.json`. |
+| `view "X": antialiasing deve ser true, false ou { "tolerance": número }` / `tolerance deve ficar entre 1 e 255` / `smooth deve ser true ou false` | Valor inválido nas opções de arte suavizada (a `tolerance` inválida usa 28). |
 | `[frames] quantidades de quadros (...) dão N colunas, acima do limite de 64` | Combinação de quantidades com múltiplo comum grande. Use quantidades que dividam umas às outras (6, 12, 24...). |
 | `[random] slot "X" não existe` / `grupo "G" não existe` / `preset "N" não existe no grupo` | Regra do `random.json` apontando para algo inexistente. |
 | `[random] "X" é uma sombra` | Regras de sorteio valem só para o slot principal (sem `parent`). |
@@ -1284,6 +1440,17 @@ A mão só é equipada se não houver nenhuma mão equipada (ver [seção 12](#1
 | Cor do olho direito não acompanha | O olho esquerdo não tem `syncTo`, os slots são o mesmo, ou a sombra de origem está travada. |
 | Olho direito não é equipado junto | A peça esquerda não tem `pairs`, ou o id do alvo/categoria está errado (veja o console). |
 | Imagem cortada ou deslocada | O PNG não tem o tamanho exato do tipo (`views` do `maker.json`). |
+| Em arte suavizada, as bordas ficam com a cor antiga ao trocar a cor | O pixel de borda está fora da `tolerance`. Aumente `tolerance` (ex.: 40) ou confira se as `key` da `palette` são as cores das áreas chapadas. |
+| Uma cor que não é da paleta mudou junto (arte suavizada) | `tolerance` alta demais: ela aceitou uma cor próxima da reta entre duas cores da paleta. Diminua a `tolerance`. |
+| A view suavizada aparece borrada | Ela é ampliada além do tamanho original. Suavização amplia com blur; use pixel art (sem `antialiasing`/`smooth`) para ampliar nítido. |
+| O botão **Enviar** não aparece | A categoria não tem `custom`, ou ele foi ignorado: `custom` não vale em categorias com `dependsOn` nem em categorias das quais outras dependem (aviso `[maker:<id>] categoria "X": "custom" não é permitido ...`). |
+| `categoria "X": inclua a view de miniatura ... em custom.required` | A `thumbView` não está em `custom.required`; a miniatura das peças enviadas ficaria vazia. |
+| `custom.required tem "Y", que não é uma view` / `entrada inválida em custom.palette` | Configuração de `custom` inválida (a entrada ou view errada é ignorada). |
+| O modal recusa meu PNG | Veja a mensagem: arquivo não é PNG, passa de `maxFileKB`, ou o tamanho não bate com a view (use o botão **Gabarito**). O app não redimensiona. |
+| Meu asset enviado não muda de cor | Sem recolor: mais de 8 cores, degradê/bordas suaves, ou view com `antialiasing`. Use cores chapadas (até 8) ou defina `custom.palette` na categoria. |
+| Só algumas cores do asset enviado mudam | As views têm cores diferentes entre si; a paleta automática junta as cores de todas as views (máx. 8). Use as mesmas cores nas views. |
+| Os assets enviados sumiram | Estão guardados no navegador e no maker em que foram enviados. Limpar os dados do site, trocar de navegador/computador ou janela privada os perde. Salve o personagem para levá-los (vão dentro do arquivo). |
+| Ao carregar um arquivo, `N asset(s) customizado(s) foram ignorados` | Inválidos, acima do limite `max` da categoria ou em categoria que não aceita envio. |
 | Meu maker não aparece na tela inicial | A pasta precisa estar em `src/data/makers/`, ter um `maker.json` com pelo menos uma view válida e não começar com `_`. Veja o console (`[makers]` e `[maker:<id>]`). |
 | Uma peça de um maker aparece vazia em uma view | O `src` da peça não tem a chave dessa view (ou está `""`). As chaves do `src` são os **ids das views** do `maker.json`. |
 | Aviso `view "X": ...` / `src.X não é uma view válida` | O id usado no `src` (ou em `variantAs`) não existe nas `views` do maker. |
@@ -1299,6 +1466,9 @@ A mão só é equipada se não houver nenhuma mão equipada (ver [seção 12](#1
 | A miniatura da peça mostra a sheet inteira do portrait | Atualize `Thumb.jsx` (v1.6): com quadros no portrait, a miniatura usa só o quadro estático. Ou defina `thumbnail` na peça. |
 | O botão direito / segurar não oferece "abrir imagem" | A imagem invisível sobre o preview é gerada ~0,3 s após a última alteração; espere um instante. Se o navegador não mostrar o menu de imagem, use "Baixar tudo (.zip)" ou os botões de exportação. |
 | Remover uma peça não removeu o par | O par só sai se for o `id` **declarado** no `pairs` e estiver equipado, se nenhuma peça que **continua** equipada o exige (peças que saem junto não contam) e se a categoria dele não for `required` (ver seção 12). Se o par tem `keepOnRemove: true`, ele fica de propósito. |
+| O par entrou com cor diferente da peça | A cor do par não tem ligação com a da origem: faltam `syncTo` na origem ou o mesmo `preset` declarado (grupo + id, um para um) nas duas. Se o par já estava equipado ou foi pulado por `ifEmpty`, as cores não são igualadas (só quando ele é adicionado). |
+| O par entrou com a cor da peça, mas eu queria a dele | Use `matchColors: false` no par (forma em objeto). |
+| `pairs.<categoria>.matchColors deve ser true ou false` | Valor inválido em `matchColors`. |
 | Remover uma peça removeu um par que eu queria manter | Use `keepOnRemove: true` no par (forma em objeto) ou mude o `pairs`. |
 | A manga (ou outra peça dependente) some ao trocar o corpo | Ela só some se o novo braço não está no `variants` dela, ou se o corpo novo não tem um par de braços e o braço antigo foi removido por incompatibilidade. Inclua o braço do corpo novo no `variants` da manga e declare o par de braços no corpo (`pairs`). |
 | Animação do overworld com direções trocadas | A ordem das linhas deve ser baixo, esquerda, direita, cima. Ajuste `DIR_NAMES` em `anim.js` e `LABELS` em `App.jsx` se a sua for outra. |
@@ -1324,3 +1494,6 @@ Cada nova funcionalidade ou ajuste do sistema entra aqui, com as seções afetad
 | 1.9.1 | Correção: ao remover uma peça, pares que também são pares de **outro par que está saindo junto** (ex.: manga secundária, par da camisa e da manga) agora também são removidos. | 12, 19 |
 | 1.9.2 | Correção: ao trocar uma peça cujo par substitui um item incompatível (ex.: corpo Forte → Magro troca o braço), as peças que dependiam do item trocado (mangas) não são mais removidas antes da substituição: o `prune` roda só depois dos pares, e o `ifEmpty` avalia o "vazio" numa cópia já podada. | 10, 12, 19 |
 | 2.0 | **Vários makers (etapa 1).** Cada maker é uma pasta em `src/data/makers/` (`maker.json`, `categories.json`, `random.json`, `assets/`). Tela inicial **dinâmica** (agrupada por `group`) e rotas geradas das pastas; `MakerScreen` genérica para qualquer maker, com 1 ou mais views. `sizes.json` virou o campo `views` do `maker.json` (ids de view livres, `label`, `rows`). Uma store por maker (estado preservado ao voltar à tela inicial). Convenção antiga de nomes de arquivo, `sprites`, `folder` e `placeholder` removidos. Salvar/carregar guardam o `maker`. `_template` de maker. `antialiasing`/`smooth` previstos para a etapa 2. | 1, 2, 4, 6, 8, 16, 18, 19 |
+| 2.1 | **Etapa 2: arte suavizada.** `antialiasing` por view (`true` ou `{ tolerance }`): recolor tolerante (mistura de duas cores da paleta, `blend.js`) e exibição suavizada com escala fracionária para caber na tela. `smooth` separado para só suavizar a exibição. Exportação (imagens, frames, GIF), miniaturas e botão direito com suavização nessas views. Cards de maker na tela inicial mostram a quantidade de views e peças. | 4, 7, 14, 16, 17, 18, 19 |
+| 2.2 | **Assets customizados.** Categorias com `custom` ganham o botão **Enviar** e um modal com instruções geradas do `maker.json` (tamanho, quadros, linhas, obrigatórias/opcionais, cores), gabarito por view, validação de PNG/tamanho/limites e prévia. Guardados no navegador (IndexedDB, por maker) e embutidos no arquivo salvo. Paleta modelo da categoria (`custom.palette`) ou paleta automática (até 8 cores chapadas). Renomear/excluir, selo `custom`, fora do Aleatório. | 2, 5, 16, 18, 19 |
+| 2.3 | **Pares com as mesmas cores.** Ao equipar uma peça, o par adicionado por ela assume as cores atuais da peça (mapeadas por `syncTo` ou por mesmo `preset` declarado, 1 para 1), inclusive no Aleatório; sombras do par ficam destravadas quando precisam. Opção `matchColors: false` por par. Um passo do desfazer. | 2, 12, 18, 19 |

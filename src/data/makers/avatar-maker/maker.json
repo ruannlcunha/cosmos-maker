@@ -1,0 +1,25 @@
+{
+  "id": "avatar-maker",
+  "name": "Avatar Maker",
+  "description": "Personagens em pixel art: portrait, overworld e battle.",
+  "group": "Personagens",
+  "icon": "🧑",
+  "order": 1,
+  "url": "/avatar",
+  "thumbView": "portrait",
+  "views": [
+    {
+      "id": "portrait", "label": "Portrait",
+      "w": 360, "h": 160, "frame": { "w": 120, "h": 160 }, "fps": 3
+    },
+    {
+      "id": "overworld", "label": "Overworld",
+      "w": 192, "h": 256, "frame": 64, "fps": 3, "sequence": [0, 1, 2, 1], "staticFrame": 0,
+      "rows": ["baixo", "esquerda", "direita", "cima"]
+    },
+    {
+      "id": "battle", "label": "Battle",
+      "w": 576, "h": 96, "frame": 96, "fps": 3
+    }
+  ]
+}

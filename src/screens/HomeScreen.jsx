@@ -1,40 +1,58 @@
 import { Link } from "react-router-dom";
-import { Smile, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { makerGroups } from "../data/registry.js";
 import CreditsModal from "../components/CreditsModal";
+import "./screens.css";
 
-// Para adicionar uma ferramenta: um item aqui + uma rota em router.jsx
-const TOOLS = [
-  {
-    to: "/avatar",
-    title: "Criador de Avatar",
-    desc: "Monte seu personagem em pixel art: portrait, overworld e battle.",
-    Icon: Smile,
-  },
-];
+const BASE = import.meta.env.BASE_URL;
+const isImage = (s) => /[./]/.test(s); // "🧑" é emoji; "icons/avatar.png" é imagem de public/
+
+function MakerIcon({ icon, name }) {
+  if (icon && isImage(icon)) return <img src={`${BASE}${icon}`} alt="" className="home-icon-img" />;
+  return <span aria-hidden="true">{icon || name.charAt(0).toUpperCase()}</span>;
+}
 
 export default function HomeScreen() {
+  // os makers vêm das pastas de src/data/makers: nada a registrar aqui
+  const groups = makerGroups();
+
   return (
     <div className="home">
       <div className="home-inner">
         <header className="home-head">
           <h1>Cosmos Maker</h1>
-          <p>Crie personagens em pixel art com sprites prontos para o seu jogo.</p>
+          <p>Crie personagens, objetos e cenas em pixel art com tudo pronto para o seu jogo.</p>
         </header>
 
-        <nav className="home-menu">
-          {TOOLS.map(({ to, title, desc, Icon }) => (
-            <Link key={to} to={to} className="home-item">
-              <span className="home-icon">
-                <Icon size={26} />
-              </span>
-              <span className="home-text">
-                <strong>{title}</strong>
-                <small>{desc}</small>
-              </span>
-              <ChevronRight size={20} className="home-arrow" />
-            </Link>
-          ))}
-        </nav>
+        {groups.length === 0 && (
+          <p className="hint">
+            Nenhum maker encontrado. Crie uma pasta em <b>src/data/makers/</b> com um <b>maker.json</b>.
+          </p>
+        )}
+
+        {groups.map((g) => (
+          <section key={g.name} className="home-section">
+            {groups.length > 1 && <h2 className="home-group">{g.name}</h2>}
+            <nav className="home-menu">
+              {g.items.map((m) => (
+                <Link key={m.id} to={m.url} className="home-item">
+                  <span className="home-icon">
+                    <MakerIcon icon={m.icon} name={m.name} />
+                  </span>
+                  <span className="home-text">
+                    <strong>{m.name}</strong>
+                    {m.description && <small>{m.description}</small>}
+                    <small className="home-meta">
+                      {m.views.length} {m.views.length === 1 ? "view" : "views"} · {m.assets.length}{" "}
+                      {m.assets.length === 1 ? "peça" : "peças"}
+                    </small>
+                  </span>
+                  <ChevronRight size={20} className="home-arrow" />
+                </Link>
+              ))}
+            </nav>
+          </section>
+        ))}
       </div>
 
       <CreditsModal />

@@ -2,27 +2,35 @@ import { useState } from "react";
 import { Image, Package, Film, Archive } from "lucide-react";
 import { useStore } from "../store/useStore";
 import { manifest } from "../data/assets";
-import { frameInfo, hasFrames } from "../lib/frames";
+import { frameInfo, hasFrames, isSmooth } from "../lib/frames";
+import { rowNames } from "../lib/anim";
 import { downloadCanvas, downloadFramesZip, downloadGif, downloadAll } from "../lib/exportImage";
+import { characterData } from "../lib/character";
 
 const IMG_SCALES = [1, 2, 3, 4, 6, 8, 10, 12];
 const GIF_SCALES = [1, 2, 3, 4, 5, 6, 8, 10];
-const TITLES = { portrait: "Portrait", overworld: "Overworld", battle: "Battle" };
-const title = (t) => TITLES[t] ?? t;
 
-export default function ExportBar({ portrait, overworld, battle }) {
+const capitalize = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+// sheets = { [viewId]: canvas } com as views do maker ativo
+export default function ExportBar({ sheets }) {
   const [scale, setScale] = useState(2);
   const [gifScale, setGifScale] = useState(4);
   const [mime, setMime] = useState("image/png");
-  const [dir, setDir] = useState("all");
+  const [dirs, setDirs] = useState({}); // viewId -> "all" ou índice da linha
   const fps = useStore((s) => s.fps);
 
-  const sheets = { portrait, overworld, battle };
   const types = Object.keys(manifest.sizes);
   const animTypes = types.filter(hasFrames);
+  const title = (t) => manifest.sizes[t]?.label ?? t;
 
-  const rows = dir === "all" ? null : [Number(dir)];
-  const rowsFor = (t) => (t === "overworld" ? rows : null);
+  // linhas do GIF de uma view (null = todas)
+  const rowsFor = (t) => {
+    const d = dirs[t] ?? "all";
+    return d === "all" ? null : [Number(d)];
+  };
+  // views com várias linhas nomeadas (ex.: as 4 direções do overworld) ganham um seletor
+  const rowSelects = animTypes.filter((t) => rowNames(t) && frameInfo(t).rows > 1);
 
   const gifSize = (t) => {
     const fi = frameInfo(t);
@@ -31,11 +39,7 @@ export default function ExportBar({ portrait, overworld, battle }) {
   };
 
   const buildAll = () => {
-    const { selected, colors, unlocked } = useStore.getState();
-    downloadAll({
-      sheets, scale, gifScale, mime, fps,
-      character: { version: 1, selected, colors, unlocked },
-    });
+    downloadAll({ sheets, scale, gifScale, mime, fps, character: characterData() });
   };
 
   return (
@@ -59,7 +63,7 @@ export default function ExportBar({ portrait, overworld, battle }) {
           <button
             key={t}
             className="btn"
-            onClick={() => downloadCanvas(sheets[t], hasFrames(t) ? `${t}_sheet` : t, scale, mime)}
+            onClick={() => downloadCanvas(sheets[t], hasFrames(t) ? `${t}_sheet` : t, scale, mime, isSmooth(t))}
           >
             <Image size={15} /> {title(t)}
           </button>
@@ -75,21 +79,24 @@ export default function ExportBar({ portrait, overworld, battle }) {
         <>
           <h2>GIF animado</h2>
           <div className="row">
-            {animTypes.includes("overworld") && (
-              <select value={dir} onChange={(e) => setDir(e.target.value)}>
-                <option value="all">OW: 4 direções</option>
-                <option value="0">OW: baixo</option>
-                <option value="1">OW: esquerda</option>
-                <option value="2">OW: direita</option>
-                <option value="3">OW: cima</option>
-              </select>
-            )}
             <select value={gifScale} onChange={(e) => setGifScale(Number(e.target.value))}>
               {GIF_SCALES.map((n) => (
                 <option key={n} value={n}>{n}x</option>
               ))}
             </select>
           </div>
+          {rowSelects.map((t) => (
+            <select
+              key={t}
+              value={dirs[t] ?? "all"}
+              onChange={(e) => setDirs((d) => ({ ...d, [t]: e.target.value }))}
+            >
+              <option value="all">{title(t)}: todas as linhas</option>
+              {rowNames(t).map((name, i) => (
+                <option key={name} value={i}>{title(t)}: {capitalize(name)}</option>
+              ))}
+            </select>
+          ))}
           <p className="hint left">
             {animTypes.map((t) => (
               <span key={t}>

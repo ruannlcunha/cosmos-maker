@@ -1,0 +1,31 @@
+[
+  {
+    "id": "shoes_1", "category": "shoes", "name": "Sapato 1", "thumbnail": "thumbnail/shoes/shoes_1_thumb.png",
+    "variants": ["stand", "walk"],
+    "src": {
+      "portrait": {
+        "*": ""
+      },
+      "overworld": { 
+        "*": ""
+      },
+      "battle": { 
+        "stand | body_masc_slim":   "battle/shoes/shoes_1_stand_masc.ss.png",
+        "stand | body_masc_strong":   "battle/shoes/shoes_1_stand_masc_strong.ss.png",
+        "stand | body_fem_slim":   "battle/shoes/shoes_1_stand_fem.ss.png",
+        "stand | body_fem_mid":   "battle/shoes/shoes_1_stand_fem.ss.png",
+        "stand | body_fem_strong":   "battle/shoes/shoes_1_stand_fem_strong.ss.png",
+        "walk | body_masc_slim":   "battle/shoes/shoes_1_walk_masc.ss.png",
+        "walk | body_masc_strong":   "battle/shoes/shoes_1_walk_masc_strong.ss.png",
+        "walk | body_fem_slim":   "battle/shoes/shoes_1_walk_fem.ss.png",
+        "walk | body_fem_mid":   "battle/shoes/shoes_1_walk_fem.ss.png",
+        "walk | body_fem_strong":   "battle/shoes/shoes_1_walk_fem_strong.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#191919", "slot": "shoes_1", "label": "Principal", "preset": { "group": "clothes", "id": 2 } },
+      { "key": "#8F7C5B", "slot": "shoes_1_sec_1", "label": "Secundário 1", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#706147", "slot": "shoes_1_sec_2", "label": "Secundário 2", "parent": "shoes_1_sec_1", "preset": { "group": "clothes", "id": 4 } }
+    ]
+  }
+]

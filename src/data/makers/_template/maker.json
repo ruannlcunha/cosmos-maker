@@ -1,0 +1,13 @@
+{
+  "id": "meu-maker",
+  "name": "Meu Maker",
+  "description": "Descrição curta que aparece na tela inicial.",
+  "group": "Outros",
+  "icon": "✨",
+  "order": 10,
+  "url": "/meu-maker",
+  "thumbView": "normal",
+  "views": [
+    { "id": "normal", "label": "Normal", "w": 360, "h": 360 }
+  ]
+}

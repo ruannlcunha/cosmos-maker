@@ -1,15 +1,19 @@
 import { manifest } from "../data/assets";
 import { frameInfo, colsOf } from "./frames";
 
-export const DIR_NAMES = ["baixo", "esquerda", "direita", "cima"];
-
-// Opções do seletor de FPS (o padrão do tipo é incluído automaticamente)
+// Opções do seletor de FPS (o padrão da view é incluído automaticamente)
 export const FPS_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24];
 const DEFAULT_FPS = 6;
 
-// Configuração de animação de um tipo, lida do sizes.json.
-// "cols" = colunas da sheet combinada (padrão: as do sizes.json).
-// A sequence do sizes.json só vale com a quantidade padrão de colunas.
+// Nomes das linhas da sheet de uma view (campo "rows" do maker.json), ou null
+export const rowNames = (type) => {
+  const r = manifest.sizes[type]?.rows;
+  return Array.isArray(r) && r.length ? r : null;
+};
+
+// Configuração de animação de uma view, lida do maker.json.
+// "cols" = colunas da sheet combinada (padrão: as do maker.json).
+// A sequence do maker.json só vale com a quantidade padrão de colunas.
 export function animConfig(type, cols) {
   const size = manifest.sizes[type] ?? {};
   const baseCols = frameInfo(type)?.cols ?? 1;
@@ -45,7 +49,7 @@ function frameCanvas(sheet, fi, col, rowList) {
 const allRows = (fi, rows) => rows ?? Array.from({ length: fi.rows }, (_, i) => i);
 
 // Um canvas por passo da animação. "rows" = quais linhas entram lado a lado
-// (null = todas: no overworld, as 4 direções)
+// (null = todas: ex.: as 4 direções do overworld)
 export function buildAnimFrames(sheet, type, rows = null) {
   const fi = frameInfo(type);
   if (!fi) return [sheet];

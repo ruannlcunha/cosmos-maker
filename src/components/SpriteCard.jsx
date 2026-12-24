@@ -1,5 +1,5 @@
 import { useStore } from "../store/useStore";
-import { hasFrames } from "../lib/frames";
+import { hasFrames, isSmooth } from "../lib/frames";
 import { animConfig, fpsOptions } from "../lib/anim";
 import CanvasView from "./CanvasView";
 import SpritePreview from "./SpritePreview";
@@ -17,6 +17,7 @@ export default function SpriteCard({ type, title, sheet, scale, rawScale, labels
   const setFps = useStore((s) => s.setFps);
 
   const framed = hasFrames(type);
+  const smooth = isSmooth(type); // view com antialiasing/smooth: escala fracionária e suavização
   const animated = mode === "animated";
   const defaultFps = animConfig(type).fps;
 
@@ -70,7 +71,7 @@ export default function SpriteCard({ type, title, sheet, scale, rawScale, labels
       )}
 
       {!framed || mode === "raw" ? (
-        <CanvasView source={sheet} scale={framed ? rawScale : scale} />
+        <CanvasView source={sheet} scale={framed ? rawScale : scale} smooth={smooth} />
       ) : (
         <SpritePreview
           sheet={sheet}
@@ -79,6 +80,7 @@ export default function SpriteCard({ type, title, sheet, scale, rawScale, labels
           labels={labels}
           fps={fps}
           animate={animated}
+          smooth={smooth}
         />
       )}
     </section>
