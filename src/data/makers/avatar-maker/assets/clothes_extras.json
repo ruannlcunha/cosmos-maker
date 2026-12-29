@@ -113,6 +113,39 @@
     ]
   },
   {
+    "id": "jacket_sports", "category": "clothes_extra", "name": "Jaqueta Fechada",
+    "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
+    "pairs": {
+      "sleeves": { "id": "sleeves_6", "visual": "sleeves_6_var_1" },
+      "sleeves_secondary": { "id": "sleeves_secondary_6", "visual": "sleeves_secondary_6_var_1" }
+    },
+    "src": {
+      "portrait": {
+        "body_masc_slim":   "portrait/clothes_extra/jacket_sports_masc_slim.ss.png",
+        "body_masc_strong":   "portrait/clothes_extra/jacket_sports_masc_strong.ss.png",
+        "body_fem_slim":   "portrait/clothes_extra/jacket_sports_fem_slim.ss.png",
+        "body_fem_mid":   "portrait/clothes_extra/jacket_sports_fem_mid.ss.png",
+        "body_fem_strong":   "portrait/clothes_extra/jacket_sports_fem_strong.ss.png"
+      },
+      "overworld": { 
+        "*": "overworld/clothes_extra/jacket_sports.png"
+      },
+      "battle": { 
+        "body_masc_slim":   "battle/clothes_extra/jacket_sports_masc.ss.png",
+        "body_masc_strong":   "battle/clothes_extra/jacket_sports_masc_strong.ss.png",
+        "body_fem_slim":   "battle/clothes_extra/jacket_sports_fem.ss.png",
+        "body_fem_mid":   "battle/clothes_extra/jacket_sports_fem.ss.png",
+        "body_fem_strong":   "battle/clothes_extra/jacket_sports_fem_strong.ss.png"
+      }
+    },
+    "palette": [
+      { "key": "#96332B", "slot": "jacket_sports", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_6_details", "sleeves_secondary_6_details"] },
+      { "key": "#681C17", "slot": "jacket_sports_shadow_1", "label": "Tecido (Sombra 1)", "parent": "jacket_sports", "preset": { "group": "clothes", "id": 3 } },
+      { "key": "#E2D9CF", "slot": "jacket_sports_details", "label": "Detalhes", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_6", "sleeves_secondary_6"] },
+      { "key": "#C1BAB2", "slot": "jacket_sports_details_shadow", "label": "Detalhes (Sombra)", "parent": "jacket_sports_details", "preset": { "group": "clothes", "id": 3 } }
+    ]
+  },
+  {
     "id": "dress_1", "category": "clothes_extra", "name": "Vestido 1",
     "variants": ["body_fem_slim", "body_fem_mid", "body_fem_strong"],
     "pairs": { "sleeves": "sleeves_1", "sleeves_secondary": "sleeves_secondary_1" },

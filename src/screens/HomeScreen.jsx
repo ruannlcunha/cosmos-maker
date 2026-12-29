@@ -7,6 +7,9 @@ import "./screens.css";
 const BASE = import.meta.env.BASE_URL;
 const isImage = (s) => /[./]/.test(s); // "🧑" é emoji; "icons/avatar.png" é imagem de public/
 
+// os visuais alternativos não contam como peças
+const pieceCount = (maker) => maker.assets.filter((a) => !a.visualOf).length;
+
 function MakerIcon({ icon, name }) {
   if (icon && isImage(icon)) return <img src={`${BASE}${icon}`} alt="" className="home-icon-img" />;
   return <span aria-hidden="true">{icon || name.charAt(0).toUpperCase()}</span>;
@@ -43,8 +46,8 @@ export default function HomeScreen() {
                     <strong>{m.name}</strong>
                     {m.description && <small>{m.description}</small>}
                     <small className="home-meta">
-                      {m.views.length} {m.views.length === 1 ? "view" : "views"} · {m.assets.length}{" "}
-                      {m.assets.length === 1 ? "peça" : "peças"}
+                      {m.views.length} {m.views.length === 1 ? "view" : "views"} · {pieceCount(m)}{" "}
+                      {pieceCount(m) === 1 ? "peça" : "peças"}
                     </small>
                   </span>
                   <ChevronRight size={20} className="home-arrow" />

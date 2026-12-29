@@ -43,6 +43,62 @@
     ]
   },
   {
+    "id": "hair_base_short_fade", "category": "hair_base", "name": "Curto Degradê ",
+    "layers": [
+      {
+        "name": "back", "zIndex": 4,
+        "src": {
+          "portrait": "portrait/hair_base/hair_base_back_24.ss.png",
+          "overworld": "",
+          "battle": ""
+        }
+      },
+      {
+        "name": "front", "zIndex": 40,
+        "src": {
+          "portrait": "portrait/hair_base/hair_base_front_13.ss.png",
+          "overworld": "overworld/hair_base/hair_base_19.png",
+          "battle": "battle/hair_base/hair_base_26.ss.png"
+        }
+      }
+    ],
+    "palette": [
+      { "key": "#2D8960", "slot": "cabelo", "label": "Cabelo", "preset": { "group": "hair", "id": 2 }, "syncTo": ["franja", "cabelo_extra", "barba"] },
+      { "key": "#1D6152", "slot": "cabelo_sombra_1", "label": "Cabelo (sombra 1)", "parent": "cabelo", "preset": { "group": "hair", "id": 3 }, "syncTo": ["franja_sombra_1", "cabelo_extra_sombra_1", "barba_sombra_1"] },
+      { "key": "#163B39", "slot": "cabelo_sombra_2", "label": "Cabelo (sombra 2)", "parent": "cabelo_sombra_1", "preset": { "group": "hair", "id": 4 }, "syncTo": ["franja_sombra_2", "cabelo_extra_sombra_2", "barba_sombra_2"] }
+    ],
+    "visuals": [
+      {
+        "id": "hair_base_short_fade_var_1", "name": "Mecha Lateral Branca",
+        "layers": [
+          {
+            "name": "back", "zIndex": 4,
+            "src": {
+              "portrait": "portrait/hair_base/hair_base_back_24.ss.png",
+              "overworld": "",
+              "battle": ""
+            }
+          },
+          {
+            "name": "front", "zIndex": 40,
+            "src": {
+              "portrait": "portrait/hair_base/hair_base_front_13_var_1.ss.png",
+              "overworld": "overworld/hair_base/hair_base_19_var_1.png",
+              "battle": "battle/hair_base/hair_base_26_var_1.ss.png"
+            }
+          }
+        ],
+        "palette": [
+          { "key": "#2D8960", "slot": "cabelo", "label": "Cabelo", "preset": { "group": "hair", "id": 2 }, "syncTo": ["franja", "cabelo_extra", "barba"] },
+          { "key": "#1D6152", "slot": "cabelo_sombra_1", "label": "Cabelo (sombra 1)", "parent": "cabelo", "preset": { "group": "hair", "id": 3 }, "syncTo": ["franja_sombra_1", "cabelo_extra_sombra_1", "barba_sombra_1"] },
+          { "key": "#163B39", "slot": "cabelo_sombra_2", "label": "Cabelo (sombra 2)", "parent": "cabelo_sombra_1", "preset": { "group": "hair", "id": 4 }, "syncTo": ["franja_sombra_2", "cabelo_extra_sombra_2", "barba_sombra_2"] },
+          { "key": "#E5E5E5", "slot": "cabelo_sec", "label": "Mecha", "preset": { "group": "hair_sec", "id": 2 } },
+          { "key": "#C1C1C1", "slot": "cabelo_sec_sombra_1", "label": "Mecha (sombra)", "parent": "cabelo_sec", "preset": { "group": "hair_sec", "id": 3 } }
+        ]
+      }
+    ]
+  },
+  {
     "id": "hair_base_4", "category": "hair_base", "name": "Cabelo (Base) 4",
     "src": {
       "portrait": "portrait/hair_base/hair_base_front_4.ss.png",

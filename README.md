@@ -330,12 +330,59 @@ Você pode organizar como quiser: `body.json`, `outfit/casual.json`, `outfit/for
 | `palette` | sim | Lista de cores da peça. Ver [seção 7](#7-paleta-de-cores-da-peça-palette). |
 | `src` | recomendado | Caminho dos PNGs por tipo. Ver [seção 8](#8-resolução-dos-arquivos-de-imagem-src). |
 | `layers` | não | Várias camadas de imagem. Ver [seção 9](#9-camadas-layers-e-ordem-de-empilhamento). |
-| `variants` | não | Lista de `id`s de peças da categoria `dependsOn` com as quais esta peça funciona. Ver [seção 10](#10-categorias-dependentes-dependson--variants). |
+| `variants` | não | Lista de `id`s (ou chaves compostas `a \| b`) de peças da categoria `dependsOn` com as quais esta peça funciona. Ver [seção 10](#10-categorias-dependentes-dependson--variants). |
 | `variantAs` | não | (em peças de **corpo**) "para este tipo, as peças dependentes me tratam como outro corpo". Ver [seção 11](#11-reaproveitar-sprites-entre-corpos-e-entre-tipos). |
 | `pairs` | não | Equipa automaticamente peças de outras categorias ao escolher esta. Ver [seção 12](#12-peças-pareadas-pairs). |
+| `visuals` | não | Versões alternativas da peça, com imagens e cores próprias. Ver [Visuais alternativos](#visuais-alternativos-visuals). |
 | `thumbnail` | não | Imagem usada na **miniatura** da peça na grade de escolha, relativa a `public/assets/` (ex.: `"miniatures/head/head_1.png"`). Aceita texto ou mapa por corpo `{ idDoCorpo: caminho, "*": caminho }`. É recolorida com a `palette` da peça (pixels com as cores-chave mudam; os demais ficam como estão) e mostrada inteira, em qualquer tamanho. Vazio (`""`), ausente ou arquivo inexistente: usa o portrait. |
 
 
+
+### Visuais alternativos (`visuals`)
+
+Várias versões da **mesma peça** sem gastar um lugar na grade para cada uma (ex.: um Chapéu de Mago normal, rasgado e estrelado). Vale em categorias únicas e múltiplas.
+
+```json
+{
+  "id": "hats_1", "category": "hats", "name": "Chapéu de Mago",
+  "src": { "portrait": "portrait/hats/hats_1.ss.png", "overworld": "...", "battle": "..." },
+  "palette": [ { "key": "#4B4648", "slot": "hats_1", "label": "Principal" } ],
+
+  "visuals": [
+    {
+      "id": "estrelado", "name": "Estrelado",
+      "src": { "portrait": "portrait/hats/hats_1_estrelado.ss.png" },
+      "palette": [
+        { "key": "#4B4648", "slot": "hats_1", "label": "Principal" },
+        { "key": "#FFD54A", "slot": "hats_1_estrelas", "label": "Estrelas" }
+      ]
+    }
+  ]
+}
+```
+
+| Campo do visual | Obrigatório | Sem ele |
+|---|---|---|
+| `id` | sim | O visual é ignorado, com aviso. Precisa ser único **dentro da peça**. |
+| `name` | não | Mostra o `id`. |
+| `src` | não | Usa as imagens da original. Só as views informadas mudam; `""` deixa a view vazia. |
+| `layers` | não | Usa as camadas da original. Se informado, substitui **todas** as camadas. |
+| `palette` | não | Usa a paleta da original. Se informada, substitui a paleta **inteira**: repita as cores que continuam. |
+| `thumbnail` | não | Com `src` ou `layers` próprios, a miniatura é o portrait do visual; senão, a da original. |
+
+Se a original usa `layers` e o visual informa só `src`, o visual passa a ter uma camada única, com as views desse `src`.
+
+`category`, `variants`, `variantAs` e `pairs` são sempre os da peça original.
+
+**Cores:** os slots são globais. Com o **mesmo `slot`** da original, a cor é compartilhada (trocar em um muda no outro, e a cor inicial é a da original). Para cores próprias do visual, use **outro nome de slot** (ex.: `hats_1_estrelado`).
+
+**Comportamento:**
+
+- Peças com visuais mostram um selo com a quantidade na grade. Ao equipar, aparece a seção **Visuais** abaixo da grade, com a Original e as alternativas.
+- Trocar de visual mantém a posição na lista de camadas e é um passo do desfazer. Cada peça usa um visual por vez.
+- **Pares:** se a peça do par tem um visual com o **mesmo `id`**, ela troca junto (ex.: manga e manga secundária, ambas com `rasgada`). Se não tem, fica como está. Para escolher o visual do par, use `"pairs": { "sleeves": { "id": "sleeves_6", "visual": "sleeves_6_var_1" } }`: ele vale no lugar da regra do mesmo `id` (ver [seção 12](#12-peças-pareadas-pairs)).
+- Outras peças que dependem dela (`variants`, chaves de `src`) enxergam sempre a peça original: use o `id` da original nas chaves.
+- O **Aleatório** sorteia a peça e depois um dos visuais dela. No arquivo salvo, o visual aparece como `"peça@visual"` (ex.: `"hats_1@estrelado"`).
 
 ### Exemplo mínimo
 
@@ -562,7 +609,7 @@ Uma categoria pode depender de outra que, por sua vez, depende de uma terceira. 
 ]
 ```
 
-- `variants` da peça lista só os ids da dependência **direta** (as `arms` compatíveis).
+- `variants` da peça lista os ids da dependência **direta** (as `arms` compatíveis), ou chaves compostas para restringir também pelo corpo (ver abaixo).
 - Os mapas de `src` (e de `thumbnail`) aceitam **chaves compostas**: segmentos separados por `|`. O **1º segmento é a dependência direta** (arms), o **2º é a dependência dela** (body), e assim por diante.
 
 ```json
@@ -591,6 +638,26 @@ Uma categoria pode depender de outra que, por sua vez, depende de uma terceira. 
 - O manifest avisa as **combinações válidas** (braços compatíveis × corpos compatíveis com esses braços) sem entrada e sem curinga.
 - Ao **trocar o corpo**: os braços incompatíveis saem. Se o corpo novo tem um par para os braços (`pairs`), o novo braço entra e as mangas compatíveis com ele são **mantidas** (passam a usar o PNG da combinação nova). Sem braço substituto, as mangas que dependiam dele saem junto. O `prune` só roda depois de aplicar os pares.
 - Cada elo da cadeia precisa ser uma categoria de escolha única, e as categorias devem estar em ordem em `categories.json` (body antes de arms antes de sleeves).
+
+### Combinando com uma categoria fora da cadeia (ex.: roupa → corpo, variando pelos braços)
+
+A partir do **2º segmento**, a chave também casa com **qualquer peça equipada**, mesmo que a categoria não dependa dela. Ex.: `clothes_top` depende de `body`, mas também varia pelos braços:
+
+```json
+"variants": ["body_masc_strong | arms_strong"],
+"src": { "portrait": { "body_masc_strong | arms_strong": "portrait/clothes_top/strong.png" } }
+```
+
+- O **1º segmento** continua sendo a dependência direta (o corpo).
+- A peça referenciada (os braços) deve estar em uma categoria que vem **antes** em `categories.json`, senão a remoção automática e o Aleatório não a enxergam.
+
+### Chaves compostas em `variants`
+
+`variants` aceita as mesmas chaves dos mapas de `src` (compostas e com curingas). A peça só aparece quando a chave casa. Ex.: `clothes_bottom` depende de `legs`, que depende de `body`:
+
+```json
+"variants": ["stand | body_fem_mid", "walk | body_fem_*"]
+```
 
 ### Regras e cuidados
 
@@ -673,6 +740,7 @@ Exemplo: olho esquerdo equipa o direito correspondente.
 | Forma | Significado |
 |---|---|
 | `"idDaPeça"` | Equipa a peça alvo **sempre** (substitui, em categoria única). |
+| `{ "id": "idDaPeça", "visual": "idDoVisual" }` | Equipa a peça alvo já com um [visual alternativo](#visuais-alternativos-visuals) dela. Se a peça já estiver equipada com outro visual, troca para esse. Pode ser combinado com as opções abaixo. |
 | `{ "id": "idDaPeça", "ifEmpty": true }` | Equipa a peça alvo **só se a categoria alvo estiver vazia**. Se já houver algo equipado nela, não mexe. |
 | `{ "id": "idDaPeça", "keepOnRemove": true }` | Ao **remover** a peça de origem, este par **não** é removido junto (ver abaixo). Pode ser combinado com `ifEmpty`. |
 | `{ "id": "idDaPeça", "matchColors": false }` | **Não** iguala as cores do par às da origem ao equipar (ver "Cores iguais" abaixo). Pode ser combinado com `ifEmpty` e `keepOnRemove`. |
@@ -717,7 +785,7 @@ Regras:
 - Para desligar em um par: `matchColors: false`.
 - Em categoria **única**, substitui a peça atual da categoria alvo (a menos que use `ifEmpty` e já haja uma peça). Em categoria **múltipla**, adiciona se ainda não estiver equipada.
 - **Sem cascata:** os `pairs` da peça alvo só valem quando **você** a escolhe diretamente (evita laços infinitos).
-- Vale no clique, no botão **Aleatório** e na miniatura (a miniatura da peça X já mostra o par).
+- Vale no clique, no botão **Aleatório** e na miniatura (a miniatura da peça X já mostra o par, com as cores dela).
 - **Não** vale ao **carregar um JSON** salvo: o arquivo já guarda o estado exato, inclusive olhos diferentes.
 - Tudo vira **um único passo** do desfazer.
 - Se a peça alvo não tem variante para o corpo atual, ela é removida pelo `prune`.
@@ -944,7 +1012,7 @@ No modo **Animado**, o card mostra o seletor **Velocidade** (1, 2, 3, 4, 5, 6, 8
 
 ### Seleção de categoria
 
-Dropdown próprio. Mostra um **contador** de itens equipados por categoria, tem **busca** quando há mais de 8 categorias, e fecha com `Esc` ou clicando fora.
+Dropdown próprio. Mostra um **contador** de itens equipados por categoria, tem **busca** quando há mais de 8 categorias, e fecha com `Esc` ou clicando fora. Ao abrir, a lista já vem rolada na categoria atual.
 
 ### Grade de peças
 
@@ -956,8 +1024,17 @@ Miniaturas de 64px. Se a peça tem `thumbnail`, a miniatura é essa imagem, reco
 |---|---|
 | Desfazer / Refazer | `Ctrl+Z` e `Ctrl+Y` (ou `Ctrl+Shift+Z`). Ignora atalhos quando o foco está em um campo de texto. |
 | Aleatório | Sorteia peças e cores (ver abaixo). |
-| Salvar | Baixa `<id-do-maker>.json`. |
+| Salvar | Abre a janela "Salvar como" para escolher onde gravar `<id-do-maker>.json` (Chrome e Edge). Firefox e Safari não têm essa janela: o arquivo vai para Downloads. |
+| Recentes | Mostra os últimos 5 personagens mexidos (ver abaixo). |
 | Carregar | Lê um arquivo salvo. Se o arquivo é de **outro maker**, pergunta antes de carregar (peças inexistentes são ignoradas). |
+
+### Recentes
+
+Os **últimos 5 personagens mexidos** ficam guardados no `localStorage` do navegador (um grupo por maker), mesmo sem clicar em Salvar, e continuam lá depois de fechar ou recarregar a página. Cada alteração atualiza o item do personagem em edição.
+
+Um **novo item** começa quando: a página é recarregada, um arquivo é carregado, o botão **Novo personagem** (dentro de Recentes) é usado, ou o **Aleatório** é usado depois de escolhas feitas à mão (assim o sorteio não apaga o que você montou).
+
+Os assets customizados não são copiados para os Recentes (eles já ficam guardados no navegador). Se um for excluído, ele some também do recente que o usava. O código está em `src/lib/recents.js`, `src/lib/useRecents.js` e `src/components/RecentsModal.jsx`.
 
 ### Histórico (desfazer/refazer)
 
@@ -1401,6 +1478,7 @@ A mão só é equipada se não houver nenhuma mão equipada (ver [seção 12](#1
 | `src.<tipo> tem a chave "K", mas "X" não é uma peça existente` | Um segmento da chave composta tem id errado (typo). |
 | `pairs.<categoria>.ifEmpty deve ser true ou false` / `pairs.<categoria> precisa de um id` | Formato inválido do `pairs` em objeto. |
 | `pairs aponta para a própria categoria` / `usa categoria desconhecida` / `aponta para "X", que não existe` / `é da categoria ...` | Erros de configuração de `pairs`. |
+| `pairs.<categoria> pede o visual "V", que não existe em "X"` | O `visual` do par tem id errado. O par entra com o visual original. |
 | `slot "X" tem "parent" diferente em "A" e "B"` | O mesmo nome de slot foi usado com pais diferentes (ex.: `iris_sombra_2` como sombra do olho esquerdo e do direito). Renomeie um deles. |
 | `slot "X": parent "Y" não existe` | O `parent` aponta para um slot que não está em nenhuma peça. |
 | `"A": syncTo de "X" aponta para "Y", que é da própria peça` | Origem e destino na mesma peça. Use slots de peças diferentes. |
@@ -1414,6 +1492,7 @@ A mão só é equipada se não houver nenhuma mão equipada (ver [seção 12](#1
 | `[random] slot "X" não existe` / `grupo "G" não existe` / `preset "N" não existe no grupo` | Regra do `random.json` apontando para algo inexistente. |
 | `[random] "X" é uma sombra` | Regras de sorteio valem só para o slot principal (sem `parent`). |
 | `"A": thumbnail deve ser um caminho (texto) ou um mapa` / `thumbnail tem a chave "X", que não é uma peça existente` | `thumbnail` com formato errado ou com chave de corpo inexistente. |
+| `"A": visual sem "id" ou com "id" repetido` / `visuals deve ser uma lista` | Erro no campo `visuals` da peça. O visual (ou o campo) é ignorado. |
 
 > As referências de `preset` (grupo inexistente em `palettes.json`) ainda não têm validação no manifest. Se um preset não aparece, confira o nome do grupo.
 
@@ -1497,3 +1576,6 @@ Cada nova funcionalidade ou ajuste do sistema entra aqui, com as seções afetad
 | 2.1 | **Etapa 2: arte suavizada.** `antialiasing` por view (`true` ou `{ tolerance }`): recolor tolerante (mistura de duas cores da paleta, `blend.js`) e exibição suavizada com escala fracionária para caber na tela. `smooth` separado para só suavizar a exibição. Exportação (imagens, frames, GIF), miniaturas e botão direito com suavização nessas views. Cards de maker na tela inicial mostram a quantidade de views e peças. | 4, 7, 14, 16, 17, 18, 19 |
 | 2.2 | **Assets customizados.** Categorias com `custom` ganham o botão **Enviar** e um modal com instruções geradas do `maker.json` (tamanho, quadros, linhas, obrigatórias/opcionais, cores), gabarito por view, validação de PNG/tamanho/limites e prévia. Guardados no navegador (IndexedDB, por maker) e embutidos no arquivo salvo. Paleta modelo da categoria (`custom.palette`) ou paleta automática (até 8 cores chapadas). Renomear/excluir, selo `custom`, fora do Aleatório. | 2, 5, 16, 18, 19 |
 | 2.3 | **Pares com as mesmas cores.** Ao equipar uma peça, o par adicionado por ela assume as cores atuais da peça (mapeadas por `syncTo` ou por mesmo `preset` declarado, 1 para 1), inclusive no Aleatório; sombras do par ficam destravadas quando precisam. Opção `matchColors: false` por par. Um passo do desfazer. | 2, 12, 18, 19 |
+| 2.4 | `variants` aceita **chaves compostas e curingas** (ex.: `"stand \| body_fem_mid"`). Do 2º segmento em diante, as chaves de `variants`, `src` e `thumbnail` casam também com peças **fora da cadeia** de dependências (ex.: `"body_masc_strong \| arms_strong"`). A miniatura mostra o par já com as cores da peça. O dropdown de categorias abre rolado na categoria atual. | 6, 10, 12, 16, 19 |
+| 2.5 | **Visuais alternativos** (`visuals`): versões da mesma peça com imagens e cores próprias, em categorias únicas e múltiplas, sem ocupar a grade. Seção **Visuais** na aba Peças, pares acompanham o visual de mesmo `id`, e o Aleatório também sorteia os visuais. | 6, 16, 19 |
+| 2.6 | `pairs` aceita **`visual`**: o par entra já com um visual alternativo (`{ "id": "sleeves_6", "visual": "sleeves_6_var_1" }`). | 6, 12, 19 |

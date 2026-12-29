@@ -88,25 +88,44 @@
   {
     "id": "arms_secondary_waist", "category": "arms_secondary", "name": "Braço na cintura",
     "variants": ["body_masc_slim", "body_masc_strong","body_fem_slim", "body_fem_mid", "body_fem_strong"],
-    "src": {
-      "portrait": {
-        "body_masc_slim":   "portrait/arms_secondary/arms_secondary_waist_masc_back.ss.png",
-        "body_masc_strong":   "portrait/arms_secondary/arms_secondary_waist_masc_back.ss.png",
-        "body_fem_slim":   "portrait/arms_secondary/arms_secondary_waist_fem_back.ss.png",
-        "body_fem_mid":   "portrait/arms_secondary/arms_secondary_waist_fem_back.ss.png",
-        "body_fem_strong":   "portrait/arms_secondary/arms_secondary_waist_fem_back.ss.png"
+    "layers": [
+      {
+        "name": "back", "zIndex": 5,
+        "src": {
+          "portrait": {
+            "*":   "portrait/arms_secondary/arms_secondary_waist_fem_back.ss.png",
+            "body_masc_slim":   "portrait/arms_secondary/arms_secondary_waist_masc_back.ss.png",
+            "body_masc_strong":   "portrait/arms_secondary/arms_secondary_waist_masc_back.ss.png"
+          },
+          "overworld": { 
+            "*": "overworld/arms/arms_1.png" 
+          },
+          "battle": { 
+            "body_masc_slim": "battle/arms/arms_waist_back.ss.png",
+            "body_masc_strong": "battle/arms/arms_waist_back.ss.png",
+            "body_fem_slim": "battle/arms/arms_waist_back.ss.png",
+            "body_fem_mid": "battle/arms/arms_waist_back.ss.png",
+            "body_fem_strong": "battle/arms/arms_waist_back.ss.png"
+          }
+        }
       },
-      "overworld": { 
-        "*": "overworld/arms/arms_1.png" 
-      },
-      "battle": { 
-        "body_masc_slim": "battle/arms/arms_waist_back.ss.png",
-        "body_masc_strong": "battle/arms/arms_waist_back.ss.png",
-        "body_fem_slim": "battle/arms/arms_waist_back.ss.png",
-        "body_fem_mid": "battle/arms/arms_waist_back.ss.png",
-        "body_fem_strong": "battle/arms/arms_waist_back.ss.png"
+      {
+        "name": "front", "zIndex": 60,
+        "src": {
+          "portrait": {
+            "*":   "portrait/arms_secondary/arms_secondary_waist_fem_front.ss.png",
+            "body_masc_slim":   "portrait/arms_secondary/arms_secondary_waist_masc_front.ss.png",
+            "body_masc_strong":   "portrait/arms_secondary/arms_secondary_waist_masc_front.ss.png"
+          },
+          "overworld": { 
+            "*": "" 
+          },
+          "battle": { 
+            "*": "" 
+          }
+        }
       }
-    },
+    ],
     "palette": [
       { "key": "#EEEEEE", "slot": "pele", "label": "Pele", "preset": { "group": "skin", "id": 1 } },
       { "key": "#CBCBCB", "slot": "pele_sombra_1", "label": "Pele (sombra 1)", "parent": "pele", "preset": { "group": "skin", "id": 2 } },

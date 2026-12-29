@@ -1,4 +1,4 @@
-import { assetsById, slotSync, slotParent, idsOf } from "../data/assets";
+import { assetsById, slotSync, slotParent, idsOf, equippedVisual } from "../data/assets";
 import { resolveSlot } from "./slots";
 
 // Como as cores da peça de origem correspondem às do par: Map(slotDoPar -> slotDaOrigem).
@@ -78,9 +78,8 @@ export function addedPairs(before, after, asset) {
   Object.entries(asset?.pairs ?? {}).forEach(([catId, spec]) => {
     if (typeof spec === "object" && spec?.matchColors === false) return;
     const targetId = typeof spec === "string" ? spec : spec?.id;
-    const target = assetsById[targetId];
-    if (!target || target.category !== catId) return;
-    if (idsOf(after[catId]).includes(targetId) && !idsOf(before[catId]).includes(targetId)) out.push(target);
+    const equippedId = equippedVisual(after[catId], targetId); // o par, no visual em uso
+    if (equippedId && !idsOf(before[catId]).includes(equippedId)) out.push(assetsById[equippedId]);
   });
   return out;
 }

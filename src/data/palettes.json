@@ -43,6 +43,23 @@
         { "name": "Verde",           "colors": { "1": "#69D176", "2": "#2D8960", "3": "#1D6152", "4": "#163B39" } }
     ]
   },
+  "hair_sec": {
+    "label": "Cabelo secundário",
+    "palettes": [
+        { "name": "Preto",          "colors": { "1": "#333333", "2": "#1c1c1c", "3": "#0d0d0d", "4": "#060606" } },
+        { "name": "Castanho escuro", "colors": { "1": "#573623", "2": "#3b2417", "3": "#24140c", "4": "#140a06" } },
+        { "name": "Castanho",        "colors": { "1": "#915d3a", "2": "#6b4226", "3": "#4a2b15", "4": "#2d1a0d" } },
+        { "name": "Ruivo",           "colors": { "1": "#e06b3f", "2": "#b5502b", "3": "#8a3a1c", "4": "#57220e" } },
+        { "name": "Loiro escuro",    "colors": { "1": "#e3b34c", "2": "#b8903d", "3": "#8f6d25", "4": "#5c4314" } },
+        { "name": "Loiro",           "colors": { "1": "#fae184", "2": "#e6c35c", "3": "#c29f3e", "4": "#8f7222" } },
+        { "name": "Loiro Claro",       "colors": { "1": "#fff9e6", "2": "#efe6c8", "3": "#cfc39c", "4": "#9c8f6b" } },
+        { "name": "Grisalho",        "colors": { "1": "#c2c2c2", "2": "#9a9a9a", "3": "#747474", "4": "#4d4d4d" } },
+        { "name": "Branco",          "colors": { "1": "#ffffff", "2": "#f2f2f2", "3": "#c9c9d6", "4": "#9898a8" } },
+        { "name": "Rosa",            "colors": { "1": "#ffa3e2", "2": "#ff7bd0", "3": "#d453a8", "4": "#942e72" } },
+        { "name": "Azul",            "colors": { "1": "#7ba3ff", "2": "#4a7bff", "3": "#2e56c9", "4": "#173385" } },
+        { "name": "Verde",           "colors": { "1": "#69D176", "2": "#2D8960", "3": "#1D6152", "4": "#163B39" } }
+    ]
+  },
   "clothes": {
     "label": "Cores de roupa",
     "palettes": [

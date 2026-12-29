@@ -6,6 +6,7 @@ import { useStore } from "../store/useStore";
 import { useComposites } from "../lib/useComposite";
 import { loadCustomLibrary } from "../lib/customAssets";
 import { useViewport } from "../lib/useViewport";
+import { useRecents } from "../lib/useRecents";
 import { frameInfo } from "../lib/frames";
 import { rowNames } from "../lib/anim";
 import AssetPicker from "../components/AssetPicker";
@@ -52,6 +53,7 @@ export default function MakerScreen() {
   const { w: vw, h: vh } = useViewport();
   const [tab, setTab] = useState("pieces");
   const isMobile = vw < MOBILE_MAX;
+  useRecents(sheets);
 
   // assets customizados guardados no navegador (uma vez por sessão e maker)
   useEffect(() => {

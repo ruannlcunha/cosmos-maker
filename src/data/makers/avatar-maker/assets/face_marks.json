@@ -122,5 +122,16 @@
     "palette": [
       { "key": "#823C29", "slot": "pele_sombra_2", "label": "Marca", "parent": "pele_sombra_1", "preset": { "group": "skin", "id": 3 } }
     ]
+  },
+  {
+    "id": "face_marks_12", "category": "face_marks", "name": "Olheiras",
+    "src": {
+      "portrait":  "portrait/face_marks/face_marks_12.ss.png",
+      "overworld": "",
+      "battle":    "battle/face_marks/face_marks_2.ss.png"
+    },
+    "palette": [
+      { "key": "#F3BF9F", "slot": "face_marks_12", "label": "Olheira", "preset": { "group": "skin", "id": 3 } }
+    ]
   }
 ]

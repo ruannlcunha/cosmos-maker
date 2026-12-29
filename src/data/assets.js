@@ -1,4 +1,4 @@
-import { matchEntry } from "./srcKeys.js";
+import { matchEntry, matchKey } from "./srcKeys.js";
 
 /* Estruturas "vivas" do MAKER ATIVO.
    São objetos estáveis, preenchidos por activateMaker() ao entrar na rota de um maker;
@@ -51,6 +51,46 @@ const clear = (o) => Object.keys(o).forEach((k) => delete o[k]);
 const globCache = new Map();
 
 export const idsOf = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+
+/* ---------- visuais alternativos (visuals) ---------- */
+
+// Id da peça original ("hats_1@rasgado" -> "hats_1"); a original devolve o próprio id
+export const originalId = (id) => assetsById[id]?.visualOf ?? id;
+
+// Id equipado de uma peça, seja qual for o visual em uso (undefined se não está equipada)
+export const equippedVisual = (value, id) => idsOf(value).find((x) => originalId(x) === originalId(id));
+
+// Todos os visuais de uma peça: a original primeiro, depois os alternativos
+export function visualsOf(id) {
+  const original = originalId(id);
+  return manifest.assets.filter((a) => a.id === original || a.visualOf === original);
+}
+
+// Troca o visual de uma peça equipada, mantendo a posição dela na pilha
+export function swapVisual(selected, visualId) {
+  const catId = assetsById[visualId].category;
+  const current = equippedVisual(selected[catId], visualId);
+  if (!current) return selected;
+  const value = categoriesById[catId].multiple
+    ? selected[catId].map((id) => (id === current ? visualId : id))
+    : visualId;
+  return { ...selected, [catId]: value };
+}
+
+// Visual que o par pede em "pairs": { id: "sleeves_6", visual: "rasgada" }
+// (undefined se ele não pede nenhum)
+const requestedVisual = (spec) => assetsById[`${spec?.id}@${spec?.visual}`];
+
+// Os pares equipados acompanham o visual da peça: vale o "visual" pedido em pairs ou,
+// sem ele, o visual de mesmo id (ex.: manga "rasgada" -> manga secundária "rasgada")
+export function matchPairVisuals(selected, assetId) {
+  const { pairs, visualId } = assetsById[assetId];
+  return Object.values(pairs ?? {}).reduce((out, spec) => {
+    const targetId = typeof spec === "string" ? spec : spec?.id;
+    const visual = requestedVisual(spec) ?? visualsOf(targetId).find((a) => a.visualId === visualId);
+    return visual ? swapVisual(out, visual.id) : out;
+  }, selected);
+}
 
 // Normaliza o campo "preset" de uma entrada da paleta
 export function presetOf(p) {
@@ -160,7 +200,9 @@ export function unregisterCustomAsset(id) {
 export function supports(asset, selected) {
   const dep = categoriesById[asset.category].dependsOn;
   if (!dep || !asset.variants) return true;
-  return asset.variants.includes(selected[dep]);
+  const chain = dependencyChain(asset, selected);
+  const others = equippedIds(selected);
+  return asset.variants.some((variant) => matchKey(variant, chain, others) >= 0);
 }
 
 // Remove da seleção o que não combina mais (ex.: ao trocar o corpo)
@@ -177,6 +219,13 @@ export function prune(selected) {
 
 /* ---------- arquivos de imagem ---------- */
 
+// Ids de tudo que está equipado (já considerando o "variantAs" da view)
+function equippedIds(selected, type) {
+  return Object.values(selected)
+    .flatMap(idsOf)
+    .map((id) => assetsById[id]?.variantAs?.[type] ?? originalId(id));
+}
+
 // Cadeia de dependências de uma peça: [dependência direta, a dependência dela, ...]
 // (cada id já considera o "variantAs" da view)
 function dependencyChain(asset, selected, type) {
@@ -185,24 +234,25 @@ function dependencyChain(asset, selected, type) {
   for (let i = 0; i < 6 && cat?.dependsOn; i++) {
     const dep = assetsById[selected[cat.dependsOn]];
     if (!dep) break;
-    chain.push(dep.variantAs?.[type] ?? dep.id);
+    chain.push(dep.variantAs?.[type] ?? originalId(dep.id));
     cat = categoriesById[cat.dependsOn];
   }
   return chain;
 }
 
 // Escolhe o caminho dentro de src[type] (texto ou mapa por dependências)
-function pickPath(src, chain, type) {
+function pickPath(src, chain, others, type) {
   const entry = src?.[type];
   if (!entry) return null; // "" ou ausente: camada vazia
   if (typeof entry === "string") return entry;
-  return matchEntry(entry, chain) || null;
+  return matchEntry(entry, chain, others) || null;
 }
 
 // Camadas de uma peça para uma view. "path" é relativo a public/assets/ (ou null = vazia).
 export function getLayers(asset, selected, type) {
   const cat = categoriesById[asset.category];
   const chain = cat.dependsOn && asset.variants ? dependencyChain(asset, selected, type) : [];
+  const others = equippedIds(selected, type);
   const hasLayers = !!asset.layers?.length;
   const defs = hasLayers ? asset.layers : [{ name: null }];
 
@@ -211,7 +261,7 @@ export function getLayers(asset, selected, type) {
     return {
       name: l.name ?? null,
       zIndex: l.zIndex ?? cat.zIndex,
-      path: pickPath(src, chain, type),
+      path: pickPath(src, chain, others, type),
     };
   });
 }
@@ -222,13 +272,28 @@ export function thumbPath(asset, selected) {
   if (!t) return null;
   if (typeof t === "string") return t;
   const chain = asset.variants ? dependencyChain(asset, selected, manifest.thumbView) : [];
-  return matchEntry(t, chain) || null;
+  return matchEntry(t, chain, equippedIds(selected, manifest.thumbView)) || null;
+}
+
+/* ---------- aviso de view única ---------- */
+
+// "" (ou mapa só com "") quer dizer que a peça não desenha nada naquela view
+const hasImage = (entry) =>
+  typeof entry === "string" ? entry !== "" : Object.values(entry ?? {}).some(Boolean);
+
+// Se a peça só altera UMA view, devolve essa view; senão, null
+export function onlyView(asset) {
+  if (manifest.views.length < 2) return null;
+  const layers = asset.layers?.length ? asset.layers : [asset];
+  const changed = manifest.views.filter((view) => layers.some((layer) => hasImage(layer.src?.[view.id])));
+  return changed.length === 1 ? changed[0] : null;
 }
 
 /* ---------- pares (pairs) ---------- */
 
 // Equipa as peças ligadas por "pairs" (mão única, sem cascata).
 // Valor: "idDaPeça" (sempre) ou { id, ifEmpty: true } (só se a categoria alvo estiver vazia).
+// Com { id, visual }, o par entra já com aquele visual alternativo.
 // "emptyView" é a seleção usada só para checar o "vazio" do ifEmpty (ex.: uma cópia já
 // podada); as alterações são aplicadas em "selected".
 export function applyPairs(selected, assetId, emptyView = selected) {
@@ -245,12 +310,14 @@ export function applyPairs(selected, assetId, emptyView = selected) {
 
     if (ifEmpty && idsOf(emptyView[catId]).length > 0) return;
 
-    const list = idsOf(out[catId]);
-    if (cat.multiple) {
-      if (!list.includes(targetId)) out[catId] = [...list, targetId];
-    } else {
-      out[catId] = targetId;
+    const visual = requestedVisual(spec);
+    if (equippedVisual(out[catId], targetId)) {
+      // já equipada: só troca o visual se o par pedir um
+      if (visual) out[catId] = swapVisual(out, visual.id)[catId];
+      return;
     }
+    const newId = visual?.id ?? targetId;
+    out[catId] = cat.multiple ? [...idsOf(out[catId]), newId] : newId;
   });
   return out;
 }
@@ -265,7 +332,8 @@ export function removePairs(selected, removedIds) {
   const declared = (pieceId) =>
     Object.entries(assetsById[pieceId]?.pairs ?? {}).map(([catId, spec]) => ({
       catId,
-      targetId: typeof spec === "string" ? spec : spec?.id,
+      // o par pode estar equipado com um visual alternativo
+      targetId: equippedVisual([...equipped], typeof spec === "string" ? spec : spec?.id),
       keep: typeof spec === "object" && !!spec?.keepOnRemove,
     }));
 
@@ -275,7 +343,7 @@ export function removePairs(selected, removedIds) {
       const cat = categoriesById[catId];
       if (keep || !cat || !targetId || cat.required) return;
       if (assetsById[targetId]?.category !== catId) return;
-      if (equipped.has(targetId)) candidates.add(targetId);
+      candidates.add(targetId);
     })
   );
 

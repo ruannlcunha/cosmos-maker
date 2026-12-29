@@ -2,9 +2,10 @@ import { useRef } from "react";
 import { Undo2, Redo2, Dices, Download, Upload } from "lucide-react";
 import { manifest } from "../data/assets";
 import { useStore } from "../store/useStore";
-import { saveBlob } from "../lib/exportImage";
+import { saveJsonAs } from "../lib/exportImage";
 import { characterData } from "../lib/character";
 import { importCustomFromSave } from "../lib/customAssets";
+import RecentsModal from "./RecentsModal";
 
 export default function Toolbar() {
   const undo = useStore((s) => s.undo);
@@ -17,7 +18,7 @@ export default function Toolbar() {
 
   const save = () => {
     const json = JSON.stringify(characterData(), null, 2);
-    saveBlob(new Blob([json], { type: "application/json" }), `${manifest.id}.json`);
+    saveJsonAs(new Blob([json], { type: "application/json" }), `${manifest.id}.json`);
   };
 
   const onFile = async (e) => {
@@ -61,6 +62,7 @@ export default function Toolbar() {
       <button className="btn" onClick={() => fileRef.current.click()} title="Carregar (.json)">
         <Upload size={16} /> <span className="btn-label">Carregar</span>
       </button>
+      <RecentsModal />
       <input ref={fileRef} type="file" accept="application/json" hidden onChange={onFile} />
     </div>
   );

@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
-import { manifest, categoriesById, idsOf, applyPairs, thumbPath } from "../data/assets";
+import { manifest, categoriesById, idsOf, applyPairs, thumbPath, originalId, matchPairVisuals } from "../data/assets";
 import { useStore } from "../store/useStore";
 import { compose } from "../lib/compose";
 import { loadThumbImage, recolorLayer } from "../lib/layers";
 import { resolveSlot } from "../lib/slots";
+import { addedPairs, matchAll } from "../lib/pairColors";
 import { animConfig } from "../lib/anim";
 import { frameInfo, colsOf, isSmooth } from "../lib/frames";
 
@@ -54,9 +55,13 @@ export default function Thumb({ asset }) {
 
       // 2) sem miniatura própria: a view de miniatura com a peça equipada
       const sel = cat.multiple
-        ? { ...selected, [cat.id]: [...idsOf(selected[cat.id]).filter((x) => x !== asset.id), asset.id] }
+        ? { ...selected, [cat.id]: [...idsOf(selected[cat.id]).filter((x) => originalId(x) !== originalId(asset.id)), asset.id] }
         : { ...selected, [cat.id]: asset.id };
-      const img = await compose(view, applyPairs(sel, asset.id), getColor, () => cancelled);
+      // os pares que entrariam ao escolher a peça aparecem com as cores dela
+      const paired = matchPairVisuals(applyPairs(sel, asset.id), asset.id);
+      const match = matchAll(asset, addedPairs(selected, paired, asset), colors, unlocked);
+      const getPairedColor = (slot) => resolveSlot(slot, match.colors, match.unlocked);
+      const img = await compose(view, paired, getPairedColor, () => cancelled);
       if (!img || cancelled) return;
 
       // view com quadros: usa só o quadro estático (padrão: o primeiro)

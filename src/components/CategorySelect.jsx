@@ -12,6 +12,7 @@ export default function CategorySelect() {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const ref = useRef(null);
+  const listRef = useRef(null);
 
   const cats = manifest.categories;
   const current = cats.find((c) => c.id === active);
@@ -28,6 +29,16 @@ export default function CategorySelect() {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
     };
+  }, [open]);
+
+  // ao abrir, rola a lista até a categoria atual (sem rolar a página)
+  useEffect(() => {
+    if (!open) return;
+    const box = listRef.current;
+    const item = box.querySelector(".catselect-item.active");
+    if (!item) return;
+    const itemTop = item.offsetTop - box.offsetTop;
+    box.scrollTop = itemTop - (box.clientHeight - item.clientHeight) / 2;
   }, [open]);
 
   const list = useMemo(() => {
@@ -63,7 +74,7 @@ export default function CategorySelect() {
               />
             </div>
           )}
-          <div className="catselect-list">
+          <div className="catselect-list" ref={listRef}>
             {list.map((c) => (
               <button
                 key={c.id}

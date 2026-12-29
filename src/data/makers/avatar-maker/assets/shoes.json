@@ -7,7 +7,7 @@
         "*": ""
       },
       "overworld": { 
-        "*": ""
+        "*": "overworld/shoes/shoes_1.png"
       },
       "battle": { 
         "stand | body_masc_slim":   "battle/shoes/shoes_1_stand_masc.ss.png",

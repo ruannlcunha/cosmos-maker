@@ -1,4 +1,4 @@
-import { matchEntry } from "./srcKeys.js";
+import { matchEntry, matchKey } from "./srcKeys.js";
 
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -51,6 +51,42 @@ function normalizeCustom(c, views, thumbView, dependedOn, warn) {
     help: typeof raw.help === "string" ? raw.help : "",
   };
 }
+
+// Visuais alternativos ("visuals"): cada um vira uma peça completa, com id "peça@visual".
+// O que o visual não define é herdado da peça original. "visualOf" guarda o id da original.
+function expandVisuals(asset, warn) {
+  const { visuals, ...original } = asset;
+  if (visuals == null) return [];
+  if (!Array.isArray(visuals)) {
+    warn(`"${asset.id}": visuals deve ser uma lista`);
+    return [];
+  }
+
+  return visuals
+    .filter((visual, i) => {
+      const ok = visual?.id && visuals.findIndex((v) => v?.id === visual.id) === i;
+      if (!ok) warn(`"${asset.id}": visual sem "id" ou com "id" repetido (ignorado)`);
+      return ok;
+    })
+    .map((visual) => {
+      const visualName = visual.name ?? visual.id;
+      const hasOwnImages = !!(visual.src || visual.layers);
+      return {
+        ...original,
+        id: `${asset.id}@${visual.id}`,
+        visualOf: asset.id,
+        visualId: visual.id,
+        visualName,
+        name: `${asset.name} · ${visualName}`,
+        src: { ...original.src, ...visual.src }, // só as views informadas mudam
+        layers: visual.layers ?? (visual.src ? undefined : original.layers),
+        palette: Array.isArray(visual.palette) ? visual.palette : original.palette,
+        // com imagens próprias, a miniatura da original não serve mais
+        thumbnail: visual.thumbnail ?? (hasOwnImages ? undefined : original.thumbnail),
+      };
+    });
+}
+
 const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // Monta e valida um maker a partir dos arquivos da pasta dele.
@@ -188,23 +224,40 @@ export function buildMaker(raw, warnFn = console.warn) {
           return;
         }
         seen.set(a.id, path);
-        assets.push({ ...a, palette: Array.isArray(a.palette) ? a.palette : [] });
+        const asset = { ...a, palette: Array.isArray(a.palette) ? a.palette : [] };
+        assets.push(asset, ...expandVisuals(asset, warn));
       });
     });
   const byId = Object.fromEntries(assets.map((a) => [a.id, a]));
 
+  // nas dependências, um visual alternativo conta como a peça original
+  const originals = assets.filter((a) => !a.visualOf);
+
   /* ---------- validação das peças ---------- */
 
+  // peças de categorias fora da cadeia de dependências (podem aparecer do 2º segmento em diante)
+  const siblingsOf = (asset) => {
+    const chainCats = new Set();
+    for (let c = catById[asset.category]; c && !chainCats.has(c.id); c = catById[c.dependsOn]) chainCats.add(c.id);
+    return originals.filter((a) => !chainCats.has(a.category)).map((a) => a.id);
+  };
+
   // todas as cadeias válidas [dependência direta, a dependência dela, ...] de uma peça
-  const chainsOf = (asset, type) => {
+  const chainsOf = (asset) => {
     const dep = catById[asset.category].dependsOn;
     if (!dep || !asset.variants) return [[]];
+    const siblings = siblingsOf(asset);
     const out = [];
-    asset.variants.forEach((v) => {
-      const va = byId[v];
-      if (!va) return;
-      const vid = va.variantAs?.[type] ?? va.id;
-      chainsOf(va, type).forEach((up) => out.push([vid, ...up]));
+    asset.variants.forEach((variant) => {
+      const direct = variant.split("|")[0].trim();
+      originals
+        .filter((a) => a.category === dep && matchKey(direct, [a.id]) >= 0)
+        .forEach((a) => {
+          chainsOf(a).forEach((up) => {
+            const chain = [a.id, ...up];
+            if (matchKey(variant, chain, siblings) >= 0) out.push(chain);
+          });
+        });
     });
     return out;
   };
@@ -224,10 +277,14 @@ export function buildMaker(raw, warnFn = console.warn) {
 
     if (a.variants && !dep)
       warn(`"${a.id}" tem "variants", mas a categoria "${a.category}" não tem "dependsOn" (variants será ignorado)`);
-    a.variants?.forEach((v) => {
-      if (!byId[v]) warn(`"${a.id}": variante "${v}" não existe`);
-      else if (dep && byId[v].category !== dep)
-        warn(`"${a.id}": variante "${v}" é da categoria "${byId[v].category}", mas deveria ser da "${dep}"`);
+    a.variants?.forEach((variant) => {
+      variant.split("|").forEach((part, i) => {
+        const v = part.trim();
+        if (v.includes("*")) return;
+        if (!byId[v]) warn(`"${a.id}": variante "${v}" não existe`);
+        else if (i === 0 && dep && byId[v].category !== dep)
+          warn(`"${a.id}": variante "${v}" é da categoria "${byId[v].category}", mas deveria ser da "${dep}"`);
+      });
     });
 
     Object.entries(a.variantAs ?? {}).forEach(([type, target]) => {
@@ -250,11 +307,13 @@ export function buildMaker(raw, warnFn = console.warn) {
         if (!a.variants) return;
         const seenChains = new Set();
         const missing = [];
-        chainsOf(a, type).forEach((chain) => {
+        const siblings = siblingsOf(a);
+        chainsOf(a).forEach((ids) => {
+          const chain = ids.map((id) => byId[id].variantAs?.[type] ?? id);
           const k = chain.join(" | ");
           if (seenChains.has(k)) return;
           seenChains.add(k);
-          if (matchEntry(entry, chain) === undefined) missing.push(k);
+          if (matchEntry(entry, chain, siblings) === undefined) missing.push(k);
         });
         if (missing.length)
           warn(
@@ -288,6 +347,8 @@ export function buildMaker(raw, warnFn = console.warn) {
       }
       const tg = byId[targetId];
       if (!tg) warn(`"${a.id}": pairs.${catId} aponta para "${targetId}", que não existe`);
+      else if (spec.visual && !byId[`${targetId}@${spec.visual}`])
+        warn(`"${a.id}": pairs.${catId} pede o visual "${spec.visual}", que não existe em "${targetId}"`);
       else if (tg.category !== catId) warn(`"${a.id}": "${targetId}" é da categoria "${tg.category}", não de "${catId}"`);
     });
   });

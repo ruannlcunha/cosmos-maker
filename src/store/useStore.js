@@ -2,11 +2,13 @@ import { create } from "zustand";
 import {
   manifest, assetsById, categoriesById, slotParent, idsOf, supports,
   prune, applyPairs, removePairs, expandSync,
+  equippedVisual, visualsOf, swapVisual, matchPairVisuals,
 } from "../data/assets";
 import { resolveSlot } from "../lib/slots";
 import { animConfig } from "../lib/anim";
 import { randomizeColors } from "../lib/randomColors";
 import { addedPairs, matchAll } from "../lib/pairColors";
+import { newRecentId } from "../lib/recents";
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const isHex = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
@@ -28,7 +30,14 @@ function createMakerStore() {
     initialSelected[c.id] = c.required ? first?.id ?? null : null;
   });
 
-  const snap = (s) => ({ selected: s.selected, colors: s.colors, unlocked: s.unlocked });
+  // recentId e handEdited entram no histórico: desfazer volta também ao item certo dos "Recentes"
+  const snap = (s) => ({
+    selected: s.selected,
+    colors: s.colors,
+    unlocked: s.unlocked,
+    recentId: s.recentId,
+    handEdited: s.handEdited,
+  });
 
   // tira da seleção peças que não existem mais (ex.: asset customizado excluído)
   const cleanSelected = (sel) => {
@@ -51,6 +60,7 @@ function createMakerStore() {
     lastKey = key;
     lastTime = now;
     return {
+      handEdited: true, // o aleatório troca para false
       ...patch,
       past: coalesce ? s.past : [...s.past.slice(-49), snap(s)],
       future: [],
@@ -67,6 +77,8 @@ function createMakerStore() {
     fps: Object.fromEntries(viewIds.map((t) => [t, animConfig(t).fps])),
     past: [],
     future: [],
+    recentId: newRecentId(), // qual item dos "Recentes" está em edição
+    handEdited: false, // o personagem tem escolhas feitas à mão?
     customRev: 0, // muda quando um asset customizado é adicionado/renomeado/removido (re-renderiza a grade)
 
     // categoria única: troca a peça. categoria múltipla: equipa/desequipa.
@@ -78,15 +90,17 @@ function createMakerStore() {
 
         if (categoriesById[cat].multiple) {
           const list = idsOf(s.selected[cat]);
-          equipped = id !== null && !list.includes(id);
+          const current = id && equippedVisual(list, id); // a peça pode estar com outro visual
+          equipped = id !== null && !current;
           if (id === null) removed = list; // "Remover todos"
-          else if (list.includes(id)) removed = [id]; // desligar uma
-          const updated = id === null ? [] : list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+          else if (current) removed = [current]; // desligar uma
+          const updated = id === null ? [] : current ? list.filter((x) => x !== current) : [...list, id];
           next = { ...s.selected, [cat]: updated };
         } else {
           equipped = id !== null;
           if (id === null && s.selected[cat]) removed = [s.selected[cat]]; // "Nenhum"
-          next = { ...s.selected, [cat]: id };
+          // clicar na peça que já está equipada mantém o visual em uso
+          next = { ...s.selected, [cat]: equippedVisual(s.selected[cat], id) ?? id };
         }
 
         if (removed.length) next = removePairs(next, removed);
@@ -100,6 +114,16 @@ function createMakerStore() {
           ({ colors, unlocked } = matchAll(assetsById[id], added, colors, unlocked));
         }
         return withHistory(s, null, { selected: final, colors, unlocked });
+      }),
+
+    // troca o visual (original ou alternativo) de uma peça equipada
+    setVisual: (id) =>
+      set((s) => {
+        const selected = matchPairVisuals(swapVisual(s.selected, id), id);
+        // pares que trocaram de visual junto assumem as cores da peça
+        const changedPairs = addedPairs(s.selected, selected, assetsById[id]);
+        const { colors, unlocked } = matchAll(assetsById[id], changedPairs, s.colors, s.unlocked);
+        return withHistory(s, null, { selected, colors, unlocked });
       }),
 
     // move um item na pilha (índice 0 = fundo, último = frente)
@@ -174,7 +198,10 @@ function createMakerStore() {
         const sel = {};
         manifest.categories.forEach((c) => {
           // assets customizados não entram no sorteio
-          const items = manifest.assets.filter((a) => a.category === c.id && !a.custom && supports(a, sel));
+          // (os visuais alternativos são sorteados depois, para não dar mais chance à peça)
+          const items = manifest.assets.filter(
+            (a) => a.category === c.id && !a.custom && !a.visualOf && supports(a, sel)
+          );
           if (c.multiple) {
             const pool = [...items].sort(() => Math.random() - 0.5);
             const n = Math.floor(Math.random() * (Math.min(3, pool.length) + 1));
@@ -194,7 +221,16 @@ function createMakerStore() {
           idsOf(sel[c.id]).forEach((id) => Object.assign(sel, applyPairs(sel, id)));
         });
 
-        const final = prune(sel);
+        // visual de cada peça; os pares acompanham (de trás para frente, para a peça principal mandar)
+        let final = prune(sel);
+        Object.values(final)
+          .flatMap(idsOf)
+          .forEach((id) => (final = swapVisual(final, pick(visualsOf(id)).id)));
+        Object.values(final)
+          .flatMap(idsOf)
+          .reverse()
+          .forEach((id) => (final = matchPairVisuals(final, id)));
+
         let { colors, unlocked } = randomizeColors(final, s.colors, s.unlocked);
 
         // pares equipados assumem as cores da peça de origem
@@ -204,10 +240,25 @@ function createMakerStore() {
             const a = assetsById[id];
             ({ colors, unlocked } = matchAll(a, addedPairs({}, final, a), colors, unlocked));
           });
-        return withHistory(s, null, { selected: final, colors, unlocked });
+        // se havia escolhas feitas à mão, o sorteio vira um novo item nos "Recentes"
+        const recentId = s.handEdited ? newRecentId() : s.recentId;
+        return withHistory(s, null, { selected: final, colors, unlocked, recentId, handEdited: false });
       }),
 
-    loadCharacter: (data) =>
+    // começa do zero; o personagem anterior continua guardado nos "Recentes"
+    newCharacter: () =>
+      set({
+        selected: initialSelected,
+        colors: {},
+        unlocked: {},
+        past: [],
+        future: [],
+        recentId: newRecentId(),
+        handEdited: false,
+      }),
+
+    // arquivo carregado = novo item nos "Recentes"; ao reabrir um recente, vem o id dele
+    loadCharacter: (data, recentId = newRecentId()) =>
       set((s) => {
         const sel = { ...initialSelected };
         manifest.categories.forEach((c) => {
@@ -227,7 +278,7 @@ function createMakerStore() {
         Object.keys(data?.unlocked ?? {}).forEach((k) => {
           if (slotParent[k]) unlocked[k] = true;
         });
-        return withHistory(s, null, { selected: prune(sel), colors, unlocked });
+        return withHistory(s, null, { selected: prune(sel), colors, unlocked, recentId });
       }),
 
     undo: () =>

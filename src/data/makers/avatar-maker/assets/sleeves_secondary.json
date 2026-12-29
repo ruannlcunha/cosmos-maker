@@ -1,37 +1,37 @@
 [
   {
     "id": "sleeves_secondary_1", "category": "sleeves_secondary", "name": "Manga Curta",
-    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "variants": ["arms_secondary_down", "arms_secondary_2", "arms_secondary_3", "arms_secondary_waist", "arms_secondary_strong"],
     "layers": [
       {
         "name": "normal", "zIndex": 6,
         "src": {
           "portrait": {
-            "arms_down | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_down.ss.png",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_2.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_3.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_waist_fem.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_1_arms_waist_masc.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_1_arms_waist_masc.ss.png",
-            "arms_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_1_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_1_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_down.ss.png",
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_2.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_3.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_1_arms_waist_fem.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_1_arms_waist_masc.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_1_arms_waist_masc.ss.png",
+            "arms_secondary_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_1_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_1_arms_strong_fem.ss.png"
           },
           "overworld": { 
             "*": "" 
           },
           "battle": { 
-            "arms_down | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_fem.ss.png",
-            "arms_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
-            "arms_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
-            "arms_2 | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_2_fem.ss.png",
-            "arms_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_1_arms_2_masc.ss.png",
-            "arms_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_2_masc.ss.png",
-            "arms_3 | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_fem.ss.png",
-            "arms_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
-            "arms_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
-            "arms_waist | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_waist.ss.png",
-            "arms_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_fem.ss.png",
+            "arms_secondary_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
+            "arms_secondary_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
+            "arms_secondary_2 | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_2_fem.ss.png",
+            "arms_secondary_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_1_arms_2_masc.ss.png",
+            "arms_secondary_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_2_masc.ss.png",
+            "arms_secondary_3 | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_fem.ss.png",
+            "arms_secondary_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
+            "arms_secondary_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_1_masc.ss.png",
+            "arms_secondary_waist | *": "battle/sleeves_secondary/sleeves_secondary_1_arms_waist.ss.png",
+            "arms_secondary_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_1_arms_strong_fem.ss.png"
           }
         }
       },
@@ -58,39 +58,39 @@
   },
   {
     "id": "sleeves_secondary_2", "category": "sleeves_secondary", "name": "Manga Comprida",
-    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "variants": ["arms_secondary_down", "arms_secondary_2", "arms_secondary_3", "arms_secondary_waist", "arms_secondary_strong"],
     "layers": [
       {
         "name": "normal", "zIndex": 6,
         "src": {
           "portrait": {
-            "arms_down | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_fem.ss.png",
-            "arms_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
-            "arms_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_2.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_3.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_fem.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc.ss.png",
-            "arms_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_fem.ss.png",
+            "arms_secondary_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
+            "arms_secondary_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_2.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_3.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_fem.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc.ss.png",
+            "arms_secondary_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_strong_fem.ss.png"
           },
           "overworld": { 
             "*": "" 
           },
           "battle": { 
-            "arms_down | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_fem_1.ss.png",
-            "arms_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_1.ss.png",
-            "arms_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_1.ss.png",
-            "arms_2 | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_fem_2.ss.png",
-            "arms_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_2.ss.png",
-            "arms_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_2.ss.png",
-            "arms_3 | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_fem_3.ss.png",
-            "arms_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_3.ss.png",
-            "arms_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_3.ss.png",
-            "arms_waist | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_waist.ss.png",
-            "arms_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_fem_1.ss.png",
+            "arms_secondary_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_1.ss.png",
+            "arms_secondary_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_1.ss.png",
+            "arms_secondary_2 | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_fem_2.ss.png",
+            "arms_secondary_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_2.ss.png",
+            "arms_secondary_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_2.ss.png",
+            "arms_secondary_3 | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_fem_3.ss.png",
+            "arms_secondary_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_3.ss.png",
+            "arms_secondary_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_masc_3.ss.png",
+            "arms_secondary_waist | *": "battle/sleeves_secondary/sleeves_secondary_2_arms_waist.ss.png",
+            "arms_secondary_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_2_arms_strong_fem.ss.png"
           }
         }
       },
@@ -113,11 +113,11 @@
         "src": {
           "portrait": {
             "*": "",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_2_hand.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_3_hand.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_fem_hand.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc_hand.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc_hand.ss.png"
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_2_hand.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_3_hand.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_fem_hand.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc_hand.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_waist_masc_hand.ss.png"
           },
           "overworld": { 
             "*": ""
@@ -136,39 +136,39 @@
   },
   {
     "id": "sleeves_secondary_3", "category": "sleeves_secondary", "name": "Manga Colada",
-    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "variants": ["arms_secondary_down", "arms_secondary_2", "arms_secondary_3", "arms_secondary_waist", "arms_secondary_strong"],
     "layers": [
       {
         "name": "normal", "zIndex": 6,
         "src": {
           "portrait": {
-            "arms_down | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_down_fem.ss.png",
-            "arms_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_down_masc.ss.png",
-            "arms_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_down_masc.ss.png",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc.ss.png",
-            "arms_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_down_fem.ss.png",
+            "arms_secondary_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_down_masc.ss.png",
+            "arms_secondary_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_down_masc.ss.png",
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc.ss.png",
+            "arms_secondary_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_strong_fem.ss.png"
           },
           "overworld": { 
             "*": "" 
           },
           "battle": { 
-            "arms_down | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_fem_1.ss.png",
-            "arms_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_1.ss.png",
-            "arms_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_1.ss.png",
-            "arms_2 | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_fem_2.ss.png",
-            "arms_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_2.ss.png",
-            "arms_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_2.ss.png",
-            "arms_3 | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_fem_3.ss.png",
-            "arms_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_3.ss.png",
-            "arms_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_3.ss.png",
-            "arms_waist | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_waist.ss.png",
-            "arms_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_fem_1.ss.png",
+            "arms_secondary_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_1.ss.png",
+            "arms_secondary_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_1.ss.png",
+            "arms_secondary_2 | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_fem_2.ss.png",
+            "arms_secondary_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_2.ss.png",
+            "arms_secondary_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_2.ss.png",
+            "arms_secondary_3 | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_fem_3.ss.png",
+            "arms_secondary_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_3.ss.png",
+            "arms_secondary_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_masc_3.ss.png",
+            "arms_secondary_waist | *": "battle/sleeves_secondary/sleeves_secondary_3_arms_waist.ss.png",
+            "arms_secondary_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_3_arms_strong_fem.ss.png"
           }
         }
       },
@@ -191,11 +191,11 @@
         "src": {
           "portrait": {
             "*": "",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2_hand.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3_hand.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem_hand.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png"
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2_hand.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3_hand.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem_hand.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png"
           },
           "overworld": { 
             "*": ""
@@ -214,37 +214,37 @@
   },
   {
     "id": "sleeves_secondary_4", "category": "sleeves_secondary", "name": "Manguito Curto",
-    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "variants": ["arms_secondary_down", "arms_secondary_2", "arms_secondary_3", "arms_secondary_waist", "arms_secondary_strong"],
     "layers": [
       {
         "name": "normal", "zIndex": 6,
         "src": {
           "portrait": {
-            "arms_down | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_down_fem.ss.png",
-            "arms_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_4_arms_down_masc.ss.png",
-            "arms_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_down_masc.ss.png",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_2.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_3.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_waist_fem.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_4_arms_waist_masc.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_waist_masc.ss.png",
-            "arms_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_down_fem.ss.png",
+            "arms_secondary_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_4_arms_down_masc.ss.png",
+            "arms_secondary_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_down_masc.ss.png",
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_2.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_3.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_4_arms_waist_fem.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_4_arms_waist_masc.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_waist_masc.ss.png",
+            "arms_secondary_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_4_arms_strong_fem.ss.png"
           },
           "overworld": { 
             "*": "" 
           },
           "battle": { 
-            "arms_down | *": "",
-            "arms_2 | *": "battle/sleeves_secondary/sleeves_secondary_4_arms_fem_2.ss.png",
-            "arms_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_2.ss.png",
-            "arms_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_2.ss.png",
-            "arms_3 | *": "battle/sleeves_secondary/sleeves_secondary_4_arms_fem_3.ss.png",
-            "arms_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_3.ss.png",
-            "arms_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_3.ss.png",
-            "arms_waist | *": "battle/sleeves_secondary/sleeves_secondary_4_arms_waist.ss.png",
-            "arms_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "",
+            "arms_secondary_2 | *": "battle/sleeves_secondary/sleeves_secondary_4_arms_fem_2.ss.png",
+            "arms_secondary_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_2.ss.png",
+            "arms_secondary_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_2.ss.png",
+            "arms_secondary_3 | *": "battle/sleeves_secondary/sleeves_secondary_4_arms_fem_3.ss.png",
+            "arms_secondary_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_3.ss.png",
+            "arms_secondary_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_masc_3.ss.png",
+            "arms_secondary_waist | *": "battle/sleeves_secondary/sleeves_secondary_4_arms_waist.ss.png",
+            "arms_secondary_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_4_arms_strong_fem.ss.png"
           }
         }
       },
@@ -267,11 +267,11 @@
         "src": {
           "portrait": {
             "*": "",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2_hand.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3_hand.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem_hand.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png"
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2_hand.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3_hand.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem_hand.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png"
           },
           "overworld": { 
             "*": ""
@@ -290,39 +290,39 @@
   },
   {
     "id": "sleeves_secondary_5", "category": "sleeves_secondary", "name": "Manguito Longo",
-    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "variants": ["arms_secondary_down", "arms_secondary_2", "arms_secondary_3", "arms_secondary_waist", "arms_secondary_strong"],
     "layers": [
       {
         "name": "normal", "zIndex": 6,
         "src": {
           "portrait": {
-            "arms_down | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_down_fem.ss.png",
-            "arms_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_5_arms_down_masc.ss.png",
-            "arms_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_down_masc.ss.png",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_2.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_3.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_waist_fem.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_5_arms_waist_masc.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_waist_masc.ss.png",
-            "arms_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_down_fem.ss.png",
+            "arms_secondary_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_5_arms_down_masc.ss.png",
+            "arms_secondary_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_down_masc.ss.png",
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_2.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_3.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_5_arms_waist_fem.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_5_arms_waist_masc.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_waist_masc.ss.png",
+            "arms_secondary_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_5_arms_strong_fem.ss.png"
           },
           "overworld": { 
             "*": "" 
           },
           "battle": { 
-            "arms_down | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_fem_1.ss.png",
-            "arms_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_1.ss.png",
-            "arms_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_1.ss.png",
-            "arms_2 | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_fem_2.ss.png",
-            "arms_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_2.ss.png",
-            "arms_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_2.ss.png",
-            "arms_3 | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_fem_3.ss.png",
-            "arms_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_3.ss.png",
-            "arms_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_3.ss.png",
-            "arms_waist | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_waist.ss.png",
-            "arms_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_fem_1.ss.png",
+            "arms_secondary_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_1.ss.png",
+            "arms_secondary_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_1.ss.png",
+            "arms_secondary_2 | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_fem_2.ss.png",
+            "arms_secondary_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_2.ss.png",
+            "arms_secondary_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_2.ss.png",
+            "arms_secondary_3 | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_fem_3.ss.png",
+            "arms_secondary_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_3.ss.png",
+            "arms_secondary_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_masc_3.ss.png",
+            "arms_secondary_waist | *": "battle/sleeves_secondary/sleeves_secondary_5_arms_waist.ss.png",
+            "arms_secondary_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_5_arms_strong_fem.ss.png"
           }
         }
       },
@@ -345,11 +345,11 @@
         "src": {
           "portrait": {
             "*": "",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2_hand.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3_hand.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem_hand.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png"
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_2_hand.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_3_hand.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_fem_hand.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_3_arms_waist_masc_hand.ss.png"
           },
           "overworld": { 
             "*": ""
@@ -368,39 +368,39 @@
   },
   {
     "id": "sleeves_secondary_6", "category": "sleeves_secondary", "name": "Manga Comprida",
-    "variants": ["arms_down", "arms_2", "arms_3", "arms_waist", "arms_strong"],
+    "variants": ["arms_secondary_down", "arms_secondary_2", "arms_secondary_3", "arms_secondary_waist", "arms_secondary_strong"],
     "layers": [
       {
         "name": "normal", "zIndex": 6,
         "src": {
           "portrait": {
-            "arms_down | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_fem.ss.png",
-            "arms_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
-            "arms_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_2.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_3.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_fem.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc.ss.png",
-            "arms_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_fem.ss.png",
+            "arms_secondary_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
+            "arms_secondary_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc.ss.png",
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_2.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_3.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_fem.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc.ss.png",
+            "arms_secondary_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_strong_fem.ss.png"
           },
           "overworld": { 
             "*": "" 
           },
           "battle": { 
-            "arms_down | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_1.ss.png",
-            "arms_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_1.ss.png",
-            "arms_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_1.ss.png",
-            "arms_2 | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_2.ss.png",
-            "arms_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_2.ss.png",
-            "arms_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_2.ss.png",
-            "arms_3 | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_3.ss.png",
-            "arms_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_3.ss.png",
-            "arms_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_3.ss.png",
-            "arms_waist | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_waist.ss.png",
-            "arms_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_strong_masc.ss.png",
-            "arms_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_strong_fem.ss.png"
+            "arms_secondary_down | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_1.ss.png",
+            "arms_secondary_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_1.ss.png",
+            "arms_secondary_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_1.ss.png",
+            "arms_secondary_2 | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_2.ss.png",
+            "arms_secondary_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_2.ss.png",
+            "arms_secondary_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_2.ss.png",
+            "arms_secondary_3 | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_3.ss.png",
+            "arms_secondary_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_3.ss.png",
+            "arms_secondary_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_3.ss.png",
+            "arms_secondary_waist | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_waist.ss.png",
+            "arms_secondary_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_strong_masc.ss.png",
+            "arms_secondary_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_strong_fem.ss.png"
           }
         }
       },
@@ -423,11 +423,11 @@
         "src": {
           "portrait": {
             "*": "",
-            "arms_2 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_2_hand.ss.png",
-            "arms_3 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_3_hand.ss.png",
-            "arms_waist | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_fem_hand.ss.png",
-            "arms_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_hand.ss.png",
-            "arms_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_hand.ss.png"
+            "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_2_hand.ss.png",
+            "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_3_hand.ss.png",
+            "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_fem_hand.ss.png",
+            "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_hand.ss.png",
+            "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_hand.ss.png"
           },
           "overworld": { 
             "*": ""
@@ -442,6 +442,87 @@
       { "key": "#555155", "slot": "sleeves_secondary_6", "label": "Tecido", "preset": { "group": "clothes", "id": 2 } },
       { "key": "#4C464B", "slot": "sleeves_secondary_6_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_secondary_6", "preset": { "group": "clothes", "id": 3 } },
       { "key": "#3C373B", "slot": "sleeves_secondary_6_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_secondary_6_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ],
+    "visuals": [
+      {
+        "id": "sleeves_secondary_6_var_1", "name": "Esportes",
+        "layers": [
+          {
+            "name": "normal", "zIndex": 6,
+            "src": {
+              "portrait": {
+                "arms_secondary_down | *": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_fem_var_1.ss.png",
+                "arms_secondary_down | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc_var_1.ss.png",
+                "arms_secondary_down | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_2_arms_down_masc_var_1.ss.png",
+                "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_2_var_1.ss.png",
+                "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_3_var_1.ss.png",
+                "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_fem_var_1.ss.png",
+                "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_var_1.ss.png",
+                "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_var_1.ss.png",
+                "arms_secondary_strong | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_strong_masc_var_1.ss.png",
+                "arms_secondary_strong | body_fem_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_strong_fem_var_1.ss.png"
+              },
+              "overworld": { 
+                "*": "" 
+              },
+              "battle": { 
+                "arms_secondary_down | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_1_var_1.ss.png",
+                "arms_secondary_down | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_1_var_1.ss.png",
+                "arms_secondary_down | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_1_var_1.ss.png",
+                "arms_secondary_2 | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_2_var_1.ss.png",
+                "arms_secondary_2 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_2_var_1.ss.png",
+                "arms_secondary_2 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_2_var_1.ss.png",
+                "arms_secondary_3 | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_fem_3_var_1.ss.png",
+                "arms_secondary_3 | body_masc_slim": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_3_var_1.ss.png",
+                "arms_secondary_3 | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_masc_3_var_1.ss.png",
+                "arms_secondary_waist | *": "battle/sleeves_secondary/sleeves_secondary_6_arms_waist_var_1.ss.png",
+                "arms_secondary_strong | body_masc_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_strong_masc_var_1.ss.png",
+                "arms_secondary_strong | body_fem_strong": "battle/sleeves_secondary/sleeves_secondary_6_arms_strong_fem_var_1.ss.png"
+              }
+            }
+          },
+          {
+            "name": "overworld", "zIndex": 45,
+            "src": {
+              "portrait": {
+                "*": "" 
+              },
+              "overworld": { 
+                "*": "overworld/sleeves_secondary/sleeves_secondary_2_var_1.png" 
+              },
+              "battle": { 
+                "*": "" 
+              }
+            }
+          },
+          {
+            "name": "hand", "zIndex": 61,
+            "src": {
+              "portrait": {
+                "*": "",
+                "arms_secondary_2 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_2_hand_var_1.ss.png",
+                "arms_secondary_3 | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_3_hand_var_1.ss.png",
+                "arms_secondary_waist | *": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_fem_hand_var_1.ss.png",
+                "arms_secondary_waist | body_masc_slim": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_hand_var_1.ss.png",
+                "arms_secondary_waist | body_masc_strong": "portrait/sleeves_secondary/sleeves_secondary_6_arms_waist_masc_hand_var_1.ss.png"
+              },
+              "overworld": { 
+                "*": ""
+              },
+              "battle": { 
+                "*": "" 
+              }
+            }
+          }
+        ],
+        "palette": [
+          { "key": "#555155", "slot": "sleeves_secondary_6", "label": "Tecido", "preset": { "group": "clothes", "id": 2 } },
+          { "key": "#4C464B", "slot": "sleeves_secondary_6_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_secondary_6", "preset": { "group": "clothes", "id": 3 } },
+          { "key": "#3C373B", "slot": "sleeves_secondary_6_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_secondary_6_shadow_1", "preset": { "group": "clothes", "id": 4 } },
+          { "key": "#96332B", "slot": "sleeves_secondary_6_details", "label": "Secundário", "preset": { "group": "clothes", "id": 2 } },
+          { "key": "#681C17", "slot": "sleeves_secondary_6_details_shadow", "label": "Secundário (Sombra)", "parent": "sleeves_secondary_6_details", "preset": { "group": "clothes", "id": 3 } }
+        ]
+      }
     ]
   }
 ]

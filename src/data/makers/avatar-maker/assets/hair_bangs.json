@@ -199,7 +199,7 @@
     "src": {
       "portrait": "portrait/hair_bangs/hair_bangs_14.ss.png",
       "overworld": "overworld/hair_bangs/hair_bangs_9.png",
-      "battle": "battle/hair_bangs/hair_bangs_1.ss.png"
+      "battle": "battle/hair_bangs/hair_bangs_20.ss.png"
     },
     "palette": [
       { "key": "#2D8960", "slot": "franja", "label": "Cabelo", "preset": { "group": "hair", "id": 2 } },

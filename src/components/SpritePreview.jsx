@@ -18,14 +18,16 @@ export default function SpritePreview({ sheet, type, scale = 2, labels, fps, ani
   useEffect(() => {
     if (!sheet || !ref.current) return;
     const frames = animate ? buildAnimFrames(sheet, type) : [buildStaticFrame(sheet, type)];
-    const ctx = ref.current.getContext("2d");
+    // guarda o canvas: o ref vira null quando o card sai da tela, e o intervalo ainda pode disparar uma vez
+    const canvas = ref.current;
+    const ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = smooth;
     if (smooth) ctx.imageSmoothingQuality = "high";
 
     const draw = () => {
-      ctx.clearRect(0, 0, ref.current.width, ref.current.height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       const f = frames[step.current % frames.length];
-      if (smooth) ctx.drawImage(f, 0, 0, ref.current.width, ref.current.height);
+      if (smooth) ctx.drawImage(f, 0, 0, canvas.width, canvas.height);
       else ctx.drawImage(f, 0, 0);
       step.current = (step.current + 1) % frames.length;
     };

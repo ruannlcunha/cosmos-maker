@@ -46,6 +46,24 @@ export function saveBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+// Abre a janela "Salvar como" para escolher a pasta e o nome do arquivo .json.
+// Firefox e Safari não têm essa janela: neles o arquivo vai para Downloads.
+export async function saveJsonAs(blob, filename) {
+  if (!window.showSaveFilePicker) return saveBlob(blob, filename);
+  try {
+    const handle = await window.showSaveFilePicker({
+      suggestedName: filename,
+      types: [{ description: "Personagem (JSON)", accept: { "application/json": [".json"] } }],
+    });
+    const writable = await handle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+  } catch (error) {
+    // AbortError = o usuário fechou a janela sem salvar
+    if (error.name !== "AbortError") alert("Não foi possível salvar o arquivo.");
+  }
+}
+
 export async function downloadCanvas(canvas, name, scale = 1, mime = "image/png", smooth = false) {
   if (!canvas) return;
   saveBlob(await toBlob(canvas, scale, mime, smooth), `${name}.${EXT[mime]}`);

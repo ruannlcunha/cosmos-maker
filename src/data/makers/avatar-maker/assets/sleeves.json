@@ -291,6 +291,57 @@
       { "key": "#555155", "slot": "sleeves_6", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_6"] },
       { "key": "#4C464B", "slot": "sleeves_6_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_6", "preset": { "group": "clothes", "id": 3 } },
       { "key": "#3C373B", "slot": "sleeves_6_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_6_shadow_1", "preset": { "group": "clothes", "id": 4 } }
+    ],
+    "visuals": [
+      {
+        "id": "sleeves_6_var_1", "name": "Esportes",
+        "src": {
+          "portrait": {
+            "arms_down | *": "portrait/sleeves/sleeves_6_arms_down_fem_var_1.ss.png",
+            "arms_down | body_masc_slim": "portrait/sleeves/sleeves_6_arms_down_masc_var_1.ss.png",
+            "arms_down | body_masc_strong": "portrait/sleeves/sleeves_6_arms_down_masc_var_1.ss.png",
+            
+            "arms_2 | *": "portrait/sleeves/sleeves_6_arms_2_fem_var_1.ss.png",
+            "arms_2 | body_masc_slim": "portrait/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            "arms_2 | body_masc_strong": "portrait/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            
+            "arms_3 | *": "portrait/sleeves/sleeves_6_arms_2_fem_var_1.ss.png",
+            "arms_3 | body_masc_slim": "portrait/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            "arms_3 | body_masc_strong": "portrait/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            
+            "arms_waist | *": "portrait/sleeves/sleeves_6_arms_waist_fem_var_1.ss.png",
+            "arms_waist | body_masc_slim": "portrait/sleeves/sleeves_6_arms_waist_masc_var_1.ss.png",
+            "arms_waist | body_masc_strong": "portrait/sleeves/sleeves_6_arms_waist_masc_var_1.ss.png",
+            
+            "arms_strong | body_masc_strong": "portrait/sleeves/sleeves_6_arms_strong_masc_var_1.ss.png",
+            "arms_strong | body_fem_strong": "portrait/sleeves/sleeves_6_arms_strong_fem_var_1.ss.png"
+          },
+          "overworld": { 
+            "*": "overworld/sleeves/sleeves_2_var_1.png" 
+          },
+          "battle": { 
+            "arms_down | *": "battle/sleeves/sleeves_6_arms_down_fem_var_1.ss.png",
+            "arms_down | body_masc_slim": "battle/sleeves/sleeves_6_arms_down_masc_var_1.ss.png",
+            "arms_down | body_masc_strong": "battle/sleeves/sleeves_6_arms_down_masc_var_1.ss.png",
+            "arms_2 | *": "battle/sleeves/sleeves_6_arms_2_fem_var_1.ss.png",
+            "arms_2 | body_masc_slim": "battle/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            "arms_2 | body_masc_strong": "battle/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            "arms_3 | *": "battle/sleeves/sleeves_6_arms_2_fem_var_1.ss.png",
+            "arms_3 | body_masc_slim": "battle/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            "arms_3 | body_masc_strong": "battle/sleeves/sleeves_6_arms_2_masc_var_1.ss.png",
+            "arms_waist | *": "battle/sleeves/sleeves_6_arms_waist_var_1.ss.png",
+            "arms_strong | body_masc_strong": "battle/sleeves/sleeves_6_arms_strong_masc_var_1.ss.png",
+            "arms_strong | body_fem_strong": "battle/sleeves/sleeves_6_arms_strong_fem_var_1.ss.png"
+          }
+        },
+        "palette": [
+          { "key": "#555155", "slot": "sleeves_6", "label": "Tecido", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_6"] },
+          { "key": "#4C464B", "slot": "sleeves_6_shadow_1", "label": "Tecido (sombra 1)", "parent": "sleeves_6", "preset": { "group": "clothes", "id": 3 } },
+          { "key": "#3C373B", "slot": "sleeves_6_shadow_2", "label": "Tecido (sombra 2)", "parent": "sleeves_6_shadow_1", "preset": { "group": "clothes", "id": 4 } },
+          { "key": "#96332B", "slot": "sleeves_6_details", "label": "Secundário", "preset": { "group": "clothes", "id": 2 }, "syncTo": ["sleeves_secondary_6_details"] },
+          { "key": "#681C17", "slot": "sleeves_6_details_shadow", "label": "Secundário (Sombra)", "parent": "sleeves_6_details", "preset": { "group": "clothes", "id": 3 } }
+        ]
+      }
     ]
   }
 ]

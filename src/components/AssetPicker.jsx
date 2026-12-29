@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Ban, ChevronUp, ChevronDown, GripVertical, X, Upload, Pencil, Trash2 } from "lucide-react";
-import { manifest, assetsById, categoriesById, idsOf, supports } from "../data/assets";
+import { Ban, ChevronUp, ChevronDown, GripVertical, X, Upload, Pencil, Trash2, Layers2 } from "lucide-react";
+import { manifest, assetsById, categoriesById, idsOf, supports, onlyView, equippedVisual, visualsOf } from "../data/assets";
 import { useStore } from "../store/useStore";
 import { renameCustomAsset, removeCustomAsset } from "../lib/customAssets";
 import Thumb from "./Thumb";
@@ -81,6 +81,33 @@ function LayerList({ cat }) {
   );
 }
 
+// Visuais alternativos de uma peça equipada: a original e as versões dela
+function VisualPicker({ asset }) {
+  const setVisual = useStore((s) => s.setVisual);
+  const visuals = visualsOf(asset.id);
+
+  return (
+    <div className="visual-picker">
+      <h3 className="sub">
+        Visuais <span>({visuals[0].name})</span>
+      </h3>
+      <div className="thumb-grid">
+        {visuals.map((visual) => (
+          <button
+            key={visual.id}
+            className={`thumb ${visual.id === asset.id ? "active" : ""}`}
+            onClick={() => visual.id !== asset.id && setVisual(visual.id)}
+            title={visual.visualName ?? "Original"}
+          >
+            <Thumb asset={visual} />
+            <span className="thumb-label">{visual.visualName ?? "Original"}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function AssetPicker() {
   const cat = useStore((s) => s.activeCategory);
   const selected = useStore((s) => s.selected);
@@ -92,7 +119,12 @@ export default function AssetPicker() {
   const multiple = !!category.multiple;
   const canUpload = !!category.customCfg;
   const ids = idsOf(selected[cat]);
-  const items = manifest.assets.filter((a) => a.category === cat && supports(a, selected));
+  // os visuais alternativos não ocupam lugar na grade: aparecem ao equipar a peça
+  const items = manifest.assets.filter((a) => a.category === cat && !a.visualOf && supports(a, selected));
+  const withVisuals = ids.map((id) => assetsById[id]).filter((a) => a && visualsOf(a.id).length > 1);
+
+  // peças equipadas que só mudam um sprite (ex.: só o battle)
+  const singleViewItems = ids.map((id) => assetsById[id]).filter((a) => a && onlyView(a));
 
   const rename = (a) => {
     const n = prompt("Novo nome:", a.name);
@@ -126,32 +158,51 @@ export default function AssetPicker() {
           </button>
         )}
 
-        {items.map((a) => (
-          <div key={a.id} className="thumb-wrap">
-            <button
-              className={`thumb ${ids.includes(a.id) ? "active" : ""}`}
-              onClick={() => select(cat, a.id)}
-              title={a.name}
-            >
-              <Thumb asset={a} />
-              <span className="thumb-label">{a.name}</span>
-            </button>
-            {a.custom && (
-              <>
-                <span className="custom-badge">custom</span>
-                <span className="thumb-actions">
-                  <button className="mini" onClick={() => rename(a)} title="Renomear" aria-label="Renomear">
-                    <Pencil size={12} />
-                  </button>
-                  <button className="mini" onClick={() => remove(a)} title="Excluir" aria-label="Excluir">
-                    <Trash2 size={12} />
-                  </button>
+        {items.map((a) => {
+          const equippedId = equippedVisual(ids, a.id);
+          const visualCount = visualsOf(a.id).length;
+          return (
+            <div key={a.id} className="thumb-wrap">
+              <button
+                className={`thumb ${equippedId ? "active" : ""}`}
+                onClick={() => select(cat, a.id)}
+                title={a.name}
+              >
+                <Thumb asset={assetsById[equippedId] ?? a} />
+                <span className="thumb-label">{a.name}</span>
+              </button>
+              {visualCount > 1 && (
+                <span className="visual-badge" title={`${visualCount} visuais`}>
+                  <Layers2 size={10} /> {visualCount}
                 </span>
-              </>
-            )}
-          </div>
-        ))}
+              )}
+              {a.custom && (
+                <>
+                  <span className="custom-badge">custom</span>
+                  <span className="thumb-actions">
+                    <button className="mini" onClick={() => rename(a)} title="Renomear" aria-label="Renomear">
+                      <Pencil size={12} />
+                    </button>
+                    <button className="mini" onClick={() => remove(a)} title="Excluir" aria-label="Excluir">
+                      <Trash2 size={12} />
+                    </button>
+                  </span>
+                </>
+              )}
+            </div>
+          );
+        })}
       </div>
+
+      {withVisuals.map((a) => (
+        <VisualPicker key={visualsOf(a.id)[0].id} asset={a} />
+      ))}
+
+      {singleViewItems.map((a) => (
+        <p key={a.id} className="hint">
+          {multiple ? `"${a.name}"` : "Essa peça"} só altera o {onlyView(a).label.toLowerCase()}.
+        </p>
+      ))}
 
       {items.length === 0 && !canUpload && (
         <p className="hint">Nenhuma peça desta categoria para o corpo escolhido.</p>

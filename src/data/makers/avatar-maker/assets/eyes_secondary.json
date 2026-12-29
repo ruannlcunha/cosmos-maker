@@ -171,5 +171,21 @@
       { "key": "#070707", "slot": "linha_iris_2", "label": "Linha da Íris"},
       { "key": "#000000", "slot": "linha_olho_2", "label": "Linha do Olho"}
     ]
+  },
+  {
+    "id": "eyes_secondary_13", "category": "eyes_secondary", "name": "Olho 13",
+    "src": {
+      "portrait":  "portrait/eyes/eye_right_13.ss.png",
+      "overworld": "overworld/eyes/eye_right_2.png",
+      "battle":    "battle/eyes/eye_right_2.ss.png"
+    },
+    "palette": [
+      { "key": "#9D0CB2", "slot": "iris_2", "label": "Íris", "preset": { "group": "eyes", "id": 1 } },
+      { "key": "#6C077B", "slot": "iris_sombra_2", "label": "Íris (sombra)", "parent": "iris_2", "preset": { "group": "eyes", "id": 2 } },
+      { "key": "#F5F5F5", "slot": "esclera_2", "label": "Esclera"},
+      { "key": "#C9C9CC", "slot": "esclera_sombra_2", "label": "Esclera (sombra)", "parent": "esclera_2"},
+      { "key": "#070707", "slot": "linha_iris_2", "label": "Linha da Íris"},
+      { "key": "#000000", "slot": "linha_olho_2", "label": "Linha do Olho"}
+    ]
   }
 ]

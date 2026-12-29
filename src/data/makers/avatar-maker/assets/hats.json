@@ -13,6 +13,22 @@
       { "key": "#302C2E", "slot": "hats_1_sombra_2", "label": "Principal (sombra 2)", "parent": "hats_1_sombra_1", "preset": { "group": "clothes", "id": 3 } },
       { "key": "#DD2313", "slot": "hats_1_sec", "label": "Secundário", "preset": { "group": "clothes", "id": 1 } },
       { "key": "#A8190F", "slot": "hats_1_sec_sombra_1", "label": "Secundário (sombra 1)", "parent": "hats_1_sec", "preset": { "group": "clothes", "id": 2 } }
+    ],
+    "visuals": [
+      {
+        "id": "hats_1_alternate", "name": "Alternativo",
+        "src":  {
+          "portrait":  "portrait/hats/hats_4.ss.png",
+          "overworld": "overworld/hats/hats_4.png",
+          "battle":    "battle/hats/hats_4.ss.png"
+        },
+        "palette": [
+          { "key": "#F0B26D", "slot": "hats_4", "label": "Principal", "preset": { "group": "clothes", "id": 1 } },
+          { "key": "#F0B26D", "slot": "hats_4_sombra_1", "label": "Principal (sombra 1)", "parent": "hats_4", "preset": { "group": "clothes", "id": 2 } },
+          { "key": "#6D676D", "slot": "hats_4_sec", "label": "Secundário", "preset": { "group": "clothes", "id": 1 } },
+          { "key": "#6D676D", "slot": "hats_4_sec_sombra_1", "label": "Secundário (sombra 1)", "parent": "hats_4_sec", "preset": { "group": "clothes", "id": 2 } }
+        ]
+      }
     ]
   },
   {
