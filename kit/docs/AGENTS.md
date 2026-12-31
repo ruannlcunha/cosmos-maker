@@ -3,7 +3,7 @@
 Objetivo: mostrar no projeto atual os personagens feitos no Cosmos Maker.
 
 1. Confira se há `package.json`, qual é o bundler e se o projeto usa React.
-2. Se não existir `cosmos-kit/`, rode `npx github:ruannlcunha/cosmos-maker init` e `npm install`.
+2. Se não existir `cosmos-kit/`, rode `npx github:ruannlcunha/cosmos-maker init`.
 3. Peça à pessoa o `.json` do personagem (botão **Salvar** do Cosmos Maker). Não invente um.
 4. Ajuste `cosmos.config.json` conforme [INTEGRACAO.md](INTEGRACAO.md). Sem Vite, preencha `imagesFolder` e `imagesUrl`.
 5. Liste em `extraPieces` as peças que o código vai trocar.

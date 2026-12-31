@@ -21,10 +21,6 @@ function _addScript() {
     const packagePath = path.join(PROJECT_FOLDER, "package.json")
     const packageJson = JSON.parse(fs.readFileSync(packagePath, "utf-8"))
     packageJson.scripts = { ...packageJson.scripts, "cosmos:import": "node cosmos-kit/scripts/import.js" }
-
-    if (!packageJson.dependencies?.sharp && !packageJson.devDependencies?.sharp) {
-        packageJson.devDependencies = { ...packageJson.devDependencies, sharp: "^0.35.0" }
-    }
     _writeJson(packagePath, packageJson)
 }
 
@@ -46,9 +42,8 @@ function init() {
     _addScript()
 
     console.log("Cosmos Kit instalado. Próximos passos:")
-    console.log("1. npm install")
-    console.log(`2. Salve um personagem no Cosmos Maker e coloque o .json em ${DEFAULT_CONFIG.avatars}`)
-    console.log("3. npm run cosmos:import")
+    console.log(`1. Salve um personagem no Cosmos Maker e coloque o .json em ${DEFAULT_CONFIG.avatars}`)
+    console.log("2. npm run cosmos:import")
     console.log("Guia completo: cosmos-kit/docs/INTEGRACAO.md")
 }
 

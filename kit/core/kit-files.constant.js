@@ -11,7 +11,7 @@ export const DEFAULT_CONFIG = {
     views: ["portrait", "battle"],
     avatars: "src/avatars",
     extraPieces: [],
-    format: "webp",
+    format: "png",
     imagesFolder: null,
     imagesUrl: null,
 }

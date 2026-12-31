@@ -63,7 +63,7 @@ async function importAssets() {
     if (!fs.existsSync(CONFIG_PATH)) throw new Error("[cosmos-kit] cosmos.config.json não encontrado. Rode na raiz do projeto")
 
     const config = _readJson(CONFIG_PATH)
-    const format = config.format || "webp"
+    const format = config.format || "png"
     const convertPath = (imagePath) => imagePath.replace(/\.png$/, `.${format}`)
     const imagesFolder = config.imagesFolder
         ? path.join(PROJECT_FOLDER, config.imagesFolder)

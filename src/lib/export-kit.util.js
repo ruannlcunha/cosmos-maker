@@ -42,7 +42,7 @@ export async function downloadKit({ character, makerId }) {
     const maker = getMaker(makerId)
     const { catalog, imagePaths } = createCatalog({ avatars: [character], maker })
     const views = maker.views.map((view) => view.id)
-    const config = { ...DEFAULT_CONFIG, maker: makerId, views, format: "png" }
+    const config = { ...DEFAULT_CONFIG, maker: makerId, views }
 
     const zip = new JSZip()
     await _addKitCode(zip)

@@ -21,7 +21,6 @@ Precisa de Node 20 ou mais novo, Git e um projeto com `package.json`.
 
 ```bash
 npx github:ruannlcunha/cosmos-maker init
-npm install
 ```
 
 Depois:
@@ -43,7 +42,7 @@ Se você veio do zip e quer usar o comando, rode o `init`: ele mantém o seu `co
 | `views` | Views importadas, como `portrait`, `overworld` e `battle`. `[]` importa todas |
 | `avatars` | Pasta com os `.json` dos personagens |
 | `extraPieces` | Peças a mais, para trocar pelo código. Aceita `*`: `"jacket_*"`, ou `"*"` para tudo |
-| `format` | `webp` (menor, precisa do `sharp`) ou `png` |
+| `format` | `png` (igual ao Cosmos Maker) ou `webp` (menor; rode `npm install -D sharp` antes, e pixels semitransparentes podem variar um pouco) |
 | `imagesFolder` | Pasta pública para as imagens, como `public/cosmos`. `null` embute no build (só Vite) |
 | `imagesUrl` | Endereço dessa pasta no app, como `cosmos/` |
 
