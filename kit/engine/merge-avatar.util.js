@@ -29,7 +29,7 @@ function _applyPairs(selected, { id, isMultiple }, removedPieces, addedPieces, p
 // As peças que não servem no corpo ficam de fora, e a atual continua
 function _getFittingPieces(selected, changes, pieces) {
     const mergedPieces = { ...selected, ...changes }
-    const fittingChanges = Object.entries(changes).filter(([_, value]) => (
+    const fittingChanges = Object.entries(changes).filter(([, value]) => (
         toPieceList(value).every((pieceId) => !pieces[pieceId] || isPieceSupported(pieces[pieceId], mergedPieces, pieces))
     ))
     return Object.fromEntries(fittingChanges)
