@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Image, Package, Film, Archive } from "lucide-react";
+import { Image, Package, Film, Archive, AppWindow } from "lucide-react";
 import { useStore } from "../store/useStore";
 import { manifest } from "../data/assets";
 import { frameInfo, hasFrames, isSmooth } from "../lib/frames";
 import { rowNames } from "../lib/anim";
 import { downloadCanvas, downloadFramesZip, downloadGif, downloadAll } from "../lib/exportImage";
 import { characterData } from "../lib/character";
+import { downloadKit } from "../lib/export-kit.util";
 
 const IMG_SCALES = [1, 2, 3, 4, 6, 8, 10, 12];
 const GIF_SCALES = [1, 2, 3, 4, 5, 6, 8, 10];
@@ -19,6 +20,7 @@ export default function ExportBar({ sheets }) {
   const [mime, setMime] = useState("image/png");
   const [dirs, setDirs] = useState({}); // viewId -> "all" ou índice da linha
   const fps = useStore((s) => s.fps);
+  const [isBuildingKit, setIsBuildingKit] = useState(false);
 
   const types = Object.keys(manifest.sizes);
   const animTypes = types.filter(hasFrames);
@@ -40,6 +42,16 @@ export default function ExportBar({ sheets }) {
 
   const buildAll = () => {
     downloadAll({ sheets, scale, gifScale, mime, fps, character: characterData() });
+  };
+
+  const handleDownloadKit = () => {
+    setIsBuildingKit(true);
+    downloadKit({ makerId: manifest.id, character: characterData() })
+      .catch((error) => {
+        console.error(error);
+        alert("Não foi possível montar o kit. Veja o console.");
+      })
+      .finally(() => setIsBuildingKit(false));
   };
 
   return (
@@ -122,6 +134,10 @@ export default function ExportBar({ sheets }) {
 
       <button className="btn primary" onClick={buildAll}>
         <Package size={16} /> Baixar tudo (.zip)
+      </button>
+
+      <button className="btn" onClick={handleDownloadKit} disabled={isBuildingKit}>
+        <AppWindow size={16} /> {isBuildingKit ? "Montando o kit..." : "Usar no meu app (.zip)"}
       </button>
     </section>
   );

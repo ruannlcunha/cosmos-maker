@@ -12,6 +12,24 @@ O primeiro maker é o **Avatar Maker**, que monta três views do personagem:
 
 Cada peça tem uma **paleta de cores** (as cores-chave pintadas no PNG) e você troca cada cor livremente, com roda de cores, RGB, HEX e paletas prontas. Sombras podem ser automáticas (calculadas a partir da cor principal) ou manuais.
 
+## Usar os personagens no seu app ou jogo (Cosmos Kit)
+
+O **Cosmos Kit** (pasta `kit/`) monta os personagens dentro de qualquer app ou jogo web. Há o botão **Usar no meu app (.zip)** na exportação e o comando `npx github:ruannlcunha/cosmos-maker init`.
+
+- [Como integrar](kit/docs/INTEGRACAO.md)
+- [Funções](kit/docs/API.md)
+- [Instruções para assistentes de IA](kit/docs/AGENTS.md)
+
+| Pasta | O que faz |
+|---|---|
+| `kit/engine/`, `kit/react/` | Gerador de sprites e componente React copiados para o projeto |
+| `kit/core/` | Monta o catálogo de peças (usado pelo import e pelo botão) |
+| `kit/scripts/` | `init` e `import` |
+| `kit/shared/` | Aponta para os arquivos do Cosmos Maker que o kit reaproveita |
+| `src/lib/export-kit.util.js` | Monta o `.zip` do botão |
+
+Ao mudar `buildMaker.js`, `srcKeys.js`, `blend.js` ou `color.js`, o kit muda junto. Mantenha esses arquivos sem dependências da interface.
+
 > **Versão da documentação:** veja o [histórico de alterações](#20-histórico-de-alterações-da-documentação) no final.
 
 ---
@@ -1224,6 +1242,10 @@ Em **views suavizadas**, a ampliação/redução das imagens, dos frames e do GI
 
 Os botões de **frames** e de **GIF** só aparecem para tipos que têm `frame` no `views` do `maker.json`. O portrait sem `frame` é exportado como uma imagem única (`portrait.png`); com `frame`, vira `portrait_sheet.png`, com `portrait_frames.zip` e `portrait.gif`.
 
+### Usar no meu app (.zip)
+
+Baixa o Cosmos Kit com o personagem atual e só as peças dele, pronto para extrair na raiz de um projeto Vite. Ver [kit/docs/INTEGRACAO.md](kit/docs/INTEGRACAO.md).
+
 ### GIF animado
 
 - Seletor de escala próprio (**1x a 10x**) com o tamanho final em pixels mostrado abaixo.
@@ -1579,3 +1601,4 @@ Cada nova funcionalidade ou ajuste do sistema entra aqui, com as seções afetad
 | 2.4 | `variants` aceita **chaves compostas e curingas** (ex.: `"stand \| body_fem_mid"`). Do 2º segmento em diante, as chaves de `variants`, `src` e `thumbnail` casam também com peças **fora da cadeia** de dependências (ex.: `"body_masc_strong \| arms_strong"`). A miniatura mostra o par já com as cores da peça. O dropdown de categorias abre rolado na categoria atual. | 6, 10, 12, 16, 19 |
 | 2.5 | **Visuais alternativos** (`visuals`): versões da mesma peça com imagens e cores próprias, em categorias únicas e múltiplas, sem ocupar a grade. Seção **Visuais** na aba Peças, pares acompanham o visual de mesmo `id`, e o Aleatório também sorteia os visuais. | 6, 16, 19 |
 | 2.6 | `pairs` aceita **`visual`**: o par entra já com um visual alternativo (`{ "id": "sleeves_6", "visual": "sleeves_6_var_1" }`). | 6, 12, 19 |
+| 2.7 | **Cosmos Kit**: pasta `kit/`, comando `init`, botão **Usar no meu app (.zip)** e documentação de integração. | início, 17 |
